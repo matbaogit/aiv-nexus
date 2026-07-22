@@ -1,0 +1,14 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "design-run-state-machine",
+  "status": "PASS",
+  "source_refs": [],
+  "decisions": [],
+  "blockers": [],
+  "payload": {},
+  "verification": {
+    "commands": [],
+    "tests": [],
+    "evidence": []
+  }
+}

@@ -1,0 +1,6 @@
+register_version: "1.0"
+objects:
+  ExampleObject:
+    schema_ref: SCHEMA-OBJECT-001@1.0.0
+    semantic_owner: BA
+    fields: {}

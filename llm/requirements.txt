@@ -1,0 +1,8 @@
+# llm/ — deps chung cho DISP-01 (adapter) + DISP-02 (schemas/prompts)
+pydantic>=2
+pytest
+httpx
+python-frontmatter
+jinja2
+pyyaml
+jsonschema

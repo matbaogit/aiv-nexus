@@ -1,0 +1,55 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "render-operations-pulse",
+  "status": "APPROVED",
+  "source_refs": [
+    "docs/VAIC/MVP.md#P0.2",
+    "10_IMPLEMENTATION_PLAN/11_APPROVAL_AND_CHANGE_LOG.md#CR-011"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-PULSE-011",
+      "status": "APPROVED",
+      "owner": "BA+Lead",
+      "summary": "Risk cards + confirmed + next actions; AI explains only"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "view_structure": [
+      "risk_cards",
+      "confirmed_items",
+      "next_actions"
+    ],
+    "risk_cards": {
+      "min_cards_in_demo": 3
+    },
+    "card_fields": [
+      "risk_level",
+      "matched_rule_ids",
+      "evidence_source_quote",
+      "next_action",
+      "ai_explanation_optional"
+    ],
+    "risk_source": "rule_engine_only",
+    "ai_role": "explain_only_never_compute_risk",
+    "confirm_gate": "draft_never_rendered",
+    "citations_required": true,
+    "forbidden_content_cases": [
+      "draft_record_never_rendered",
+      "fact_without_source_quote_never_rendered",
+      "ai_authored_risk_level_never_rendered"
+    ]
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_three_cards_with_evidence"
+    ],
+    "evidence": [
+      "llm/logs/pulse-render-check.json"
+    ]
+  }
+}

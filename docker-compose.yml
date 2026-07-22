@@ -1,0 +1,78 @@
+# AIV Nexus — full stack. Port host theo dải đội: 8100 API · 8101 FE · 8102 Postgres.
+# Chạy: cp .env.example .env (điền key) → docker compose up -d --build
+services:
+  db:
+    image: pgvector/pgvector:pg16   # CR-015: cần pgvector (postgres:16-alpine KHÔNG có extension vector)
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nexus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexus}
+      POSTGRES_DB: ${POSTGRES_DB:-nexus}
+    ports:
+      # Bind vào docker0 gateway, KHÔNG phải 0.0.0.0 — 18/07 phát hiện 8102 trả lời từ public IP
+      # với creds mặc định. Workspace/test vẫn nối qua 172.17.0.1:8102 như cũ.
+      - "172.17.0.1:8102:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nexus} -d ${POSTGRES_DB:-nexus}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-nexus}:${POSTGRES_PASSWORD:-nexus}@db:5432/${POSTGRES_DB:-nexus}
+      ENVIRONMENT: ${ENVIRONMENT:-dev}
+      ALLOW_RESET: ${ALLOW_RESET:-true}
+      # default gemini, KHÔNG scripted — thiếu env mà âm thầm chạy scripted là demo dữ liệu giả (review 18/07)
+      AI_PRIMARY: ${AI_PRIMARY:-gemini}
+      DEMO_LIVE: ${DEMO_LIVE:-0}
+      FPT_API_KEY: ${FPT_API_KEY:-}
+      FPT_BASE_URL: ${FPT_BASE_URL:-}
+      FPT_MODEL: ${FPT_MODEL:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      NO_EVIDENCE_MESSAGE: ${NO_EVIDENCE_MESSAGE:-Chưa tìm thấy bằng chứng phù hợp trong dữ liệu hiện có.}
+      # Kill-switch nhánh vector /search (CR-022) — PHẢI truyền vào container, không thì
+      # đổi .env vô tác dụng và đường rollback SEARCH_VECTOR=off chết trên live (review 7fb8eb2)
+      SEARCH_VECTOR: ${SEARCH_VECTOR:-on}
+      SEED_DIR: fixtures/seed
+      # Session demo (vá gap /api/v1 public 18/07): API verify + phát CÙNG cookie HMAC với web
+      # — default PHẢI trùng khối web bên dưới, lệch secret là login FE không gọi được API
+      DEMO_LOGIN_EMAIL: ${DEMO_LOGIN_EMAIL:-demo@aiv.org}
+      DEMO_LOGIN_PASSWORD: ${DEMO_LOGIN_PASSWORD:-demodemo}
+      DEMO_SESSION_SECRET: ${DEMO_SESSION_SECRET:-doi-secret-nay-o-env-that}
+    ports:
+      - "8100:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/healthz')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  web:
+    build:
+      context: ./frontend
+    environment:
+      NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE:-/api/v1}
+      DEMO_LOGIN_EMAIL: ${DEMO_LOGIN_EMAIL:-demo@aiv.org}
+      DEMO_LOGIN_PASSWORD: ${DEMO_LOGIN_PASSWORD:-demodemo}
+      DEMO_SESSION_SECRET: ${DEMO_SESSION_SECRET:-doi-secret-nay-o-env-that}
+    ports:
+      - "8101:8101"   # package.json: next start -p 8101
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,18 @@
+artifact_version: 1.3.2
+skill: design-prompt-registry
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  prompts: null
+  version_policy: null
+  rollback_policy: null
+  hardcoded_prompt_scan: null
+  eval_mapping: null
+  canonical_register_path: null
+  canonical_schema_register_ref: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

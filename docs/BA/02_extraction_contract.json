@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "aiv-nexus/extraction-contract/v1",
+  "title": "AIV Nexus — Extraction Contract v1 (BA-P0.3)",
+  "description": "Contract chung cho AI Dev (prompt + validate), Backend (DTO), UI (mock). Chủ: BA Đinh Thị Ngọc Phượng, 2026-07-17. Nguồn: docs/VAIC/MVP.md BA-P0.3. Trạng thái: đã duyệt — KHÓA (đổi qua CR). SYNC 2026-07-19 theo CR-015 (auto-commit, xem x-acceptance-rules). Đây là contract AI TRÍCH XUẤT — source_quote vẫn bắt buộc; task người tạo tay (CR-031/032, description/start_at, source_quote nullable ở DB) KHÔNG đi qua contract này. Runtime schema: backend/app/schemas.py (str+regex, nới hơn); mirror strict: llm/schemas/extraction.py (enum + extra=forbid). Định nghĩa nghiệp vụ từng nhãn: docs/BA/01_glossary_and_blocker_definition.md",
+
+  "x-acceptance-rules": [
+    "Không có trong source thì null — CẤM đoán, CẤM suy ra từ ngữ cảnh.",
+    "source_quote BẮT BUỘC cho mọi task, blocker, decision, completed_item. Phải là đoạn chữ CÓ THẬT, trích nguyên văn từ SourceDocument.content. Không trích được → không tạo record.",
+    "Không tự sinh owner, deadline, dependency hoặc decision rationale.",
+    "Không chắc chắn thì đưa vào missing_information — đừng đoán rồi để đó.",
+    "suggested_action CHỈ là đề xuất, KHÔNG phải fact được trích xuất — UI phải hiện khác với fact.",
+    "CR-015 (auto-commit): record AI trích HỢP LỆ (qua schema validate + có source_quote thật) auto-commit thẳng thành state=confirmed (confirmed_by=system:auto), vào Pulse/Search ngay — KHÔNG còn bước người bấm Confirm. Record fail validate / thiếu quote → state=draft, không vào Pulse/Search. Giám sát người chuyển sang hậu kiểm (sửa/xóa + audit). Bất biến source_quote của contract này KHÔNG đổi.",
+    "risk_or_concern (vd 'em thấy lo, nhiều việc quá') và insufficient_evidence (vd 'cái này đang vướng gì đó') KHÔNG tạo blocker — đưa vào missing_information.",
+    "CR-012: một điều kiện chặn NHIỀU việc → gom vào MỘT record blocker, các việc nối bằng '; ' trong affected_work. CẤM tách thành nhiều blocker trùng. Rule R02 đếm số việc theo dấu ';'.",
+    "CR-012: blocker chỉ trích từ update volunteer / meeting note. Team khác chỉ là dependency_owner được nhắc tới, không phải nguồn."
+  ],
+
+  "type": "object",
+  "required": ["summary", "completed_items", "tasks", "blockers", "decisions", "missing_information"],
+  "additionalProperties": false,
+
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "Tóm tắt 1-2 câu nội dung update. Không thêm thông tin không có trong source."
+    },
+
+    "completed_items": {
+      "type": "array",
+      "description": "Việc đã xong được nêu trong update.",
+      "items": {
+        "type": "object",
+        "required": ["title", "source_quote"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "source_quote": { "type": "string", "description": "Trích nguyên văn từ source." }
+        }
+      }
+    },
+
+    "tasks": {
+      "type": "array",
+      "description": "Việc theo dõi được. Thiếu owner/deadline vẫn tạo task — để null và ghi vào missing_information.",
+      "items": {
+        "type": "object",
+        "required": ["title", "status", "owner", "team", "deadline_text", "source_quote"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "status": { "type": "string", "enum": ["todo", "in_progress", "blocked", "done"] },
+          "owner": { "type": ["string", "null"], "description": "null nếu source không nói ai. CẤM đoán." },
+          "team": { "type": ["string", "null"] },
+          "deadline_text": {
+            "type": ["string", "null"],
+            "description": "Giữ NGUYÊN VĂN cách source viết: 'thứ Năm', 'tuần sau', '20/7'. KHÔNG tự quy đổi ra ngày cụ thể — việc quy đổi do backend làm, neo theo created_at của source."
+          },
+          "source_quote": { "type": "string" }
+        }
+      }
+    },
+
+    "blockers": {
+      "type": "array",
+      "description": "Điều kiện đang ngăn 1..n việc cụ thể (CR-012: chặn nhiều việc → MỘT record, affected_work nối '; '). Định nghĩa + bảng phân loại: docs/BA/01. Deadline KHÔNG bắt buộc để là blocker.",
+      "items": {
+        "type": "object",
+        "required": ["title", "type", "affected_work", "dependency_owner_or_team", "deadline_text", "suggested_action", "source_quote"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["external_dependency", "approval", "resource_access", "capacity", "partial"],
+            "description": "external_dependency: chờ team khác bàn giao | approval: chờ duyệt | resource_access: thiếu quyền/công cụ | capacity: owner quá tải, CÓ chỉ ra việc cụ thể đang đứng | partial: xong một phần, phần cuối chờ dependency"
+          },
+          "affected_work": {
+            "type": "string",
+            "description": "BẮT BUỘC — việc cụ thể đang đứng. CR-012: chứa 1..n việc, NHIỀU việc nối bằng '; ' trong CÙNG record này (vd 'Mở form đăng ký; Kế hoạch truyền thông; Tuyển volunteer'). Một điều kiện chặn nhiều việc → MỘT blocker, không tách. Không chỉ ra được việc nào → KHÔNG phải blocker → missing_information."
+          },
+          "dependency_owner_or_team": { "type": ["string", "null"], "description": "Ai/team nào đang giữ điều kiện. null nếu source không nói." },
+          "deadline_text": { "type": ["string", "null"], "description": "Nguyên văn. Thiếu → null, KHÔNG hạ/nâng risk tuỳ tiện (xem docs/BA/03)." },
+          "suggested_action": {
+            "type": ["string", "null"],
+            "description": "ĐỀ XUẤT, không phải fact. UI phải hiện tách khỏi fact."
+          },
+          "source_quote": { "type": "string" }
+        }
+      }
+    },
+
+    "decisions": {
+      "type": "array",
+      "description": "Lựa chọn đã chốt + lý do. AI chỉ GHI NHẬN ai đã quyết, KHÔNG tự xác lập quyết định (BA-D-011).",
+      "items": {
+        "type": "object",
+        "required": ["title", "rationale", "decided_by", "source_quote"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string" },
+          "rationale": { "type": ["string", "null"], "description": "null nếu source không nêu lý do. CẤM tự nghĩ ra lý do." },
+          "decided_by": { "type": ["string", "null"], "description": "Lấy từ source. null nếu không rõ ai quyết." },
+          "source_quote": { "type": "string" }
+        }
+      }
+    },
+
+    "missing_information": {
+      "type": "array",
+      "description": "Chỗ máy thấy chưa rõ, cần người hỏi lại. Gồm: field thiếu (owner/deadline/dependency); câu mơ hồ không liên kết được work item ('cái này đang vướng gì đó'); lo lắng chung không chỉ ra việc nào ('em thấy lo, nhiều việc quá').",
+      "items": { "type": "string" }
+    }
+  }
+}

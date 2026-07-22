@@ -1,0 +1,11 @@
+mappings:
+  - mapping_id: MAP-001
+    canonical_ref: SCHEMA-OBJECT-001@1.0.0#field
+    runtime_ref: RUNTIME-OBJECT-001.field
+    classification: COMPATIBLE
+    p0: true
+    blocking: false
+    action: USE_DIRECTLY
+    resolution_status: NOT_REQUIRED
+    approved_by: []
+    test_ids: [TEST-SCHEMA-001]

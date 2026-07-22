@@ -1,0 +1,17 @@
+artifact_version: 1.3.2
+skill: build-fixture-evaluation-harness
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  fixture_versions: null
+  eval_cases: null
+  metrics: null
+  modes: null
+  evidence_export: null
+  execution_report: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

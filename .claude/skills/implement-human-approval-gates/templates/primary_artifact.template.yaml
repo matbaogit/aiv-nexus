@@ -1,0 +1,19 @@
+artifact_version: 1.3.2
+skill: implement-human-approval-gates
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  approval_actions: null
+  binding_fields: null
+  invalidation_rules: null
+  authorization_rules: null
+  test_cases: null
+  canonical_schema_refs: []
+  canonical_action_schema_ref: null
+  schema_reconciliation_verdict: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

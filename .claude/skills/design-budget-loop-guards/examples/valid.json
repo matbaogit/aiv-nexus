@@ -1,0 +1,45 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "design-budget-loop-guards",
+  "status": "APPROVED",
+  "source_refs": [
+    "05_SOLUTION_PACK/06_AI_ARCHITECTURE.md#runtime"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "status": "APPROVED",
+      "owner": "AI Engineer",
+      "summary": "Use deterministic stateful runtime"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "budgets": [
+      "max_model_calls=8"
+    ],
+    "call_signatures": [
+      "capability+args_hash"
+    ],
+    "progress_fingerprint": {
+      "status": "DEFINED"
+    },
+    "stop_decisions": [
+      "FAILED_SAFE"
+    ],
+    "test_cases": [
+      "CASE-001"
+    ]
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_valid_contract"
+    ],
+    "evidence": [
+      "evidence/run-001.json"
+    ]
+  }
+}

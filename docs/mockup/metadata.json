@@ -1,0 +1,8 @@
+{
+  "name": "AIV Nexus",
+  "description": "Hệ thống trợ lý AI giúp tự động hóa vận hành liên team cho AIV, trích xuất dữ liệu có cấu trúc từ updates/meeting notes, phát hiện rủi ro chủ động và tra cứu quyết định dựa trên bằng chứng thực tế.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "build-fixture-evaluation-harness",
+  "status": "APPROVED",
+  "source_refs": [
+    "05_SOLUTION_PACK/06_AI_ARCHITECTURE.md#runtime"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "status": "APPROVED",
+      "owner": "AI Engineer",
+      "summary": "Use deterministic stateful runtime"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "fixture_versions": [
+      "v1"
+    ],
+    "eval_cases": [
+      "EVAL-001"
+    ],
+    "metrics": [
+      "unsupported_claim_rate"
+    ],
+    "modes": [
+      "dev",
+      "regression"
+    ],
+    "evidence_export": {
+      "status": "DEFINED"
+    },
+    "execution_report": {
+      "status": "DEFINED"
+    }
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_valid_contract"
+    ],
+    "evidence": [
+      "evidence/run-001.json"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+runtime_schemas:
+  - runtime_ref: RUNTIME-OBJECT-001
+    kind: PYDANTIC
+    path: src/models/example.py#Example
+    fields: {}

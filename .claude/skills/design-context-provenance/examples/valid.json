@@ -1,0 +1,57 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "design-context-provenance",
+  "status": "APPROVED",
+  "source_refs": [
+    "05_SOLUTION_PACK/06_AI_ARCHITECTURE.md#runtime"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "status": "APPROVED",
+      "owner": "AI Engineer",
+      "summary": "Use deterministic stateful runtime"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "authoritative_sources": [
+      "confirmed_operational_state"
+    ],
+    "evidence_sources": [
+      "source_document"
+    ],
+    "memory_boundaries": {
+      "status": "DEFINED"
+    },
+    "stable_locator": {
+      "status": "DEFINED"
+    },
+    "authority_order": [
+      "confirmed_state",
+      "confirmed_claim",
+      "raw_source"
+    ],
+    "freshness_policy": {
+      "status": "DEFINED"
+    },
+    "canonical_schema_refs": [
+      "SCHEMA-SOURCE-001@1.0.0",
+      "SCHEMA-CLAIM-001@1.0.0"
+    ],
+    "schema_reconciliation_verdict_ref": "docs/ai/harness/schema/09_SCHEMA_RECONCILIATION_VERDICT.yaml",
+    "canonical_schema_register_ref": "docs/ai/harness/schema/01_CANONICAL_SCHEMA_REGISTER.yaml",
+    "schema_compatibility_matrix_ref": "docs/ai/harness/schema/04_SCHEMA_COMPATIBILITY_MATRIX.yaml"
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_valid_contract"
+    ],
+    "evidence": [
+      "evidence/run-001.json"
+    ]
+  }
+}

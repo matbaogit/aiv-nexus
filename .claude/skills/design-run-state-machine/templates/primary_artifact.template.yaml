@@ -1,0 +1,21 @@
+artifact_version: 1.3.2
+skill: design-run-state-machine
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  states: null
+  transitions: null
+  terminal_states: null
+  pause_states: null
+  failure_scopes: null
+  state_invariants: null
+  canonical_schema_refs: []
+  schema_reconciliation_verdict_ref: null
+  canonical_schema_register_ref: null
+  schema_reconciliation_verdict: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

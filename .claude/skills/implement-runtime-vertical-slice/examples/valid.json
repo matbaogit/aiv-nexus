@@ -1,0 +1,54 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "implement-runtime-vertical-slice",
+  "status": "APPROVED",
+  "source_refs": [
+    "05_SOLUTION_PACK/06_AI_ARCHITECTURE.md#runtime"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "status": "APPROVED",
+      "owner": "AI Engineer",
+      "summary": "Use deterministic stateful runtime"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "language": "PYTHON",
+    "target_paths": [
+      "src/aiv_harness"
+    ],
+    "interfaces": [
+      "RunStore",
+      "CapabilityRegistry"
+    ],
+    "vertical_slice": [
+      "fixture_import_to_verified_commit"
+    ],
+    "changed_files": [
+      "src/aiv_harness/engine.py"
+    ],
+    "test_commands": [
+      "pytest -q"
+    ],
+    "implementation_status": "PASS",
+    "schema_reconciliation_verdict": "PASS",
+    "canonical_register_path": "docs/ai/harness/schema/01_CANONICAL_SCHEMA_REGISTER.yaml",
+    "adapter_tests": [
+      "tests/schema/test_claim_adapter_roundtrip.py"
+    ],
+    "canonical_schema_register_ref": "docs/ai/harness/schema/01_CANONICAL_SCHEMA_REGISTER.yaml"
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_valid_contract"
+    ],
+    "evidence": [
+      "evidence/run-001.json"
+    ]
+  }
+}

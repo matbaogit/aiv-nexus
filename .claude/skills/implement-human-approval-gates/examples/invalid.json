@@ -1,0 +1,14 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "implement-human-approval-gates",
+  "status": "PASS",
+  "source_refs": [],
+  "decisions": [],
+  "blockers": [],
+  "payload": {},
+  "verification": {
+    "commands": [],
+    "tests": [],
+    "evidence": []
+  }
+}

@@ -1,0 +1,17 @@
+artifact_version: 1.3.2
+skill: design-capability-contracts
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  capabilities: null
+  requirement_mapping: null
+  eval_mapping: null
+  blocked_capabilities: null
+  canonical_register_path: null
+  canonical_schema_register_ref: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

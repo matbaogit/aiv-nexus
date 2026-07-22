@@ -1,0 +1,22 @@
+artifact_version: 1.3.2
+skill: implement-runtime-vertical-slice
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  language: null
+  target_paths: null
+  interfaces: null
+  vertical_slice: null
+  changed_files: null
+  test_commands: null
+  implementation_status: null
+  schema_reconciliation_verdict: null
+  canonical_register_path: null
+  adapter_tests: []
+  canonical_schema_register_ref: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

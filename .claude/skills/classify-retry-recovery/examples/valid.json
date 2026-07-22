@@ -1,0 +1,68 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "classify-retry-recovery",
+  "status": "APPROVED",
+  "source_refs": [
+    "05_SOLUTION_PACK/06_AI_ARCHITECTURE.md#runtime"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "status": "APPROVED",
+      "owner": "AI Engineer",
+      "summary": "Use deterministic stateful runtime"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "failure_classes": [
+      "TRANSIENT"
+    ],
+    "recovery_ladder": [
+      "RETRY",
+      "ESCALATE"
+    ],
+    "retry_budgets": [
+      "claim.extract=2"
+    ],
+    "effect_dispositions": [
+      "NONE",
+      "KNOWN_NOT_APPLIED",
+      "KNOWN_APPLIED",
+      "PARTIAL",
+      "UNKNOWN"
+    ],
+    "test_cases": [
+      "CASE-001"
+    ],
+    "repair_feedback_contract": {
+      "envelope_fields": [
+        "path",
+        "rule",
+        "got",
+        "expected",
+        "hint"
+      ],
+      "retry_matrix": {
+        "parse_fail": "RESAMPLE_ONCE_NO_FEEDBACK",
+        "semantic_fail": "REPAIR_ONCE_WITH_FEEDBACK",
+        "transport": "BACKOFF_ONCE_NO_FEEDBACK",
+        "provider_down": "FAILOVER_NO_RETRY",
+        "fatal": "FAIL_CLOSED_NO_RETRY"
+      },
+      "preserve_valid_fields": true,
+      "silent_heuristic_repair_forbidden": true
+    }
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_valid_contract"
+    ],
+    "evidence": [
+      "evidence/run-001.json"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+artifact_version: 1.3.2
+skill: design-context-provenance
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  authoritative_sources: null
+  evidence_sources: null
+  memory_boundaries: null
+  stable_locator: null
+  authority_order: null
+  freshness_policy: null
+  canonical_schema_refs: []
+  schema_reconciliation_verdict_ref: null
+  canonical_schema_register_ref: null
+  schema_compatibility_matrix_ref: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

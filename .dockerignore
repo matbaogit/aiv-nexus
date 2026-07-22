@@ -1,0 +1,25 @@
+# Build context gọn — KHÔNG đưa vào image:
+.git/
+.gitignore
+docs/
+node_modules/
+.next/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+pgdata/
+logs/
+*.log
+.DS_Store
+.idea/
+
+# Secrets — key truyền qua env lúc runtime, không bake vào image
+.env
+.env.*
+!.env.example
+
+# GIỮ trong context (đừng thêm vào đây): fixtures/ (demo fallback local), alembic/, scripts/

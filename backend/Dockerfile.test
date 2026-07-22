@@ -1,0 +1,13 @@
+# Test image — code + tests + dev deps (pytest). Context build = REPO ROOT (để COPY llm/ + fixtures/).
+# Dùng bởi scripts/test_pg.sh: chạy pytest trên Postgres pgvector THẬT (không SQLite).
+FROM python:3.12-slim
+WORKDIR /srv
+COPY backend/requirements.txt backend/requirements-dev.txt ./
+COPY llm/requirements.txt ./llm-requirements.txt
+# llm deps (frontmatter, jinja2…) — thiếu là ImportError lúc collect test_linking (đúng vết CR-017 trên prod)
+RUN pip install --no-cache-dir -r requirements-dev.txt -r llm-requirements.txt
+COPY backend/app ./app
+COPY backend/tests ./tests
+COPY llm ./llm
+COPY fixtures ./fixtures
+CMD ["python", "-m", "pytest", "tests", "-q"]

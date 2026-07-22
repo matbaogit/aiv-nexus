@@ -1,0 +1,4 @@
+# Dev/test only — KHÔNG cài vào image production (Dockerfile chỉ dùng requirements.txt).
+-r requirements.txt
+pytest==8.3.4
+ruff==0.8.4

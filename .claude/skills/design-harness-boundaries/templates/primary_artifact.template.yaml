@@ -1,0 +1,16 @@
+artifact_version: 1.3.2
+skill: design-harness-boundaries
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  runtime_profile: null
+  golden_workflow_steps: null
+  runtime_layers: null
+  components: null
+  adoption_gate: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

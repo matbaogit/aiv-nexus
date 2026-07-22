@@ -1,0 +1,56 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "design-prompt-registry",
+  "status": "APPROVED",
+  "source_refs": [
+    "05_SOLUTION_PACK/06_AI_ARCHITECTURE.md#runtime"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "status": "APPROVED",
+      "owner": "AI Engineer",
+      "summary": "Use deterministic stateful runtime"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "prompts": [
+      {
+        "id": "claim.extract",
+        "version": "1.0.0",
+        "path": "prompts/extraction.md",
+        "input_schema_ref": "SCHEMA-SOURCE-001@1.0.0",
+        "output_schema_ref": "SCHEMA-CLAIM-001@1.0.0",
+        "schema_compatibility": "VERIFIED"
+      }
+    ],
+    "version_policy": {
+      "status": "DEFINED"
+    },
+    "rollback_policy": {
+      "status": "DEFINED"
+    },
+    "hardcoded_prompt_scan": {
+      "status": "DEFINED"
+    },
+    "eval_mapping": {
+      "REQ-001": [
+        "claim.extract"
+      ]
+    },
+    "canonical_register_path": "docs/ai/harness/schema/01_CANONICAL_SCHEMA_REGISTER.yaml",
+    "canonical_schema_register_ref": "docs/ai/harness/schema/01_CANONICAL_SCHEMA_REGISTER.yaml"
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_valid_contract"
+    ],
+    "evidence": [
+      "evidence/run-001.json"
+    ]
+  }
+}

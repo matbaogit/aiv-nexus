@@ -1,0 +1,16 @@
+artifact_version: 1.3.2
+skill: design-budget-loop-guards
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  budgets: null
+  call_signatures: null
+  progress_fingerprint: null
+  stop_decisions: null
+  test_cases: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

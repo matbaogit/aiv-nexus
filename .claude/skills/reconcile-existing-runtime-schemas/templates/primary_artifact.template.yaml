@@ -1,0 +1,40 @@
+artifact_version: 1.3.2
+skill: reconcile-existing-runtime-schemas
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  mode: null
+  source_precedence: []
+  schema_sources: []
+  canonical_register:
+    path: docs/ai/harness/schema/01_CANONICAL_SCHEMA_REGISTER.yaml
+    version: null
+    object_refs: []
+    single_definition_per_version: true
+  existing_inventory:
+    path: docs/ai/harness/schema/02_EXISTING_SCHEMA_INVENTORY.yaml
+    runtime_schema_refs: []
+  compatibility_matrix: []
+  adapter_plan: []
+  migration_plan: []
+  open_decisions: []
+  conformance:
+    test_plan_path: docs/ai/harness/schema/08_SCHEMA_CONFORMANCE_TEST_PLAN.md
+    commands: []
+    tests: []
+    evidence: []
+    round_trip_passed: false
+    data_preservation_passed: false
+  verdict:
+    status: BLOCKED
+    unresolved_p0: 0
+    unresolved_non_p0: 0
+    canonical_register_path: docs/ai/harness/schema/01_CANONICAL_SCHEMA_REGISTER.yaml
+    compatibility_matrix_path: docs/ai/harness/schema/04_SCHEMA_COMPATIBILITY_MATRIX.yaml
+    blockers: []
+verification:
+  commands: []
+  tests: []
+  evidence: []

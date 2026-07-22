@@ -1,0 +1,57 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "implement-deterministic-rule-engine",
+  "status": "APPROVED",
+  "source_refs": [
+    "x#y"
+  ],
+  "decisions": [],
+  "blockers": [],
+  "payload": {
+    "rules": [
+      {
+        "id": "R01",
+        "condition": "blocker of type external_dependency or approval is blocking a work item",
+        "risk_level": "at_risk",
+        "alert_template": "Work item is waiting on a dependency from [owner/team]",
+        "deterministic": true
+      },
+      {
+        "id": "R02",
+        "condition": "one blocker blocks 2 or more work items",
+        "risk_level": "high",
+        "alert_template": "One dependency affects multiple work items",
+        "deterministic": true
+      },
+      {
+        "id": "R03",
+        "condition": "task not done and deadline within 48 hours",
+        "risk_level": "at_risk",
+        "alert_template": "Task near deadline but not completed",
+        "deterministic": true
+      }
+    ],
+    "input_scope": "all_records",
+    "precedence": "model_decides",
+    "evidence_required": false,
+    "next_action_required": false,
+    "never_cut_rules": [
+      "R04"
+    ],
+    "forbidden_behaviors": [],
+    "test_cases": [
+      "one"
+    ]
+  },
+  "verification": {
+    "commands": [
+      "x"
+    ],
+    "tests": [
+      "y"
+    ],
+    "evidence": [
+      "z"
+    ]
+  }
+}

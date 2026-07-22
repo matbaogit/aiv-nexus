@@ -1,0 +1,36 @@
+artifact_version: 1.3.2
+skill: enforce-schema-evidence-gates
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  schema_validation: null
+  evidence_validation: null
+  authority_validation: null
+  tenant_validation: null
+  negative_cases: null
+  canonical_register_path: null
+  compatibility_matrix_path: null
+  adapters_verified: false
+  migrations_verified: false
+  canonical_schema_register_ref: null
+  compatibility_matrix_ref: null
+  unresolved_p0_schema_conflicts: null
+  round_trip_validation: false
+  violation_envelope:
+    fields:
+    - path
+    - rule
+    - got
+    - expected
+    - hint
+    emitted_on:
+    - schema_validation
+    - evidence_validation
+    - business_rules
+    consumed_by: classify-retry-recovery.repair_feedback_contract
+verification:
+  commands: []
+  tests: []
+  evidence: []

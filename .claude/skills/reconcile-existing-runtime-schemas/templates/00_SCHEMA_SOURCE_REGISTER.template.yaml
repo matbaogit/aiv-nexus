@@ -1,0 +1,9 @@
+schema_sources:
+  - schema_id: SCHEMA-OBJECT-001
+    object_name: ExampleObject
+    path: docs/domain/example.md#schema
+    owner: BA
+    version: "1.0"
+    status: LOCKED
+    authority_rank: 3
+    may_define_semantics: true

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cập nhật công việc - AIV Nexus</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg: #071223;
+      --panel: rgba(14, 24, 46, 0.96);
+      --border: rgba(120, 145, 190, 0.18);
+      --text: #f3f6ff;
+      --muted: #9aa9c7;
+      --primary: #7c4dff;
+      --danger: #ff4d6d;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --input-h: 58px;
+      --sidebar-w: 240px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(68, 0, 255, 0.14), transparent 24%),
+        radial-gradient(circle at 80% 20%, rgba(0, 132, 255, 0.12), transparent 26%),
+        linear-gradient(180deg, #07101f 0%, #09162b 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: rgba(5, 13, 28, 0.72);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c4dff, #5b36ff);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 8px 8px 14px;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      color: #d7e1ff;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .menu-item.active {
+      background: rgba(124, 77, 255, 0.18);
+      color: #cdb8ff;
+    }
+
+    .menu-icon {
+      width: 18px;
+      text-align: center;
+    }
+
+    .sidebar-user {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    }
+
+    .main {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      padding: 0 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .chip-group {
+      display: flex;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .chip {
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: #d5ddf4;
+      font-size: 14px;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, #7c4dff, #955cff);
+      color: white;
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      color: #d6def5;
+      display: grid;
+      place-items: center;
+    }
+
+    .dashboard-bg {
+      position: absolute;
+      inset: 78px 0 0;
+      padding: 28px;
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .bg-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+
+    .bg-card {
+      min-height: 140px;
+      border-radius: 24px;
+      background: rgba(14, 26, 50, 0.45);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(1, 7, 18, 0.48);
+      backdrop-filter: blur(7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .modal {
+      width: min(820px, calc(100vw - 80px));
+      background: linear-gradient(180deg, rgba(15, 24, 46, 0.98), rgba(10, 20, 39, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      padding: 28px 28px 14px;
+    }
+
+    .header-left {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .header-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(124, 77, 255, 0.18);
+      border: 1px solid rgba(124, 77, 255, 0.22);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      color: #cdb8ff;
+      flex-shrink: 0;
+    }
+
+    .title-wrap h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    .title-wrap p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .close-btn {
+      border: none;
+      background: transparent;
+      color: #b8c4e2;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 10px 28px 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px 24px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: inline-block;
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: #dce5fb;
+    }
+
+    .required::after {
+      content: " *";
+      color: var(--danger);
+    }
+
+    .input,
+    .textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(6, 14, 28, 0.35);
+      color: white;
+      border-radius: 14px;
+      outline: none;
+    }
+
+    .input {
+      height: var(--input-h);
+      padding: 0 16px;
+      font-size: 15px;
+    }
+
+    .input:focus,
+    .textarea:focus {
+      border-color: rgba(124, 77, 255, 0.55);
+      box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.14);
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .leading {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #98a7c8;
+    }
+
+    .input.with-icon {
+      padding-left: 46px;
+    }
+
+    .assignee {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: var(--input-h);
+      padding: 0 44px 0 14px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(6, 14, 28, 0.35);
+      border-radius: 14px;
+      position: relative;
+    }
+
+    .mini-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    }
+
+    .caret {
+      position: absolute;
+      right: 16px;
+      color: #95a3c2;
+    }
+
+    .title-counter,
+    .textarea-counter {
+      position: absolute;
+      right: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .title-counter {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .textarea-wrap {
+      position: relative;
+    }
+
+    .textarea {
+      min-height: 118px;
+      resize: none;
+      padding: 16px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .textarea-counter {
+      bottom: 14px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .btn {
+      min-width: 110px;
+      height: 54px;
+      padding: 0 22px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.03);
+      color: #dce5fb;
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c4dff, #9a63ff);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(124, 77, 255, 0.25);
+    }
+
+    @media (max-width: 1024px) {
+      .sidebar { display: none; }
+      .modal { width: min(820px, calc(100vw - 32px)); }
+    }
+
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .modal-footer { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div>
+        <div class="logo">
+          <div class="logo-badge">aiv</div>
+          <div class="logo-text">Nexus</div>
+        </div>
+
+        <div class="section-title">Quy trình</div>
+
+        <nav class="menu">
+          <a href="#" class="menu-item">
+            <span class="menu-icon">⌘</span>
+            <span>Tổng quan</span>
+          </a>
+          <a href="#" class="menu-item active">
+            <span class="menu-icon">◔</span>
+            <span>Quản lý công việc</span>
+          </a>
+          <a href="#" class="menu-item">
+            <span class="menu-icon">▱</span>
+            <span>Dữ liệu</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="avatar">👾</div>
+        <div>Người dùng demo</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="chip-group">
+          <div class="chip active">Quản lý</div>
+          <div class="chip">Volunteer</div>
+        </div>
+        <div class="icon-btn">☼</div>
+        <div class="icon-btn">🔔</div>
+      </div>
+
+      <div class="dashboard-bg">
+        <div class="bg-grid">
+          <div class="bg-card"></div>
+          <div class="bg-card"></div>
+          <div class="bg-card"></div>
+          <div class="bg-card"></div>
+        </div>
+      </div>
+
+      <div class="overlay">
+        <section class="modal">
+          <div class="modal-header">
+            <div class="header-left">
+              <div class="header-icon">✎</div>
+              <div class="title-wrap">
+                <h2>Cập nhật công việc</h2>
+                <p>Điền đầy đủ thông tin để cập nhật công việc một cách chính xác</p>
+              </div>
+            </div>
+            <button class="close-btn" aria-label="Đóng">×</button>
+          </div>
+
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="field">
+                <label class="required">Giao cho</label>
+                <div class="assignee">
+                  <div class="mini-avatar">HN</div>
+                  <span>Hà Nguyễn</span>
+                  <span class="caret">⌄</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="required">Tiêu đề công việc</label>
+                <div class="input-wrap">
+                  <input class="input" type="text" value="Poster final" />
+                  <span class="title-counter">12/120</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="required">Ngày bắt đầu</label>
+                <div class="input-wrap">
+                  <span class="leading">🗓</span>
+                  <input class="input with-icon" type="text" value="07/18/2026" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="required">Ngày kết thúc</label>
+                <div class="input-wrap">
+                  <span class="leading">🗓</span>
+                  <input class="input with-icon" type="text" value="07/19/2026" />
+                </div>
+              </div>
+
+              <div class="field full">
+                <label>Mô tả công việc</label>
+                <div class="textarea-wrap">
+                  <textarea class="textarea">Sắp tới hạn nhưng chưa xong. Cần hoàn thiện thiết kế poster theo feedback lần cuối từ team design.</textarea>
+                  <span class="textarea-counter">92/500</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button class="btn btn-secondary">Hủy bỏ</button>
+              <button class="btn btn-primary">✓ Cập nhật</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "render-operations-pulse",
+  "status": "APPROVED",
+  "source_refs": [
+    "x#y"
+  ],
+  "decisions": [],
+  "blockers": [],
+  "payload": {
+    "view_structure": [
+      "risk_cards"
+    ],
+    "risk_cards": {
+      "min_cards_in_demo": 1
+    },
+    "card_fields": [
+      "risk_level"
+    ],
+    "risk_source": "llm_judgement",
+    "ai_role": "computes_and_ranks_risk",
+    "confirm_gate": "drafts_shown_with_label",
+    "citations_required": false,
+    "forbidden_content_cases": []
+  },
+  "verification": {
+    "commands": [
+      "x"
+    ],
+    "tests": [
+      "y"
+    ],
+    "evidence": [
+      "z"
+    ]
+  }
+}

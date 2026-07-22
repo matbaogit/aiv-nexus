@@ -1,0 +1,47 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "design-idempotency-replay",
+  "status": "APPROVED",
+  "source_refs": [
+    "05_SOLUTION_PACK/06_AI_ARCHITECTURE.md#runtime"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "status": "APPROVED",
+      "owner": "AI Engineer",
+      "summary": "Use deterministic stateful runtime"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "key_policies": [
+      "source_content_hash"
+    ],
+    "step_deduplication": {
+      "status": "DEFINED"
+    },
+    "replay_identity": {
+      "status": "DEFINED"
+    },
+    "reset_boundary": {
+      "status": "DEFINED"
+    },
+    "test_cases": [
+      "CASE-001"
+    ],
+    "canonical_schema_register_ref": "docs/ai/harness/schema/01_CANONICAL_SCHEMA_REGISTER.yaml",
+    "key_basis": "canonical_semantics_not_runtime_aliases"
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_valid_contract"
+    ],
+    "evidence": [
+      "evidence/run-001.json"
+    ]
+  }
+}

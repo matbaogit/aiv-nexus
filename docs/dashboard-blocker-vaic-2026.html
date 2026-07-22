@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIV Nexus — Blocker Dashboard</title>
+  <style>
+    :root {
+      --brand: #723ceb;
+      --brand-dark: #5527bd;
+      --brand-soft: #f2edff;
+      --ink: #17151f;
+      --muted: #706b7a;
+      --line: #ebe8f0;
+      --surface: #ffffff;
+      --canvas: #f7f7fa;
+      --danger: #e34040;
+      --danger-soft: #fff0f0;
+      --warning: #e68a00;
+      --warning-soft: #fff7e8;
+      --success: #189c64;
+      --shadow: 0 12px 32px rgba(36, 24, 67, .07);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+    }
+
+    button { font: inherit; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 238px 1fr; }
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; padding: 26px 18px;
+      background: #15121d; color: #fff; display: flex; flex-direction: column;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; padding: 0 10px 28px; font-size: 18px; font-weight: 780; }
+    .logo-mark { width: 31px; height: 31px; border-radius: 10px; background: linear-gradient(145deg, #9d78f5, var(--brand)); display: grid; place-items: center; }
+    .logo-mark svg { width: 18px; }
+    .workspace { margin: 0 4px 24px; padding: 12px; border: 1px solid #332d40; border-radius: 12px; background: #1e1a27; }
+    .workspace small { color: #9993a6; display: block; margin-bottom: 4px; }
+    .workspace strong { font-size: 13px; }
+    .nav-label { color: #777181; padding: 0 11px 8px; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+    .nav { display: grid; gap: 5px; }
+    .nav a { color: #aaa5b3; text-decoration: none; display: flex; align-items: center; gap: 11px; padding: 11px 12px; border-radius: 10px; font-weight: 620; }
+    .nav a.active { color: #fff; background: var(--brand); }
+    .nav svg { width: 18px; height: 18px; }
+    .sidebar-foot { margin-top: auto; border-top: 1px solid #2d2836; padding: 18px 8px 0; display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; background: #dfd2ff; color: var(--brand-dark); font-size: 11px; font-weight: 800; }
+    .user-meta strong, .user-meta small { display: block; }
+    .user-meta small { color: #8e8899; font-size: 11px; margin-top: 2px; }
+
+    main { min-width: 0; }
+    .topbar { height: 70px; background: rgba(255,255,255,.9); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 34px; backdrop-filter: blur(12px); }
+    .crumb { color: var(--muted); font-size: 13px; }
+    .crumb b { color: var(--ink); }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .updated { color: var(--muted); font-size: 12px; margin-right: 6px; }
+    .icon-btn { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 10px; background: white; display: grid; place-items: center; color: var(--muted); cursor: pointer; }
+    .icon-btn svg { width: 18px; }
+
+    .content { max-width: 1450px; margin: auto; padding: 31px 34px 48px; }
+    .heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .eyebrow { display: flex; align-items: center; gap: 7px; color: var(--brand); text-transform: uppercase; font-size: 11px; letter-spacing: .12em; font-weight: 820; }
+    .eyebrow:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+    h1 { font-size: clamp(25px, 3vw, 34px); margin: 7px 0 5px; letter-spacing: -.035em; line-height: 1.15; }
+    .subtitle { color: var(--muted); margin: 0; }
+    .project-chip { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 12px; box-shadow: 0 4px 14px rgba(36,24,67,.03); }
+    .project-chip .avatar { border-radius: 9px; }
+    .project-chip small, .project-chip strong { display: block; }
+    .project-chip small { color: var(--muted); font-size: 10px; margin-bottom: 2px; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+    .metric { padding: 18px; position: relative; overflow: hidden; }
+    .metric:after { content:""; position:absolute; width:78px; height:78px; right:-28px; top:-29px; border-radius:50%; background: var(--metric-soft, var(--brand-soft)); }
+    .metric-top { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-weight: 650; }
+    .metric-icon { width: 29px; height: 29px; border-radius: 9px; display: grid; place-items: center; background: var(--metric-soft, var(--brand-soft)); color: var(--metric-color, var(--brand)); z-index: 1; }
+    .metric-icon svg { width: 15px; }
+    .metric-value { display: flex; align-items: baseline; gap: 7px; margin-top: 12px; }
+    .metric-value strong { font-size: 28px; letter-spacing: -.04em; }
+    .metric-value span { color: var(--muted); font-size: 11px; }
+
+    .impact { padding: 20px; margin-bottom: 16px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .section-head h2 { font-size: 16px; margin: 0; }
+    .section-head p { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+    .live-pill { border: 1px solid #f1baba; background: var(--danger-soft); color: #bc2727; border-radius: 99px; padding: 6px 10px; font-size: 11px; font-weight: 750; white-space: nowrap; }
+    .live-pill:before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--danger); margin-right:6px; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(227,64,64,.12); } }
+    .flow { display: grid; grid-template-columns: minmax(240px, .88fr) 72px minmax(430px, 1.65fr); align-items: stretch; }
+    .blocker { background: linear-gradient(145deg, #fff5f5, #fff); border: 1px solid #f2c8c8; border-radius: 14px; padding: 17px; }
+    .tag { display:inline-flex; align-items:center; gap:6px; padding:5px 8px; border-radius:7px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; background:#ffe0e0; color:#bc2727; }
+    .blocker h3 { margin: 13px 0 7px; font-size: 17px; letter-spacing: -.02em; }
+    .blocker p { margin: 0 0 15px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .owner { display:flex; align-items:center; gap:9px; padding-top:14px; border-top:1px solid #f0dcdc; }
+    .owner .avatar { background:#f4c9cf; color:#a72334; }
+    .owner small, .owner b { display:block; }
+    .owner small { color:var(--muted); font-size:10px; margin-bottom:2px; }
+    .duration { margin-left:auto; text-align:right; color:#b92c2c; font-size:11px; font-weight:750; }
+    .connector { display:flex; align-items:center; position:relative; }
+    .connector:before { content:""; width:100%; height:2px; background:linear-gradient(90deg,#e68a8a,#bba3f0); }
+    .connector:after { content:""; position:absolute; right:0; width:8px; height:8px; border-top:2px solid #8e62ef; border-right:2px solid #8e62ef; transform:rotate(45deg); }
+    .count { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:white; border:1px solid var(--line); border-radius:99px; padding:4px 7px; color:var(--brand); font-size:10px; font-weight:800; white-space:nowrap; }
+    .task-stack { display:grid; gap:8px; }
+    .task { border:1px solid var(--line); border-radius:12px; padding:13px 14px; display:grid; grid-template-columns: 1fr auto; gap:8px 16px; align-items:center; background:#fff; }
+    .task:hover { border-color:#cfc0f4; transform:translateY(-1px); transition:.18s; }
+    .task-title { display:flex; align-items:center; gap:9px; min-width:0; }
+    .task-title input { accent-color:var(--brand); }
+    .task-title b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; }
+    .status { border-radius:99px; padding:5px 8px; font-size:10px; font-weight:800; white-space:nowrap; }
+    .status.late { background:var(--danger-soft); color:#c22f2f; }
+    .status.soon { background:var(--warning-soft); color:#aa6500; }
+    .status.risk { background:var(--brand-soft); color:var(--brand-dark); }
+    .task-meta { grid-column:1 / -1; display:flex; align-items:center; gap:8px; color:var(--muted); font-size:10px; padding-left:27px; }
+    .mini-avatar { width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:#e9e0ff; color:var(--brand-dark); font-size:8px; font-weight:800; }
+    .dot { width:3px; height:3px; border-radius:50%; background:#b2acb9; }
+
+    .lower { display:grid; grid-template-columns: 1.45fr .8fr; gap:16px; }
+    .panel { padding:20px; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; min-width:650px; }
+    th { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.06em; text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+    td { padding:14px 10px; border-bottom:1px solid #f0eef3; font-size:12px; }
+    tr:last-child td { border-bottom:0; }
+    .person { display:flex; align-items:center; gap:8px; font-weight:700; }
+    .progress { width:92px; height:6px; background:#eeeaf2; border-radius:9px; overflow:hidden; }
+    .progress i { display:block; height:100%; border-radius:9px; background:var(--brand); }
+    .deadline { font-weight:720; }
+    .deadline.red { color:var(--danger); }
+    .deadline.orange { color:var(--warning); }
+    .filter { border:1px solid var(--line); background:#fff; padding:7px 10px; border-radius:9px; color:var(--muted); font-size:11px; cursor:pointer; }
+    .timeline { display:grid; gap:0; }
+    .event { display:grid; grid-template-columns: 20px 1fr; gap:10px; min-height:67px; }
+    .rail { position:relative; display:flex; justify-content:center; }
+    .rail:after { content:""; position:absolute; top:16px; bottom:0; width:1px; background:#e2ddea; }
+    .event:last-child .rail:after { display:none; }
+    .event-dot { width:9px; height:9px; margin-top:4px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 4px var(--brand-soft); z-index:1; }
+    .event.danger .event-dot { background:var(--danger); box-shadow:0 0 0 4px var(--danger-soft); }
+    .event b { display:block; font-size:12px; margin-bottom:4px; }
+    .event p { color:var(--muted); font-size:11px; line-height:1.45; margin:0; }
+    .event time { color:#9b95a2; display:block; font-size:9px; margin-top:5px; }
+
+    @media (max-width: 1050px) {
+      .app { grid-template-columns: 76px 1fr; }
+      .sidebar { padding:25px 10px; }
+      .logo { padding:0 12px 28px; }
+      .logo span, .workspace, .nav-label, .nav a span, .user-meta { display:none; }
+      .nav a { justify-content:center; }
+      .sidebar-foot { justify-content:center; }
+      .metrics { grid-template-columns:repeat(2,1fr); }
+      .flow { grid-template-columns:1fr; gap:12px; }
+      .connector { height:38px; width:2px; justify-self:center; }
+      .connector:before { width:2px; height:100%; }
+      .connector:after { right:-4px; top:auto; bottom:0; transform:rotate(135deg); }
+      .count { top:50%; }
+    }
+    @media (max-width: 760px) {
+      .app { display:block; }
+      .sidebar { display:none; }
+      .topbar { padding:0 18px; }
+      .content { padding:24px 18px 38px; }
+      .heading { align-items:flex-start; flex-direction:column; }
+      .metrics, .lower { grid-template-columns:1fr; }
+      .updated { display:none; }
+      .task { grid-template-columns:1fr; }
+      .status { justify-self:start; margin-left:27px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5 12 4l7 13.5M8 13h8" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span>AIV Nexus</span>
+      </div>
+      <div class="workspace"><small>Không gian làm việc</small><strong>VAIC 2026 ▾</strong></div>
+      <div class="nav-label">Điều hành</div>
+      <nav class="nav">
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Tổng quan</span></a>
+        <a href="#" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01M10.3 3.8 2.6 17.1A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.9L13.7 3.8a2 2 0 0 0-3.4 0Z"/></svg><span>Blocker</span></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Công việc</span></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2m0-8a4 4 0 0 1 6 4v2"/></svg><span>Đội ngũ</span></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18M7 16l4-5 4 3 5-7"/></svg><span>Báo cáo</span></a>
+      </nav>
+      <div class="sidebar-foot"><div class="avatar">PL</div><div class="user-meta"><strong>Phương Linh</strong><small>Project Lead</small></div></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="crumb">Dự án / <b>Sự kiện VAIC 2026</b></div>
+        <div class="top-actions">
+          <span class="updated">Cập nhật lúc 14:32</span>
+          <button class="icon-btn" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+          <button class="icon-btn" aria-label="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="heading">
+          <div><div class="eyebrow">Giám sát rủi ro</div><h1>Blocker đang ảnh hưởng tiến độ</h1><p class="subtitle">Theo dõi nguyên nhân và tác động đến từng volunteer trong dự án.</p></div>
+          <div class="project-chip"><div class="avatar">V26</div><div><small>DỰ ÁN ĐANG CHỌN</small><strong>Sự kiện VAIC 2026</strong></div></div>
+        </section>
+
+        <section class="metrics" aria-label="Chỉ số tổng quan">
+          <article class="card metric" style="--metric-color:var(--danger);--metric-soft:var(--danger-soft)"><div class="metric-top"><span>Blocker đang mở</span><span class="metric-icon">!</span></div><div class="metric-value"><strong>01</strong><span>cần xử lý ngay</span></div></article>
+          <article class="card metric"><div class="metric-top"><span>Task bị ảnh hưởng</span><span class="metric-icon">↗</span></div><div class="metric-value"><strong>03</strong><span>cùng dự án</span></div></article>
+          <article class="card metric" style="--metric-color:var(--danger);--metric-soft:var(--danger-soft)"><div class="metric-top"><span>Đã trễ hạn</span><span class="metric-icon">−</span></div><div class="metric-value"><strong>01</strong><span>quá hạn 1 ngày</span></div></article>
+          <article class="card metric" style="--metric-color:var(--warning);--metric-soft:var(--warning-soft)"><div class="metric-top"><span>Sắp đến hạn</span><span class="metric-icon">◷</span></div><div class="metric-value"><strong>02</strong><span>trong 48 giờ</span></div></article>
+        </section>
+
+        <section class="card impact">
+          <div class="section-head"><div><h2>Chuỗi tác động</h2><p>Một blocker từ team Design đang chặn đồng thời 3 đầu việc.</p></div><span class="live-pill">Đang diễn ra · 3 ngày</span></div>
+          <div class="flow">
+            <article class="blocker"><span class="tag">Blocker mức cao</span><h3>Banner truyền thông chưa hoàn tất</h3><p>File thiết kế cuối chưa được bàn giao, khiến các nội dung phụ thuộc không thể xuất bản đúng kế hoạch.</p><div class="owner"><div class="avatar">DS</div><div><small>NGƯỜI/TEAM BLOCK</small><b>Team Design</b></div><div class="duration">Chậm 3 ngày</div></div></article>
+            <div class="connector"><span class="count">chặn 3 task</span></div>
+            <div class="task-stack">
+              <article class="task"><div class="task-title"><input type="checkbox" disabled><b>Đăng bài công bố sự kiện trên Facebook</b></div><span class="status late">Đã trễ hạn</span><div class="task-meta"><span class="mini-avatar">MH</span><b>Minh Hoàng</b><span class="dot"></span><span>Volunteer Truyền thông</span><span class="dot"></span><span>Hạn: 16/07</span></div></article>
+              <article class="task"><div class="task-title"><input type="checkbox" disabled><b>Gửi email mời diễn giả &amp; đối tác</b></div><span class="status soon">Còn 18 giờ</span><div class="task-meta"><span class="mini-avatar">TL</span><b>Thảo Linh</b><span class="dot"></span><span>Volunteer Đối ngoại</span><span class="dot"></span><span>Hạn: 18/07</span></div></article>
+              <article class="task"><div class="task-title"><input type="checkbox" disabled><b>Cập nhật landing page đăng ký</b></div><span class="status risk">Có nguy cơ trễ</span><div class="task-meta"><span class="mini-avatar">QD</span><b>Quang Duy</b><span class="dot"></span><span>Volunteer Website</span><span class="dot"></span><span>Hạn: 19/07</span></div></article>
+            </div>
+          </div>
+        </section>
+
+        <div class="lower">
+          <section class="card panel">
+            <div class="section-head"><div><h2>Chi tiết tiến độ volunteer</h2><p>Mức hoàn thành trước khi bị chặn bởi banner.</p></div><button class="filter" id="filterBtn">Tất cả trạng thái ▾</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Volunteer</th><th>Đầu việc</th><th>Tiến độ</th><th>Deadline</th><th>Trạng thái</th></tr></thead><tbody>
+              <tr><td><span class="person"><span class="mini-avatar">MH</span>Minh Hoàng</span></td><td>Bài công bố Facebook</td><td><div class="progress"><i style="width:75%;background:var(--danger)"></i></div></td><td class="deadline red">16/07 · quá 1 ngày</td><td><span class="status late">Trễ hạn</span></td></tr>
+              <tr><td><span class="person"><span class="mini-avatar">TL</span>Thảo Linh</span></td><td>Email mời đối tác</td><td><div class="progress"><i style="width:60%;background:var(--warning)"></i></div></td><td class="deadline orange">18/07 · còn 18h</td><td><span class="status soon">Sắp trễ</span></td></tr>
+              <tr><td><span class="person"><span class="mini-avatar">QD</span>Quang Duy</span></td><td>Landing page đăng ký</td><td><div class="progress"><i style="width:45%"></i></div></td><td class="deadline">19/07 · còn 42h</td><td><span class="status risk">Rủi ro</span></td></tr>
+            </tbody></table></div>
+          </section>
+
+          <section class="card panel">
+            <div class="section-head"><div><h2>Diễn biến blocker</h2><p>Cập nhật gần nhất từ các team.</p></div></div>
+            <div class="timeline">
+              <div class="event danger"><div class="rail"><span class="event-dot"></span></div><div><b>Hệ thống cảnh báo trễ hạn</b><p>Task của Minh Hoàng đã vượt deadline.</p><time>HÔM NAY · 09:00</time></div></div>
+              <div class="event"><div class="rail"><span class="event-dot"></span></div><div><b>Design dời lịch bàn giao</b><p>Banner dự kiến hoàn tất vào cuối ngày 18/07.</p><time>HÔM QUA · 16:40</time></div></div>
+              <div class="event"><div class="rail"><span class="event-dot"></span></div><div><b>Blocker được ghi nhận</b><p>3 volunteer xác nhận chưa thể tiếp tục.</p><time>15/07 · 10:15</time></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const filterBtn = document.getElementById('filterBtn');
+    const labels = ['Tất cả trạng thái ▾', 'Chỉ task khẩn cấp ▾'];
+    let selected = 0;
+    filterBtn.addEventListener('click', () => {
+      selected = (selected + 1) % labels.length;
+      filterBtn.textContent = labels[selected];
+      document.querySelectorAll('tbody tr').forEach((row, index) => {
+        row.style.display = selected === 1 && index === 2 ? 'none' : '';
+      });
+    });
+  </script>
+</body>
+</html>

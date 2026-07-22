@@ -1,0 +1,245 @@
+{
+  "_note": "SYNTHETIC scenario cho baseline nhieu chuong trinh — Phuong DA DUYET noi dung (Duc+Phuong ra). Van la synthetic, KHONG vao demo DB (subdir); chi minh hoa scale o BASELINE.md.",
+  "_synthetic": true,
+  "_status": "BA-approved (Duc+Phuong ra noi dung 18/07)",
+  "_theme": "Ngày hội hiến máu nhân đạo",
+  "_difficulty": "medium",
+  "teams": [
+    {
+      "name": "Y tế"
+    },
+    {
+      "name": "Truyền thông"
+    },
+    {
+      "name": "Hậu cần"
+    },
+    {
+      "name": "Tình nguyện"
+    }
+  ],
+  "persons": [
+    {
+      "name": "Phúc"
+    },
+    {
+      "name": "Hà"
+    },
+    {
+      "name": "Quyên"
+    },
+    {
+      "name": "Khánh"
+    },
+    {
+      "name": "Vy"
+    },
+    {
+      "name": "Long"
+    }
+  ],
+  "sources": [
+    {
+      "type": "status_update",
+      "author": "Phúc",
+      "team": "Y tế",
+      "created_at": "T-1",
+      "content": "Viện huyết học xác nhận cử sáu bác sĩ và bốn điều dưỡng tới lấy máu ngày 20.",
+      "seed_ref": "S-00"
+    },
+    {
+      "type": "status_update",
+      "author": "Khánh",
+      "team": "Hậu cần",
+      "created_at": "T-2",
+      "content": "Hội trường phường mượn được rồi, nhưng một máy lạnh hỏng, đang chờ họ sửa.",
+      "seed_ref": "S-01"
+    },
+    {
+      "type": "status_update",
+      "author": "Quyên",
+      "team": "Truyền thông",
+      "created_at": "T-3",
+      "content": "Poster kêu gọi hiến máu xong, chờ chị Hà duyệt nội dung y khoa mới in.",
+      "seed_ref": "S-02"
+    },
+    {
+      "type": "status_update",
+      "author": "Vy",
+      "team": "Tình nguyện",
+      "created_at": "T-4",
+      "content": "Đăng ký online được 210 người, nhưng nhiều bạn chưa điền nhóm máu.",
+      "seed_ref": "S-03"
+    },
+    {
+      "type": "status_update",
+      "author": "Khánh",
+      "team": "Hậu cần",
+      "created_at": "T-5",
+      "content": "Suất ăn nhẹ cho người hiến máu em liên hệ hai nơi, đang chờ báo giá.",
+      "seed_ref": "S-04"
+    },
+    {
+      "type": "status_update",
+      "author": "Phúc",
+      "team": "Y tế",
+      "created_at": "T-6",
+      "content": "Bộ test nhanh trước khi hiến còn thiếu, nhà cung cấp hẹn giao sát ngày, hơi lo.",
+      "seed_ref": "S-05"
+    },
+    {
+      "type": "status_update",
+      "author": "Long",
+      "team": "Truyền thông",
+      "created_at": "T-1",
+      "content": "Bài fanpage lên lịch rồi, còn link đăng ký chờ bên kỹ thuật gắn.",
+      "seed_ref": "S-06"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Hà",
+      "team": "Y tế",
+      "created_at": "T-2",
+      "content": "Họp: chị Hà chốt chỉ nhận người hiến 18 đến 60 tuổi đủ cân nặng cho an toàn.",
+      "seed_ref": "S-07"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Hà",
+      "team": "Hậu cần",
+      "created_at": "T-3",
+      "content": "Chốt dời bàn tiếp đón ra sảnh ngoài cho thoáng, tránh đông trong hội trường.",
+      "seed_ref": "S-08"
+    }
+  ],
+  "tasks": [
+    {
+      "seed_key": "T-01",
+      "title": "Mời ê-kíp y tế lấy máu",
+      "state": "confirmed",
+      "owner": "Hà",
+      "team": "Truyền thông",
+      "source_ref": "S-01"
+    },
+    {
+      "seed_key": "T-02",
+      "title": "Mượn và kiểm tra hội trường",
+      "state": "confirmed",
+      "owner": "Quyên",
+      "team": "Hậu cần",
+      "deadline_at": "T+2",
+      "source_ref": "S-02"
+    },
+    {
+      "seed_key": "T-03",
+      "title": "Thiết kế poster kêu gọi",
+      "state": "confirmed",
+      "owner": "Khánh",
+      "team": "Tình nguyện",
+      "deadline_at": "T+3",
+      "source_ref": "S-03"
+    },
+    {
+      "seed_key": "T-04",
+      "title": "Mở đăng ký hiến máu",
+      "state": "confirmed",
+      "team": "Y tế",
+      "deadline_at": "T+4",
+      "source_ref": "S-04"
+    },
+    {
+      "seed_key": "T-05",
+      "title": "Đặt suất ăn nhẹ",
+      "state": "confirmed",
+      "owner": "Long",
+      "team": "Truyền thông",
+      "source_ref": "S-05"
+    },
+    {
+      "seed_key": "T-06",
+      "title": "Chuẩn bị bộ test nhanh",
+      "state": "confirmed",
+      "owner": "Phúc",
+      "team": "Hậu cần",
+      "deadline_at": "T+6",
+      "source_ref": "S-06"
+    },
+    {
+      "seed_key": "T-07",
+      "title": "Lên bài truyền thông",
+      "state": "confirmed",
+      "owner": "Hà",
+      "team": "Tình nguyện",
+      "deadline_at": "T+7",
+      "source_ref": "S-07"
+    },
+    {
+      "seed_key": "T-08",
+      "title": "Sắp xếp bàn tiếp đón",
+      "state": "confirmed",
+      "team": "Y tế",
+      "deadline_at": "T+8",
+      "source_ref": "S-08"
+    }
+  ],
+  "blockers": [
+    {
+      "seed_key": "B-01",
+      "title": "Poster chờ duyệt nội dung y khoa",
+      "state": "confirmed",
+      "owner": "Hà",
+      "team": "Truyền thông",
+      "source_ref": "S-01",
+      "type": "approval",
+      "affected_work": "Poster chờ duyệt nội dung y khoa",
+      "dependency_owner_or_team": "Quyên"
+    },
+    {
+      "seed_key": "B-02",
+      "title": "Máy lạnh hội trường hỏng chưa sửa",
+      "state": "confirmed",
+      "owner": "Quyên",
+      "team": "Hậu cần",
+      "deadline_at": "T+2",
+      "source_ref": "S-02",
+      "type": "external_dependency",
+      "affected_work": "Máy lạnh hội trường hỏng chưa sửa",
+      "dependency_owner_or_team": "Khánh"
+    },
+    {
+      "seed_key": "B-03",
+      "title": "Bộ test nhanh giao sát ngày",
+      "state": "confirmed",
+      "owner": "Khánh",
+      "team": "Tình nguyện",
+      "deadline_at": "T+3",
+      "source_ref": "S-03",
+      "type": "resource_access",
+      "affected_work": "Bộ test nhanh giao sát ngày",
+      "dependency_owner_or_team": "Vy"
+    }
+  ],
+  "decisions": [
+    {
+      "seed_key": "D-01",
+      "title": "Chỉ nhận người hiến 18–60 tuổi đủ chuẩn",
+      "state": "confirmed",
+      "owner": "Hà",
+      "team": "Truyền thông",
+      "source_ref": "S-01",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "chị Hà"
+    },
+    {
+      "seed_key": "D-02",
+      "title": "Dời bàn tiếp đón ra sảnh ngoài",
+      "state": "confirmed",
+      "owner": "Quyên",
+      "team": "Hậu cần",
+      "deadline_at": "T+2",
+      "source_ref": "S-02",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "chị Hà"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Route public: copy file này vào /run/preview-routes/ (KHÔNG đụng 00-tls.yml).
+# Traefik host-level do TEAM tự dựng/quản trên server thi (KHÔNG phải hạ tầng BTC);
+# upstream = port host đã publish (8100/8101).
+# Nếu Traefik chạy trong container (không host network): đổi 127.0.0.1 → 172.17.0.1.
+http:
+  routers:
+    aiv-nexus-api:
+      rule: "Host(`aiv-nexus.vaic.matbao.ai`) && PathPrefix(`/api`)"
+      service: aiv-nexus-api
+      entryPoints: [websecure]
+      tls:
+        certResolver: le
+    aiv-nexus-web:
+      rule: "Host(`aiv-nexus.vaic.matbao.ai`)"
+      service: aiv-nexus-web
+      entryPoints: [websecure]
+      tls:
+        certResolver: le
+  services:
+    aiv-nexus-api:
+      loadBalancer:
+        servers:
+          - url: "http://172.17.0.1:8100"
+    aiv-nexus-web:
+      loadBalancer:
+        servers:
+          - url: "http://172.17.0.1:8101"

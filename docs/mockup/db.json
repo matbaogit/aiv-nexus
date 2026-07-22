@@ -1,0 +1,415 @@
+{
+  "documents": [
+    {
+      "id": "doc-1",
+      "title": "Bản cập nhật tuần - Team Community - 17/07/2026",
+      "content": "Team Community đã xong nội dung form đăng ký workshop. Tuy nhiên chưa thể open form vì đang chờ poster final từ Design. Nếu không có poster trước 17:00 hôm nay, kế hoạch mở đăng ký ngày mai và social announcement sẽ phải lùi.",
+      "date": "2026-07-17",
+      "author": "Khánh Linh (Community Lead)",
+      "team": "Community",
+      "type": "weekly_update",
+      "processedAt": "2026-07-17T09:40:00.000Z"
+    },
+    {
+      "id": "doc-2",
+      "title": "Biên bản họp Ban Tổ Chức - Quyết định định hướng Workshop",
+      "content": "BIÊN BẢN HỌP BAN TỔ CHỨC AIV\nThời gian: 09h00 ngày 08/07/2026\nThành phần: Minh Anh, Thu Trang, Khánh Linh, Quang Hùng.\nNội dung & Quyết định:\n1. Quyết định tổ chức workshop offline tại Hà Nội thay vì trực tuyến để tăng khả năng tương tác trực tiếp (hands-on) và kết nối cộng đồng. Không gian được hỗ trợ bởi đối tác venue partner.\n2. Thống nhất giới hạn số lượng đăng ký tham gia tối đa ở mức 150 người để đảm bảo chất lượng hướng dẫn kỹ thuật từ đội ngũ hỗ trợ.\n3. Quy trình check-in: Sẽ sử dụng mã QR kết hợp danh sách dự phòng bằng giấy in sẵn. Mọi trường hợp phát sinh hoặc thiếu tên sẽ được chuyển trực tiếp cho Ops Lead Quang Hùng xử lý, tình nguyện viên không tự ý thêm người ngoài danh sách.",
+      "date": "2026-07-08",
+      "author": "Minh Anh (Program Lead)",
+      "team": "Program",
+      "type": "meeting_note",
+      "processedAt": "2026-07-08T10:00:00.000Z"
+    },
+    {
+      "id": "doc-3",
+      "title": "Cập nhật tiến độ slide và học liệu - Team Program",
+      "content": "Nội dung 4 session hands-on đã draft xong khoảng 80%. Phần đóng gói handout còn chờ slide template từ Design (bạn Bảo Châu phụ trách), nên chưa gửi được cho speaker review.",
+      "date": "2026-07-16",
+      "author": "Ngọc Mai (Curriculum Volunteer)",
+      "team": "Program",
+      "type": "weekly_update",
+      "processedAt": "2026-07-16T16:20:00.000Z"
+    },
+    {
+      "id": "doc-4",
+      "title": "Cập nhật khẩn cấp - Volunteer Recruitment",
+      "content": "Form tuyển volunteer on-site đã dựng xong trên Google Form. Đang chờ chị Khánh Linh approve trước khi public. Nếu chiều nay chưa duyệt, Ops sẽ không đủ lead time để chốt ca chiều.",
+      "date": "2026-07-17",
+      "author": "An Khang (Registration Volunteer)",
+      "team": "Community",
+      "type": "weekly_update",
+      "processedAt": "2026-07-17T11:05:00.000Z"
+    },
+    {
+      "id": "doc-5",
+      "title": "Khó khăn phân bổ nhân sự - Team Operations",
+      "content": "Em chưa chốt được volunteer roster buổi chiều vì đang bị kéo sang prep logistics cho một session khác của AIV tuần này. Roster workshop 15/08 sẽ trễ nếu không có người support ops trước thứ Hai.",
+      "date": "2026-07-17",
+      "author": "Quang Hùng (Ops Lead)",
+      "team": "Operations",
+      "type": "weekly_update",
+      "processedAt": "2026-07-17T13:10:00.000Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1",
+      "documentId": "doc-1",
+      "title": "Deliver poster final",
+      "owner": "Đức Huy",
+      "team": "Design",
+      "deadline": "2026-07-17",
+      "status": "in_progress",
+      "progress": 80,
+      "sourceQuote": "chờ poster final từ Design. Nếu không có poster trước 17:00 hôm nay"
+    },
+    {
+      "id": "task-2",
+      "documentId": "doc-1",
+      "title": "Open registration form",
+      "owner": "An Khang",
+      "team": "Community",
+      "deadline": "2026-07-18",
+      "status": "blocked",
+      "progress": 10,
+      "sourceQuote": "chưa thể open form vì đang chờ poster final từ Design."
+    },
+    {
+      "id": "task-3",
+      "documentId": "doc-1",
+      "title": "Launch social announcement pack",
+      "owner": "Khánh Linh",
+      "team": "Community",
+      "deadline": "2026-07-18",
+      "status": "blocked",
+      "progress": 20,
+      "sourceQuote": "kế hoạch mở đăng ký ngày mai và social announcement sẽ phải lùi."
+    },
+    {
+      "id": "task-4",
+      "documentId": "doc-2",
+      "title": "Finalize workshop agenda v2",
+      "owner": "Minh Anh",
+      "team": "Program",
+      "deadline": "2026-07-05",
+      "status": "completed",
+      "progress": 100,
+      "sourceQuote": "Quyết định tổ chức workshop offline tại Hà Nội"
+    },
+    {
+      "id": "task-5",
+      "documentId": "doc-3",
+      "title": "Package session handouts",
+      "owner": "Ngọc Mai",
+      "team": "Program",
+      "deadline": "2026-07-25",
+      "status": "in_progress",
+      "progress": 50,
+      "sourceQuote": "Phần đóng gói handout còn chờ slide template từ Design"
+    },
+    {
+      "id": "task-6",
+      "documentId": "doc-3",
+      "title": "Deliver slide template",
+      "owner": "Bảo Châu",
+      "team": "Design",
+      "deadline": "2026-07-22",
+      "status": "in_progress",
+      "progress": 40,
+      "sourceQuote": "chờ slide template từ Design (bạn Bảo Châu phụ trách)"
+    },
+    {
+      "id": "task-7",
+      "documentId": "doc-4",
+      "title": "Approve volunteer application form",
+      "owner": "Khánh Linh",
+      "team": "Community",
+      "deadline": "2026-07-17",
+      "status": "blocked",
+      "progress": 30,
+      "sourceQuote": "Đang chờ chị Khánh Linh approve trước khi public."
+    },
+    {
+      "id": "task-8",
+      "documentId": "doc-5",
+      "title": "Build volunteer roster afternoon",
+      "owner": "Quang Hùng",
+      "team": "Operations",
+      "deadline": "2026-07-20",
+      "status": "blocked",
+      "progress": 0,
+      "sourceQuote": "Em chưa chốt được volunteer roster buổi chiều"
+    },
+    {
+      "id": "task-9",
+      "documentId": "doc-2",
+      "title": "Confirm venue run-of-show",
+      "owner": "Thu Trang",
+      "team": "Partnership",
+      "deadline": "2026-07-14",
+      "status": "in_progress",
+      "progress": 15,
+      "sourceQuote": "Không gian được hỗ trợ bởi đối tác venue partner."
+    },
+    {
+      "id": "task-10",
+      "documentId": "doc-5",
+      "title": "Prepare check-in kit (QR + paper list)",
+      "owner": "Hà My",
+      "team": "Operations",
+      "deadline": "2026-08-10",
+      "status": "pending",
+      "progress": 0,
+      "sourceQuote": "Sẽ sử dụng mã QR kết hợp danh sách dự phòng bằng giấy in sẵn."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "block-1",
+      "documentId": "doc-1",
+      "taskName": "Open registration form",
+      "description": "Chờ poster final từ Design Lead (Đức Huy).",
+      "owner": "Đức Huy",
+      "team": "Design",
+      "status": "active",
+      "sourceQuote": "chưa thể open form vì đang chờ poster final từ Design."
+    },
+    {
+      "id": "block-2",
+      "documentId": "doc-3",
+      "taskName": "Package session handouts",
+      "description": "Slide template chưa xong, do Design Volunteer (Bảo Châu) phụ trách.",
+      "owner": "Bảo Châu",
+      "team": "Design",
+      "status": "active",
+      "sourceQuote": "Phần đóng gói handout còn chờ slide template từ Design (bạn Bảo Châu phụ trách)"
+    },
+    {
+      "id": "block-3",
+      "documentId": "doc-4",
+      "taskName": "Approve volunteer application form",
+      "description": "Volunteer form chưa được Community Lead duyệt.",
+      "owner": "Khánh Linh",
+      "team": "Community",
+      "status": "active",
+      "sourceQuote": "Đang chờ chị Khánh Linh approve trước khi public."
+    },
+    {
+      "id": "block-4",
+      "documentId": "doc-5",
+      "taskName": "Build volunteer roster afternoon",
+      "description": "Ops Lead chưa chốt roster vì đang chạy chuẩn bị logistics cho sự kiện khác.",
+      "owner": "Quang Hùng",
+      "team": "Operations",
+      "status": "active",
+      "sourceQuote": "Em chưa chốt được volunteer roster buổi chiều vì đang bị kéo sang prep logistics cho một session khác"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec-1",
+      "documentId": "doc-2",
+      "title": "Tổ chức Workshop Offline tại Hà Nội",
+      "context": "Ưu tiên khả năng thực hành hands-on và gắn kết cộng đồng trực tiếp.",
+      "team": "Program",
+      "date": "2026-07-08",
+      "sourceQuote": "Quyết định tổ chức workshop offline tại Hà Nội thay vì trực tuyến để tăng khả năng tương tác trực tiếp (hands-on) và kết nối cộng đồng."
+    },
+    {
+      "id": "dec-2",
+      "documentId": "doc-2",
+      "title": "Giới hạn số lượng đăng ký tối đa 150 người",
+      "context": "Đảm bảo chất lượng hướng dẫn kỹ thuật chi tiết từ đội ngũ tình nguyện viên hỗ trợ.",
+      "team": "Program",
+      "date": "2026-07-08",
+      "sourceQuote": "Thống nhất giới hạn số lượng đăng ký tham gia tối đa ở mức 150 người để đảm bảo chất lượng hướng dẫn kỹ thuật từ đội ngũ hỗ trợ."
+    },
+    {
+      "id": "dec-3",
+      "documentId": "doc-2",
+      "title": "Sử dụng QR kết hợp danh sách giấy dự phòng để check-in",
+      "context": "Tránh phụ thuộc hoàn toàn vào mạng kết nối, các trường hợp lỗi chuyển tiếp cho Ops Lead giải quyết.",
+      "team": "Operations",
+      "date": "2026-07-08",
+      "sourceQuote": "Sử dụng mã QR kết hợp danh sách dự phòng bằng giấy in sẵn. Mọi trường hợp phát sinh hoặc thiếu tên sẽ được chuyển trực tiếp cho Ops Lead Quang Hùng xử lý."
+    },
+    {
+      "id": "dec-4",
+      "documentId": "doc-1",
+      "title": "Không mở form đăng ký trước khi có poster final",
+      "context": "Để duy trì tính thống nhất về thương hiệu của tổ chức trên các kênh social media.",
+      "team": "Community",
+      "date": "2026-07-12",
+      "sourceQuote": "Không mở form đăng ký trước khi có poster final để tránh brand inconsistency trên social."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep-1",
+      "documentId": "doc-1",
+      "task": "Open registration form",
+      "blockedBy": "Deliver poster final",
+      "owner": "Đức Huy",
+      "team": "Design",
+      "sourceQuote": "chưa thể open form vì đang chờ poster final từ Design."
+    },
+    {
+      "id": "dep-2",
+      "documentId": "doc-3",
+      "task": "Package session handouts",
+      "blockedBy": "Deliver slide template",
+      "owner": "Bảo Châu",
+      "team": "Design",
+      "sourceQuote": "Phần đóng gói handout còn chờ slide template từ Design"
+    },
+    {
+      "id": "dep-3",
+      "documentId": "doc-4",
+      "task": "Build volunteer roster afternoon",
+      "blockedBy": "Approve volunteer application form",
+      "owner": "Khánh Linh",
+      "team": "Community",
+      "sourceQuote": "Nếu chiều nay chưa duyệt, Ops sẽ không đủ lead time để chốt ca chiều."
+    }
+  ],
+  "persons": [
+    {
+      "id": "p01",
+      "name": "Minh Anh",
+      "team": "Program",
+      "auto_created": false,
+      "mention_source_ids": ["doc-2"]
+    },
+    {
+      "id": "p02",
+      "name": "Khánh Linh",
+      "team": "Community",
+      "auto_created": false,
+      "mention_source_ids": ["doc-1", "doc-2", "doc-4"]
+    },
+    {
+      "id": "p03",
+      "name": "Đức Huy",
+      "team": "Design",
+      "auto_created": false,
+      "mention_source_ids": ["doc-1"]
+    },
+    {
+      "id": "p04",
+      "name": "Thu Trang",
+      "team": "Partnership",
+      "auto_created": false,
+      "mention_source_ids": ["doc-2"]
+    },
+    {
+      "id": "p05",
+      "name": "Quang Hùng",
+      "team": "Operations",
+      "auto_created": false,
+      "mention_source_ids": ["doc-2", "doc-5"]
+    },
+    {
+      "id": "p06",
+      "name": "Ngọc Mai",
+      "team": "Program",
+      "auto_created": false,
+      "mention_source_ids": ["doc-3"]
+    },
+    {
+      "id": "p07",
+      "name": "An Khang",
+      "team": "Community",
+      "auto_created": false,
+      "mention_source_ids": ["doc-4"]
+    },
+    {
+      "id": "p08",
+      "name": "Bảo Châu",
+      "team": "Design",
+      "auto_created": false,
+      "mention_source_ids": ["doc-3"]
+    },
+    {
+      "id": "p09",
+      "name": "Nhật Minh",
+      "team": "Volunteers",
+      "auto_created": false,
+      "mention_source_ids": ["doc-2"]
+    },
+    {
+      "id": "p10",
+      "name": "Hà My",
+      "team": "Operations",
+      "auto_created": false,
+      "mention_source_ids": ["doc-2"]
+    }
+  ],
+  "teams": [
+    {
+      "id": "t-prog",
+      "name": "Program",
+      "auto_created": false,
+      "mention_source_ids": ["doc-2", "doc-3"]
+    },
+    {
+      "id": "t-comm",
+      "name": "Community",
+      "auto_created": false,
+      "mention_source_ids": ["doc-1", "doc-2", "doc-4"]
+    },
+    {
+      "id": "t-desn",
+      "name": "Design",
+      "auto_created": false,
+      "mention_source_ids": ["doc-1", "doc-3"]
+    },
+    {
+      "id": "t-part",
+      "name": "Partnership",
+      "auto_created": false,
+      "mention_source_ids": ["doc-2"]
+    },
+    {
+      "id": "t-ops",
+      "name": "Operations",
+      "auto_created": false,
+      "mention_source_ids": ["doc-2", "doc-5"]
+    },
+    {
+      "id": "t-vol",
+      "name": "Volunteers",
+      "auto_created": false,
+      "mention_source_ids": ["doc-2"]
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "audit-1",
+      "timestamp": "2026-07-08T10:00:00.000Z",
+      "actor": "Minh Anh",
+      "action": "auto_commit",
+      "entityType": "document",
+      "entityId": "doc-2",
+      "details": "Tự động trích xuất Biên bản họp Ban Tổ Chức ngày 08/07."
+    },
+    {
+      "id": "audit-2",
+      "timestamp": "2026-07-16T16:20:00.000Z",
+      "actor": "Ngọc Mai",
+      "action": "auto_commit",
+      "entityType": "document",
+      "entityId": "doc-3",
+      "details": "Tự động trích xuất cập nhật tiến độ học liệu & slide của Team Program."
+    },
+    {
+      "id": "audit-3",
+      "timestamp": "2026-07-17T09:40:00.000Z",
+      "actor": "Khánh Linh",
+      "action": "auto_commit",
+      "entityType": "document",
+      "entityId": "doc-1",
+      "details": "Tự động trích xuất cập nhật tuần Team Community và gắn cờ rủi ro poster thiết kế."
+    }
+  ],
+  "risks": []
+}

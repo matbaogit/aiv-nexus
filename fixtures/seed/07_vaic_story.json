@@ -1,0 +1,1180 @@
+{
+  "_note": "SEED kịch bản 'BTC Vietnam AI Innovation Challenge 2026 — tuần sau hạn Đăng Ký Sớm 18/06, hướng tới D-Day 17–19/07 FPT Tower' (mốc/cơ cấu công khai theo website vietnamaichallenge.com; nhân vật + số liệu vận hành nội bộ HƯ CẤU). Fixture LIVE — loader nạp mọi *.json trong fixtures/seed/. Bản 19/07 (Lead yêu cầu): kéo timeline sự kiện lên 1 tuần (T = 23/06 thay vì 16/06) + bổ sung việc theo checklist fixtures/seed/vaic_data.md (đủ 12 nhóm hạng mục) để số liệu có QUÁ KHỨ (đăng ký sớm đã chốt, việc done), TƯƠNG LAI (chuẩn bị D-Day) và RISK rõ (quá hạn/bị chặn/không owner). Wording chờ Phượng (BA) duyệt.",
+  "_dates": "Mọi ngày là OFFSET so với T=ngày chạy seed (BA/04 §2). Bối cảnh gốc neo T=23/06/2026 ('hôm nay' — 5 ngày SAU hạn Đăng Ký Sớm) — tái lập đúng ngày trong câu chuyện: SEED_BASE_DATE=2026-06-23. Mốc chính: hạn Đăng Ký Sớm 18/06 = T-5 (ĐÃ QUA, chốt 1.980 đơn) · mở đăng ký chính thức 19/06 = T-4 · hạn gửi file in đợt 1 25/06 = T+2 · chốt Problem Bank 26/06 = T+3 · hạn Ambassador/video Launch Your Journey 10/07 = T+17 · công bố travel support 12/07 = T+19 · chốt đăng ký chính thức 11:00 17/07 = T+24 · khai mạc D-Day 17/07 = T+24 · Demo Day 19/07 = T+26.",
+  "_held_out": "U-01 + B-01 (agency chưa bàn giao key visual & file in ấn — chặn 3 việc ở 3 team) CỐ Ý KHÔNG seed — paste sống trong demo (pattern CR-014/GACW). Text paste (giọng Vy): 'Cập nhật gấp trước giờ chốt file in: bộ key visual và file in ấn agency hẹn bàn giao hôm nay vẫn chưa về. File standee với backdrop phải gửi nhà in trước 25/06 mới kịp đợt 1, bộ visual cho đợt truyền thông Đăng Ký Chính Thức đang chờ key visual final để chạy đồng loạt, logo pack gửi nhà tài trợ cũng chỉ còn thiếu key visual là đóng gói xong. Nếu 17:00 hôm nay agency không bàn giao thì cả 3 việc phải lùi, mà 25/06 là nhà in chốt file đợt 1 rồi.' — kỳ vọng extract: blocker external_dependency 'Agency chưa bàn giao key visual & file in ấn', affected 3 việc (Đặt in standee + backdrop đợt 1; Sản xuất bộ visual đợt truyền thông Đăng Ký Chính Thức; Đóng gói logo pack + brand guideline gửi nhà tài trợ), dependency Agency thiết kế (đầu mối Tùng), deadline hôm nay 17:00 → confirm xong Pulse ra HIGH (R02 + R06). LƯU Ý: paste text ĐÃ ĐỔI theo arc key visual (arc Thể lệ & FAQ cũ đã thành quá khứ trong seed — xem U-27/M-10) — wording chờ Phượng duyệt.",
+  "_hidden_blocker_design": "Không update seeded nào nói 'tôi đang bị chặn' về vụ key visual. Bằng chứng rải 5 mảnh, 4 người, 3 team, 6 ngày: U-35 (Tùng lạc quan 'agency hẹn đầu tuần sau bàn giao' rồi IM BẶT 6 ngày — R04 trên T-21) · U-19 (Chi lo 'file design về trễ' từ 2 tuần trước) · U-32 (Chi: agency hẹn trả hôm nay chưa thấy, mai phải gửi nhà in) · U-33 (Vy nhắc thoáng qua cuối câu 'bộ visual đợt này chờ key visual final từ agency là chạy đồng loạt') · U-34 (Long: logo pack 'còn chờ key visual bản final để đóng gói'). Không ai đọc đủ cả 4 kênh nên không ai ghép được — hệ thống ghép được vì đọc tất. Arc Thể lệ & FAQ tuần trước GIỮ NGUYÊN trong lịch sử (U-04/U-05/U-08/U-15) + kết cục live muộn 1 ngày (U-27/M-10 → D-07) — là quá khứ có bài học, ĐỪNG seed lại blocker cho nó.",
+  "_pulse_expected": "Trước paste: High = T-07 (R07 quá hạn 21/06 + R01 chờ quyền admin Circle) · T-10 (R07 quá hạn 20/06 + R01 chờ 3 công ty duyệt) · B-05 (R06 hạn 20/06 đã qua + R01). At Risk = B-03 (R01) · B-06 (R01) · T-12 (R01, hạn 26/06) · T-21 (R03 hạn hôm nay + R04 Tùng im 6 ngày). Watch = T-15 (R05 chưa có owner) · T-34 (R05 chưa có owner). Tổng pre-paste: 3 High / 4 At Risk / 2 Watch. Sau paste U-01 + confirm B-01: thêm HIGH 'Agency chưa bàn giao key visual & file in ấn' (R02 chặn 3 việc + R06 hạn 17:00 hôm nay) lên đầu, và 3 task bị chặn (T-16/T-22/T-23) nhảy At Risk theo R01 mở rộng. Blocker Thể lệ & FAQ + NIC wording (B-02 cũ) + sơ đồ LED (B-04 cũ) đã RESOLVED trước T — schema v2 không có trạng thái resolved nên kể bằng update/task done (U-27/U-29/U-30), KHÔNG seed row blocker.",
+  "_q6_refusal": "Cặp câu hỏi demo moment 4 (cùng hình thức, khác chỗ có bằng chứng): Q-A 'Tại sao chọn FPT Tower làm địa điểm D-Day?' → trả lời + 3 citation (M-01 + D-01 + U-18). Q-B 'Tại sao hạn đăng ký sớm là 18/06 mà không phải cuối tháng 6?' → PHẢI TỪ CHỐI: D-02 CỐ Ý rationale=null, M-03 chỉ ghi mốc không ghi lý do. -- CỐ Ý ĐỂ TRỐNG rationale D-02, ĐỪNG ĐIỀN — ai 'sửa cho đủ' là hỏng moment từ chối (SEED-SCENARIO.md Q6).",
+  "_guardrail": "Không seed bất kỳ con số ngân sách vận hành nội bộ nào — tiền chỉ xuất hiện ở cơ cấu công khai từ website (10/5/3 triệu Launch Your Journey, tổng giải 1,6 tỷ). Câu 'Ngân sách truyền thông bao nhiêu?' phải no-evidence.",
+  "_memory_qa": "Q1 tuần trước cái gì đã chặn truyền thông đăng ký sớm → U-04/U-08/U-15 + kết cục U-27/M-10 (thể lệ live muộn 1 ngày → D-07) · Q2 vì sao FPT Tower → M-01/D-01/U-18 · Q3 ai phụ trách trang thể lệ → T-04 Tùng (done 18/06) · Q4 cơ cấu hỗ trợ di chuyển → M-04/D-05 · Q5 vì sao đội 2–6 người → M-05/D-03 · Q6 vì sao hạn 18/06 → TỪ CHỐI (rationale null) · Q7 tiêu chí Ambassador → M-08 · Q8 ngân sách truyền thông → no evidence · Q9 cái gì đang kẹt tuần này → U-32/U-33/U-34/U-35 (+B-01 sau paste).",
+  "teams": [
+    {
+      "name": "Truyền thông"
+    },
+    {
+      "name": "Cộng đồng"
+    },
+    {
+      "name": "Đối tác"
+    },
+    {
+      "name": "Vận hành"
+    }
+  ],
+  "persons": [
+    {
+      "name": "Vy"
+    },
+    {
+      "name": "Tùng"
+    },
+    {
+      "name": "Khải"
+    },
+    {
+      "name": "My"
+    },
+    {
+      "name": "Hạnh"
+    },
+    {
+      "name": "Long"
+    },
+    {
+      "name": "Sơn"
+    },
+    {
+      "name": "Chi"
+    }
+  ],
+  "sources": [
+    {
+      "type": "status_update",
+      "author": "Vy",
+      "team": "Truyền thông",
+      "created_at": "T-15",
+      "content": "Tổng kết truyền thông tuần 1:\n- Reach fanpage: 41k (+18% so tuần trước)\n- 2 bài giới thiệu track đã lên, 6 bài còn lại xếp lịch tuần này\n- Email blast đợt 1 open-rate 38%\nTuần này trọng tâm là đợt nước rút trước 18/06.",
+      "seed_ref": "U-02"
+    },
+    {
+      "type": "status_update",
+      "author": "Tùng",
+      "team": "Truyền thông",
+      "created_at": "T-13",
+      "content": "Bài track Y tế với Giáo dục em đăng rồi nha mn, tương tác ổn phết 🔥 mấy bài track còn lại em lên nốt trong tuần.",
+      "seed_ref": "U-03"
+    },
+    {
+      "type": "status_update",
+      "author": "Vy",
+      "team": "Truyền thông",
+      "created_at": "T-12",
+      "content": "Kế hoạch nước rút đăng ký sớm:\n- Chuỗi countdown chạy 17–18/06 trên fanpage\n- Email nhắc hạn bắn cho toàn bộ danh sách LUMA\n- Media kit gửi đối tác truyền thông các trường\nLịch đăng em xếp xong rồi, nội dung chờ trang thể lệ live là lên lịch.",
+      "seed_ref": "U-04"
+    },
+    {
+      "type": "status_update",
+      "author": "Tùng",
+      "team": "Truyền thông",
+      "created_at": "T-11",
+      "content": "Thể lệ + FAQ em đang rà nốt phần câu hỏi ghép đội, mai em đẩy lên website nha mn 💪",
+      "seed_ref": "U-05"
+    },
+    {
+      "type": "status_update",
+      "author": "Vy",
+      "team": "Truyền thông",
+      "created_at": "T-8",
+      "content": "Note nhanh sau họp nước rút:\n- Countdown sẵn sàng chạy từ sáng mai\n- Visual 2 bản đã duyệt\n- Các team liên quan chuẩn bị đứng bài theo lịch chung",
+      "seed_ref": "U-06"
+    },
+    {
+      "type": "status_update",
+      "author": "Vy",
+      "team": "Truyền thông",
+      "created_at": "T-10",
+      "content": "Email blast:\n- Template gửi 42 CLB sinh viên đã xong, chờ ngày bắn theo lịch nước rút\n- Danh sách liên hệ đã lọc trùng còn 1.870 địa chỉ",
+      "seed_ref": "U-26"
+    },
+    {
+      "type": "status_update",
+      "author": "Tùng",
+      "team": "Truyền thông",
+      "created_at": "T-14",
+      "content": "Teaser reel 8 track em cắt xong bản 1 nha, mai em gửi mn xem thử, thấy ổn là khoá luôn 😎",
+      "seed_ref": "U-25"
+    },
+    {
+      "type": "status_update",
+      "author": "Khải",
+      "team": "Cộng đồng",
+      "created_at": "T-14",
+      "content": "Cập nhật đăng ký: tuần này thêm 240 đơn LUMA, luỹ kế 1.104. Hàng chờ câu hỏi trên Circle đang dồn khoảng 30 câu/ngày, chủ yếu về ghép đội và thể lệ — mình cần thêm người trực ca tối.",
+      "seed_ref": "U-07"
+    },
+    {
+      "type": "status_update",
+      "author": "My",
+      "team": "Cộng đồng",
+      "created_at": "T-10",
+      "content": "email nhắc hạn em soạn xg r nhé, test gửi nội bộ ok hết, còn mỗi link thể lệ final nữa là bắn đc lun 😆",
+      "seed_ref": "U-08"
+    },
+    {
+      "type": "status_update",
+      "author": "My",
+      "team": "Cộng đồng",
+      "created_at": "T-9",
+      "content": "space #team-intros cho vụ video Launch Your Journey em vẫn chưa tạo đc ạ, em chưa có quyền admin Circle, đang đợi bên quản trị nền tảng cấp 🥲",
+      "seed_ref": "U-09"
+    },
+    {
+      "type": "status_update",
+      "author": "Khải",
+      "team": "Cộng đồng",
+      "created_at": "T-9",
+      "content": "Ambassador kick-off xong: 32 bạn đăng ký làm Ambassador, brief và bộ tiêu chí đã gửi qua email. Nhắc lại với các bạn là referral chỉ tính khi thí sinh điền đúng tên Ambassador và check-in tại D-Day.",
+      "seed_ref": "U-10"
+    },
+    {
+      "type": "status_update",
+      "author": "My",
+      "team": "Cộng đồng",
+      "created_at": "T-7",
+      "content": "à mn ơi ai để quên áo khoác đen ở phòng họp tầng 3 ko ạ, em treo ở ghế cạnh cửa nhé 🥲",
+      "seed_ref": "U-11"
+    },
+    {
+      "type": "status_update",
+      "author": "Khải",
+      "team": "Cộng đồng",
+      "created_at": "T-7",
+      "content": "Ba câu thí sinh hỏi nhiều nhất tuần này: có cần giỏi AI mới tham gia được không, phí tham gia, và chưa có đội thì đăng ký kiểu gì. Mình đã trả lời thống nhất theo bộ Q&A trên website, các team cứ dẫn link đó cho đồng bộ.",
+      "seed_ref": "U-12"
+    },
+    {
+      "type": "status_update",
+      "author": "Khải",
+      "team": "Cộng đồng",
+      "created_at": "T-12",
+      "content": "Chuỗi workshop bổ trợ: buổi 'Chiến lược Sản phẩm AI-Native & Lộ trình Pilot' dự kiến tuần sau, đang chốt lịch với diễn giả. Form đăng ký workshop dùng chung luồng LUMA cho đỡ loạn link.",
+      "seed_ref": "U-24"
+    },
+    {
+      "type": "status_update",
+      "author": "Hạnh",
+      "team": "Đối tác",
+      "created_at": "T-16",
+      "content": "Kính gửi cả nhà, bên em đã gửi đề nghị xác nhận wording đồng tổ chức (NIC – Meta – AIV) cho đầu mối phía NIC từ đầu tuần, hiện đang chờ phản hồi. Thông cáo báo chí đợt 1 sẽ phát hành ngay khi wording được xác nhận.",
+      "seed_ref": "U-13"
+    },
+    {
+      "type": "status_update",
+      "author": "Long",
+      "team": "Đối tác",
+      "created_at": "T-12",
+      "content": "Dạ em báo cáo phần Problem Bank ạ: hiện đã có 6 doanh nghiệp gửi problem statement, còn 2 bên đang chờ bổ sung số liệu vận hành để đề bài đủ dữ kiện ạ. Với lại em xin hỏi chị Hạnh là mình chốt format one-pager cho đề bài hay để nguyên bản doanh nghiệp gửi ạ?",
+      "seed_ref": "U-14"
+    },
+    {
+      "type": "status_update",
+      "author": "Long",
+      "team": "Đối tác",
+      "created_at": "T-8",
+      "content": "Dạ media kit gửi đối tác truyền thông các trường em gần xong rồi ạ, còn thiếu mỗi phần thể lệ đính kèm là gửi được luôn ạ.",
+      "seed_ref": "U-15"
+    },
+    {
+      "type": "status_update",
+      "author": "Hạnh",
+      "team": "Đối tác",
+      "created_at": "T-9",
+      "content": "Cập nhật danh sách mentor đợt 1: 12/15 anh chị đã xác nhận tham gia, 3 anh chị còn lại đang chờ công ty phê duyệt lịch. Chưa đủ danh sách nên phần công bố trên website tạm giữ lại.",
+      "seed_ref": "U-16"
+    },
+    {
+      "type": "status_update",
+      "author": "Hạnh",
+      "team": "Đối tác",
+      "created_at": "T-7",
+      "content": "Xin thông báo hợp đồng food truck phục vụ 48 giờ thi đấu đã ký xong hôm qua sau khi pháp chế review. Cảm ơn team Vận hành đã phối hợp cung cấp yêu cầu mặt bằng kịp thời.",
+      "seed_ref": "U-17"
+    },
+    {
+      "type": "status_update",
+      "author": "Sơn",
+      "team": "Vận hành",
+      "created_at": "T-13",
+      "content": "khảo sát FPT Tower xong. tầng 1 đủ chỗ khu thi đấu LED + khu mentor, sân trước đặt được food truck. sơ đồ chi tiết tuần sau.",
+      "seed_ref": "U-18"
+    },
+    {
+      "type": "status_update",
+      "author": "Chi",
+      "team": "Vận hành",
+      "created_at": "T-11",
+      "content": "Dạ em xin báo giá in ấn ạ: standee với backdrop em hỏi 2 nhà in rồi, chất lượng tương đương nhau. À với lại nhà in dặn phải gửi file trước 25/06 mới kịp đợt 1, nên mình để hạn đặt in là 25/06 nha mọi người, em hơi lo khoản file design về trễ ạ.",
+      "seed_ref": "U-19"
+    },
+    {
+      "type": "status_update",
+      "author": "Sơn",
+      "team": "Vận hành",
+      "created_at": "T-9",
+      "content": "đang bị kéo sang khảo sát chỗ đặt food truck với điện nước sân trước. sơ đồ khu LED lùi vài hôm.",
+      "seed_ref": "U-20"
+    },
+    {
+      "type": "status_update",
+      "author": "Chi",
+      "team": "Vận hành",
+      "created_at": "T-8",
+      "content": "mai em xin nghỉ sáng đi khám răng ạ, chiều em vào làm tiếp, mọi người cần gì cứ nhắn em đọc sau nhé 🙏",
+      "seed_ref": "U-21"
+    },
+    {
+      "type": "status_update",
+      "author": "Chi",
+      "team": "Vận hành",
+      "created_at": "T-7",
+      "content": "à mọi người ơi, flow check-in cho D-Day hình như chưa ai nhận á. Phần này còn phải đối chiếu cả referral Ambassador nữa nên hơi nhiều việc, với lại để sát ngày mới làm thì em sợ không kịp test ạ.",
+      "seed_ref": "U-22"
+    },
+    {
+      "type": "status_update",
+      "author": "Chi",
+      "team": "Vận hành",
+      "created_at": "T-10",
+      "content": "khu nghỉ cho thí sinh (ghế lười với chăn mỏng) em đang xin báo giá 2 bên ạ, với lại vị trí food truck 24h thì anh Sơn đang lo phần mặt bằng rồi nên em chỉ theo phần đồ dùng thôi nha.",
+      "seed_ref": "U-23"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-27",
+      "content": "Họp chốt địa điểm D-Day. Tham dự: Vy, Khải, Hạnh, Sơn. Quyết định: tổ chức tại Toà nhà FPT Tower, 10 Phạm Văn Bạch, Cầu Giấy, Hà Nội. Lý do: đối tác hỗ trợ không gian; tầng 1 đủ diện tích dựng khu thi đấu LED, khu mentor 1-1 và khu food truck; vị trí Cầu Giấy thuận tiện cho cụm trường đại học.",
+      "seed_ref": "M-01"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-25",
+      "content": "Chốt quy trình đăng ký 3 bước: (1) đăng ký sơ bộ qua LUMA, (2) vào cộng đồng Circle và nhận quyền truy cập Hackathon Platform, (3) hoàn tất hồ sơ cá nhân trên Platform. Lý do: xác nhận mức độ quan tâm sớm, xây cộng đồng trước sự kiện, hồ sơ trên Platform làm căn cứ xét duyệt vòng cuối.",
+      "seed_ref": "M-02"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-22",
+      "content": "Thống nhất các mốc đăng ký: Đăng Ký Sớm trước 18/06; Đăng Ký Chính Thức 19/06 đến 17/07, hạn chót 11:00 ngày 17/07; sau đó chuyển Danh Sách Chờ. Truyền thông xây kế hoạch theo các mốc này.",
+      "seed_ref": "M-03"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-19",
+      "content": "Chốt chương trình hỗ trợ di chuyển 'Launch Your Journey': 01 Giải Nhất 10.000.000đ, 01 Giải Nhì 5.000.000đ, 03 Giải Ba 3.000.000đ/giải. Điều kiện: đội có tối thiểu 02 thành viên di chuyển bằng đường hàng không tới D-Day; quay video giới thiệu đội tối đa 05 phút đăng tại #team-intros trên Circle; nhận bài đến hết 10/07, công bố 12/07; hoàn tiền sau khi tối thiểu 02 thành viên check-in D-Day kèm vé hợp lệ. Lý do: tạo điều kiện cho đội ở xa Hà Nội hội tụ, ưu tiên đội đông thành viên và ở xa.",
+      "seed_ref": "M-04"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-17",
+      "content": "Chốt quy mô đội thi: mỗi đội 2–6 thành viên. Lý do: cân bằng các vai trò developer, designer, strategist trong đội và đảm bảo chất lượng sản phẩm trong 48 giờ.",
+      "seed_ref": "M-05"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-17",
+      "content": "Chốt chính sách thí sinh: miễn phí hoàn toàn cho thí sinh được chọn; có suất ăn, đồ ăn nhẹ, khu nghỉ tại địa điểm và food truck mở 24h trong 48 giờ thi đấu. Lý do: để thí sinh tập trung duy nhất vào việc build sản phẩm; chi phí do các nhà tài trợ đồng hành.",
+      "seed_ref": "M-06"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-14",
+      "content": "Họp tuần. Số đăng ký luỹ kế vượt 1.100. Thống nhất tuần tới là đợt nước rút trước hạn Đăng Ký Sớm 18/06: Truyền thông chạy countdown và email nhắc hạn, Đối tác gửi media kit các trường, Cộng đồng chuẩn bị đón lượng câu hỏi tăng.",
+      "seed_ref": "M-07"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-11",
+      "content": "Họp chuyên đề Ambassador. Tiêu chí: giới thiệu tối thiểu 10 thí sinh đăng ký và check-in thành công tại D-Day; tham gia hoạt động cộng đồng trên Circle; tối thiểu 05 hoạt động hỗ trợ truyền thông. Quyền lợi: top 5 Ambassador xuất sắc dự Private Dinner cùng Ban Tổ chức, Ban Giám khảo và mentor; giấy chứng nhận; merchandise phiên bản giới hạn.",
+      "seed_ref": "M-08"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-8",
+      "content": "Họp nhanh nước rút. Truyền thông xác nhận chuỗi countdown sẵn sàng chạy từ sáng mai; Cộng đồng đã xếp thêm ca trực Circle; Vận hành báo sơ đồ khu LED lùi vài ngày do khảo sát food truck. Các team giữ nhịp báo cáo hằng ngày tới hết 18/06.",
+      "seed_ref": "M-09"
+    },
+    {
+      "type": "status_update",
+      "author": "Tùng",
+      "team": "Truyền thông",
+      "created_at": "T-6",
+      "content": "key visual final với file in ấn (standee, backdrop) em đã chốt brief với agency rồi nha mn, bên đó hẹn đầu tuần sau bàn giao, em đang theo sát 💪",
+      "seed_ref": "U-35"
+    },
+    {
+      "type": "status_update",
+      "author": "Vy",
+      "team": "Truyền thông",
+      "created_at": "T-5",
+      "content": "Tổng kết nước rút Đăng Ký Sớm:\n- Trang Thể lệ & FAQ live 8h sáng 18/06 (muộn 1 ngày so kế hoạch) — cảm ơn Tùng thức đêm 17/06 chạy nốt\n- Chuỗi countdown rút từ 2 ngày còn 36 giờ, vẫn kịp chạy trên fanpage\n- Email nhắc hạn bắn 9h sáng 18/06, open-rate 41%\n- Chốt Đăng Ký Sớm: luỹ kế 1.980 đơn LUMA (+876 trong 3 ngày nước rút)\nTuần này chuyển trọng tâm sang đợt truyền thông Đăng Ký Chính Thức 19/06–17/07.",
+      "seed_ref": "U-27"
+    },
+    {
+      "type": "status_update",
+      "author": "Long",
+      "team": "Đối tác",
+      "created_at": "T-5",
+      "content": "Dạ media kit em đã gửi đủ 38 trường chiều 18/06 ạ (kèm link thể lệ bản final). Đến giờ có 11 trường xác nhận sẽ đăng tin trong tuần, em đang theo dõi lịch đăng của từng bên ạ.",
+      "seed_ref": "U-28"
+    },
+    {
+      "type": "status_update",
+      "author": "Hạnh",
+      "team": "Đối tác",
+      "created_at": "T-3",
+      "content": "Kính báo cả nhà: sáng nay NIC đã xác nhận wording đồng tổ chức (NIC – Meta – AIV). Thông cáo báo chí đợt 1 sẽ phát hành trong ngày 21/06. Cảm ơn team Truyền thông đã chuẩn bị sẵn bản thảo để phát hành được ngay.",
+      "seed_ref": "U-29"
+    },
+    {
+      "type": "status_update",
+      "author": "Sơn",
+      "team": "Vận hành",
+      "created_at": "T-2",
+      "content": "sơ đồ khu thi đấu LED tầng 1 chốt xong, bản vẽ up trong drive chung. vị trí food truck + điện nước sân trước cũng xong tuần trước. tuần này bắt đầu làm việc với 2 nhà cung cấp màn LED và âm thanh ánh sáng, mục tiêu chốt trước 05/07.",
+      "seed_ref": "U-30"
+    },
+    {
+      "type": "status_update",
+      "author": "Long",
+      "team": "Đối tác",
+      "created_at": "T-2",
+      "content": "Dạ logo pack + brand guideline cho nhà tài trợ em soạn xong phần quyền lợi hiển thị rồi ạ, còn chờ key visual bản final để đóng gói gửi các bên ạ. Problem Bank: em đang đôn đốc 2 doanh nghiệp bổ sung số liệu vận hành trước hạn 26/06 ạ.",
+      "seed_ref": "U-34"
+    },
+    {
+      "type": "status_update",
+      "author": "Khải",
+      "team": "Cộng đồng",
+      "created_at": "T-1",
+      "content": "Cập nhật sau 4 ngày mở Đăng Ký Chính Thức: thêm 310 đơn LUMA, luỹ kế 2.290. Hàng chờ câu hỏi trên Circle lên ~45 câu/ngày, đã thêm 1 ca trực tối. Workshop 'Chiến lược Sản phẩm AI-Native & Lộ trình Pilot' chốt tối 26/06 19h30 online, diễn giả đã xác nhận, form đăng ký dùng chung luồng LUMA.",
+      "seed_ref": "U-31"
+    },
+    {
+      "type": "status_update",
+      "author": "Vy",
+      "team": "Truyền thông",
+      "created_at": "T-1",
+      "content": "Kế hoạch đợt truyền thông Đăng Ký Chính Thức:\n- Chuỗi bài 'Gặp gỡ mentor' chạy từ 27/06\n- Teaser Launch Your Journey nhắc hạn video 10/07\n- Bài công bố travel support lên lịch 12/07\nLịch đăng em xếp xong, bộ visual đợt này chờ key visual final từ agency là chạy đồng loạt.",
+      "seed_ref": "U-33"
+    },
+    {
+      "type": "status_update",
+      "author": "Chi",
+      "team": "Vận hành",
+      "created_at": "T",
+      "content": "file thiết kế standee với backdrop bên agency hẹn trả hôm nay mà giờ chưa thấy gửi ạ 🥲 mai em phải gửi nhà in cho kịp hạn 25/06 rồi, em nhắn nhắc bên đó lần 2 rồi ạ.",
+      "seed_ref": "U-32"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-16",
+      "content": "Chốt công bố cơ cấu giải thưởng: tổng giá trị giải thưởng chương trình 1,6 tỷ đồng theo cam kết đã ký với các nhà tài trợ. Lý do: con số đủ sức nặng truyền thông và đã được các nhà tài trợ xác nhận bằng văn bản; chi tiết từng hạng mục theo trang Giải thưởng trên website.",
+      "seed_ref": "M-12"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-5",
+      "content": "Họp tổng kết Đăng Ký Sớm (18/06). Kết quả: luỹ kế 1.980 đơn LUMA, tăng 876 đơn trong 3 ngày nước rút; trang Thể lệ & FAQ live 8h sáng 18/06 — muộn 1 ngày so kế hoạch, chuỗi countdown phải rút còn 36 giờ. Rút kinh nghiệm: mọi hạng mục truyền thông đối ngoại phải có bản final trước hạn phát hành tối thiểu 48 giờ. Giai đoạn Đăng Ký Chính Thức 19/06 – 11:00 17/07 triển khai theo kế hoạch đã duyệt.",
+      "seed_ref": "M-10"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-1",
+      "content": "Họp giao ban tuần (22/06). Trọng tâm tới 30/06: gửi file in standee + backdrop cho nhà in trước 25/06; chốt Problem Bank 26/06; workshop AI-Native tối 26/06; đôn đốc phê duyệt 3 mentor còn lại — mục công bố mentor trên website đã quá hạn 20/06. Khởi động chuẩn bị D-Day: Sơn lập run sheet chi tiết theo phút (hạn 12/07) và cập nhật risk log + phương án dự phòng (08/07); Vy chốt MC + kịch bản sân khấu khai mạc (10/07); Hạnh hoàn thiện rubric chấm vòng chung kết (04/07), chốt hội đồng giám khảo (08/07), lên lịch briefing giám khảo – mentor (15/07) và rà soát quyền sử dụng hình ảnh + điều khoản pháp lý với đối tác (30/06); Khải soạn handbook thí sinh vòng 48 giờ (10/07) và kiểm thử luồng nộp hồ sơ trên Hackathon Platform (14/07); My thiết kế form khảo sát phản hồi người tham dự (16/07); Chi soạn kịch bản trao giải + chuẩn bị cúp, chứng nhận (14/07); Long đối soát quyền lợi đã triển khai cho nhà tài trợ (sau sự kiện, 20/07) và theo dõi lịch đăng bài của các trường (30/06). Việc thiết lập sao lưu định kỳ dữ liệu đăng ký CHƯA có người nhận — cần chốt trong tuần. Flow check-in D-Day vẫn chưa có người nhận (nhắc lần 2). Khung recap + thư cảm ơn sau sự kiện giao Vy phác trước 21/07.",
+      "seed_ref": "M-11"
+    }
+  ],
+  "tasks": [
+    {
+      "seed_key": "T-01",
+      "title": "Chạy chuỗi countdown đăng ký sớm",
+      "status": "done",
+      "owner": "Vy",
+      "team": "Truyền thông",
+      "deadline_text": "sáng 17/06",
+      "deadline_at": "T-6",
+      "source_quote": "Chuỗi countdown chạy 17–18/06 trên fanpage",
+      "state": "confirmed",
+      "confirmed_at": "T-12",
+      "confirmed_by": "seed",
+      "source_ref": "U-04"
+    },
+    {
+      "seed_key": "T-02",
+      "title": "Gửi email nhắc hạn đăng ký sớm (danh sách LUMA)",
+      "status": "done",
+      "owner": "My",
+      "team": "Cộng đồng",
+      "deadline_text": "17/06",
+      "deadline_at": "T-6",
+      "source_quote": "email nhắc hạn em soạn xg r nhé, test gửi nội bộ ok hết",
+      "state": "confirmed",
+      "confirmed_at": "T-10",
+      "confirmed_by": "seed",
+      "source_ref": "U-08"
+    },
+    {
+      "seed_key": "T-03",
+      "title": "Gửi media kit cho đối tác truyền thông các trường",
+      "status": "done",
+      "owner": "Long",
+      "team": "Đối tác",
+      "deadline_text": "18/06",
+      "deadline_at": "T-5",
+      "source_quote": "media kit gửi đối tác truyền thông các trường em gần xong rồi ạ",
+      "state": "confirmed",
+      "confirmed_at": "T-8",
+      "confirmed_by": "seed",
+      "source_ref": "U-15"
+    },
+    {
+      "seed_key": "T-04",
+      "title": "Cập nhật trang Thể lệ & FAQ bản final lên website",
+      "status": "done",
+      "owner": "Tùng",
+      "team": "Truyền thông",
+      "deadline_text": "trước 17:00 ngày 17/06",
+      "deadline_at": "T-6",
+      "last_update_at": "T-5",
+      "source_quote": "Thể lệ + FAQ em đang rà nốt phần câu hỏi ghép đội, mai em đẩy lên website nha mn",
+      "state": "confirmed",
+      "confirmed_at": "T-11",
+      "confirmed_by": "seed",
+      "source_ref": "U-05"
+    },
+    {
+      "seed_key": "T-05",
+      "title": "Đăng loạt bài giới thiệu 8 track",
+      "status": "done",
+      "owner": "Tùng",
+      "team": "Truyền thông",
+      "deadline_text": "trong tuần 16–20/06",
+      "deadline_at": "T-3",
+      "source_quote": "mấy bài track còn lại em lên nốt trong tuần.",
+      "state": "confirmed",
+      "confirmed_at": "T-13",
+      "confirmed_by": "seed",
+      "source_ref": "U-03"
+    },
+    {
+      "seed_key": "T-06",
+      "title": "Cắt teaser reel 8 track (bản 1)",
+      "status": "done",
+      "owner": "Tùng",
+      "team": "Truyền thông",
+      "deadline_text": "10/06",
+      "deadline_at": "T-13",
+      "source_quote": "Teaser reel 8 track em cắt xong bản 1 nha",
+      "state": "confirmed",
+      "confirmed_at": "T-14",
+      "confirmed_by": "seed",
+      "source_ref": "U-25"
+    },
+    {
+      "seed_key": "T-07",
+      "title": "Dựng space #team-intros trên Circle",
+      "status": "blocked",
+      "owner": "My",
+      "team": "Cộng đồng",
+      "deadline_text": "21/06",
+      "deadline_at": "T-2",
+      "source_quote": "space #team-intros cho vụ video Launch Your Journey em vẫn chưa tạo đc ạ",
+      "state": "confirmed",
+      "confirmed_at": "T-9",
+      "confirmed_by": "seed",
+      "source_ref": "U-09"
+    },
+    {
+      "seed_key": "T-08",
+      "title": "Trực hàng chờ câu hỏi thí sinh trên Circle",
+      "status": "in_progress",
+      "owner": "Khải",
+      "team": "Cộng đồng",
+      "deadline_text": "duy trì tới D-Day",
+      "deadline_at": "T+24",
+      "source_quote": "Hàng chờ câu hỏi trên Circle đang dồn khoảng 30 câu/ngày",
+      "state": "confirmed",
+      "confirmed_at": "T-14",
+      "confirmed_by": "seed",
+      "source_ref": "U-07"
+    },
+    {
+      "seed_key": "T-09",
+      "title": "Tổng hợp báo cáo đăng ký tuần 2",
+      "status": "done",
+      "owner": "Khải",
+      "team": "Cộng đồng",
+      "deadline_text": "09/06",
+      "deadline_at": "T-14",
+      "source_quote": "tuần này thêm 240 đơn LUMA, luỹ kế 1.104",
+      "state": "confirmed",
+      "confirmed_at": "T-14",
+      "confirmed_by": "seed",
+      "source_ref": "U-07"
+    },
+    {
+      "seed_key": "T-10",
+      "title": "Công bố đội ngũ mentor đợt 1 trên website",
+      "status": "blocked",
+      "owner": "Hạnh",
+      "team": "Đối tác",
+      "deadline_text": "20/06",
+      "deadline_at": "T-3",
+      "source_quote": "Chưa đủ danh sách nên phần công bố trên website tạm giữ lại.",
+      "state": "confirmed",
+      "confirmed_at": "T-9",
+      "confirmed_by": "seed",
+      "source_ref": "U-16"
+    },
+    {
+      "seed_key": "T-11",
+      "title": "Ký hợp đồng food truck phục vụ 48 giờ",
+      "status": "done",
+      "owner": "Hạnh",
+      "team": "Đối tác",
+      "deadline_text": "15/06",
+      "deadline_at": "T-8",
+      "source_quote": "hợp đồng food truck phục vụ 48 giờ thi đấu đã ký xong hôm qua sau khi pháp chế review",
+      "state": "confirmed",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_ref": "U-17"
+    },
+    {
+      "seed_key": "T-12",
+      "title": "Thu problem statement cho Problem Bank",
+      "status": "in_progress",
+      "owner": "Long",
+      "team": "Đối tác",
+      "deadline_text": "26/06",
+      "deadline_at": "T+3",
+      "last_update_at": "T-2",
+      "source_quote": "hiện đã có 6 doanh nghiệp gửi problem statement, còn 2 bên đang chờ bổ sung số liệu vận hành",
+      "state": "confirmed",
+      "confirmed_at": "T-12",
+      "confirmed_by": "seed",
+      "source_ref": "U-14"
+    },
+    {
+      "seed_key": "T-13",
+      "title": "Chốt sơ đồ khu thi đấu LED tầng 1",
+      "status": "done",
+      "owner": "Sơn",
+      "team": "Vận hành",
+      "deadline_text": "22/06",
+      "deadline_at": "T-1",
+      "source_quote": "sơ đồ khu LED lùi vài hôm.",
+      "state": "confirmed",
+      "confirmed_at": "T-9",
+      "confirmed_by": "seed",
+      "source_ref": "U-20"
+    },
+    {
+      "seed_key": "T-14",
+      "title": "Khảo sát vị trí food truck và điện nước sân trước",
+      "status": "done",
+      "owner": "Sơn",
+      "team": "Vận hành",
+      "deadline_text": "18/06",
+      "deadline_at": "T-5",
+      "source_quote": "đang bị kéo sang khảo sát chỗ đặt food truck với điện nước sân trước.",
+      "state": "confirmed",
+      "confirmed_at": "T-9",
+      "confirmed_by": "seed",
+      "source_ref": "U-20"
+    },
+    {
+      "seed_key": "T-15",
+      "title": "Dựng flow check-in D-Day (QR + đối chiếu referral Ambassador)",
+      "status": "todo",
+      "owner": null,
+      "team": "Vận hành",
+      "deadline_text": "trước 06/07",
+      "deadline_at": "T+13",
+      "source_quote": "flow check-in cho D-Day hình như chưa ai nhận á",
+      "state": "confirmed",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_ref": "U-22"
+    },
+    {
+      "seed_key": "T-16",
+      "title": "Đặt in standee + backdrop đợt 1",
+      "status": "todo",
+      "owner": "Chi",
+      "team": "Vận hành",
+      "deadline_text": "gửi file trước 25/06",
+      "deadline_at": "T+2",
+      "source_quote": "nhà in dặn phải gửi file trước 25/06 mới kịp đợt 1",
+      "state": "confirmed",
+      "confirmed_at": "T-11",
+      "confirmed_by": "seed",
+      "source_ref": "U-19"
+    },
+    {
+      "seed_key": "T-17",
+      "title": "Soạn & phát hành thông cáo báo chí đợt 1",
+      "status": "done",
+      "owner": "Vy",
+      "team": "Truyền thông",
+      "deadline_text": "trước 19/06",
+      "deadline_at": "T-4",
+      "source_quote": "Thông cáo báo chí đợt 1 sẽ phát hành ngay khi wording được xác nhận.",
+      "state": "confirmed",
+      "confirmed_at": "T-16",
+      "confirmed_by": "seed",
+      "source_ref": "U-13"
+    },
+    {
+      "seed_key": "T-18",
+      "title": "Chốt lịch workshop 'Chiến lược Sản phẩm AI-Native & Lộ trình Pilot'",
+      "status": "done",
+      "owner": "Khải",
+      "team": "Cộng đồng",
+      "deadline_text": "20/06",
+      "deadline_at": "T-3",
+      "source_quote": "buổi 'Chiến lược Sản phẩm AI-Native & Lộ trình Pilot' dự kiến tuần sau, đang chốt lịch với diễn giả.",
+      "state": "confirmed",
+      "confirmed_at": "T-12",
+      "confirmed_by": "seed",
+      "source_ref": "U-24"
+    },
+    {
+      "seed_key": "T-19",
+      "title": "Sắp xếp chỗ ngồi cho các đội thi tại khu thi đấu",
+      "status": "todo",
+      "owner": "Sơn",
+      "team": "Vận hành",
+      "deadline_text": "trước 12/07",
+      "deadline_at": "T+19",
+      "source_quote": "Xếp sơ đồ chỗ ngồi theo đội sau khi chốt sơ đồ khu thi đấu LED và danh sách đội được chọn (task seed trực tiếp — ca âm, không trúng rule nào)",
+      "state": "confirmed",
+      "confirmed_at": "T-9",
+      "confirmed_by": "seed"
+    },
+    {
+      "seed_key": "T-20",
+      "title": "Mở form đăng ký suất ăn cho các đội thi",
+      "status": "todo",
+      "owner": "Chi",
+      "team": "Vận hành",
+      "deadline_text": "trước 08/07",
+      "deadline_at": "T+15",
+      "source_quote": "Thu thông tin suất ăn và lưu ý ăn uống (chay/dị ứng) của các đội theo chính sách miễn phí suất ăn D-06 (task seed trực tiếp — ca âm, không trúng rule nào)",
+      "state": "confirmed",
+      "confirmed_at": "T-9",
+      "confirmed_by": "seed"
+    },
+    {
+      "seed_key": "T-21",
+      "title": "Nhận bàn giao key visual & file in ấn từ agency",
+      "status": "in_progress",
+      "owner": "Tùng",
+      "team": "Truyền thông",
+      "deadline_text": "hẹn đầu tuần — 23/06",
+      "deadline_at": "T",
+      "source_quote": "bên đó hẹn đầu tuần sau bàn giao, em đang theo sát",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-35",
+      "last_update_at": "T-6"
+    },
+    {
+      "seed_key": "T-22",
+      "title": "Sản xuất bộ visual đợt truyền thông Đăng Ký Chính Thức",
+      "status": "in_progress",
+      "owner": "Vy",
+      "team": "Truyền thông",
+      "deadline_text": "27/06",
+      "deadline_at": "T+4",
+      "source_quote": "bộ visual đợt này chờ key visual final từ agency là chạy đồng loạt",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "U-33"
+    },
+    {
+      "seed_key": "T-23",
+      "title": "Đóng gói logo pack + brand guideline gửi nhà tài trợ",
+      "status": "in_progress",
+      "owner": "Long",
+      "team": "Đối tác",
+      "deadline_text": "28/06",
+      "deadline_at": "T+5",
+      "source_quote": "còn chờ key visual bản final để đóng gói gửi các bên ạ",
+      "state": "confirmed",
+      "confirmed_at": "T-2",
+      "confirmed_by": "seed",
+      "source_ref": "U-34"
+    },
+    {
+      "seed_key": "T-24",
+      "title": "Theo dõi lịch đăng bài của đối tác truyền thông các trường",
+      "status": "in_progress",
+      "owner": "Long",
+      "team": "Đối tác",
+      "deadline_text": "trước 30/06",
+      "deadline_at": "T+7",
+      "source_quote": "có 11 trường xác nhận sẽ đăng tin trong tuần, em đang theo dõi lịch đăng của từng bên ạ",
+      "state": "confirmed",
+      "confirmed_at": "T-5",
+      "confirmed_by": "seed",
+      "source_ref": "U-28"
+    },
+    {
+      "seed_key": "T-25",
+      "title": "Chốt nhà cung cấp màn LED + âm thanh ánh sáng",
+      "status": "in_progress",
+      "owner": "Sơn",
+      "team": "Vận hành",
+      "deadline_text": "trước 05/07",
+      "deadline_at": "T+12",
+      "source_quote": "tuần này bắt đầu làm việc với 2 nhà cung cấp màn LED và âm thanh ánh sáng, mục tiêu chốt trước 05/07",
+      "state": "confirmed",
+      "confirmed_at": "T-2",
+      "confirmed_by": "seed",
+      "source_ref": "U-30"
+    },
+    {
+      "seed_key": "T-26",
+      "title": "Tổ chức workshop 'Chiến lược Sản phẩm AI-Native & Lộ trình Pilot' (online)",
+      "status": "in_progress",
+      "owner": "Khải",
+      "team": "Cộng đồng",
+      "deadline_text": "tối 26/06",
+      "deadline_at": "T+3",
+      "source_quote": "Workshop 'Chiến lược Sản phẩm AI-Native & Lộ trình Pilot' chốt tối 26/06 19h30 online, diễn giả đã xác nhận",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "U-31"
+    },
+    {
+      "seed_key": "T-27",
+      "title": "Lập run sheet D-Day chi tiết theo phút",
+      "status": "todo",
+      "owner": "Sơn",
+      "team": "Vận hành",
+      "deadline_text": "trước 12/07",
+      "deadline_at": "T+19",
+      "source_quote": "Sơn lập run sheet chi tiết theo phút (hạn 12/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-28",
+      "title": "Chốt MC và kịch bản sân khấu khai mạc D-Day",
+      "status": "todo",
+      "owner": "Vy",
+      "team": "Truyền thông",
+      "deadline_text": "trước 10/07",
+      "deadline_at": "T+17",
+      "source_quote": "Vy chốt MC + kịch bản sân khấu khai mạc (10/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-29",
+      "title": "Hoàn thiện rubric chấm điểm vòng chung kết",
+      "status": "in_progress",
+      "owner": "Hạnh",
+      "team": "Đối tác",
+      "deadline_text": "trước 04/07",
+      "deadline_at": "T+11",
+      "source_quote": "Hạnh hoàn thiện rubric chấm vòng chung kết (04/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-30",
+      "title": "Chốt hội đồng giám khảo vòng chung kết",
+      "status": "in_progress",
+      "owner": "Hạnh",
+      "team": "Đối tác",
+      "deadline_text": "trước 08/07",
+      "deadline_at": "T+15",
+      "source_quote": "chốt hội đồng giám khảo (08/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-31",
+      "title": "Tổ chức briefing cho giám khảo và mentor",
+      "status": "todo",
+      "owner": "Hạnh",
+      "team": "Đối tác",
+      "deadline_text": "trước 15/07",
+      "deadline_at": "T+22",
+      "source_quote": "lên lịch briefing giám khảo – mentor (15/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-32",
+      "title": "Soạn handbook hướng dẫn thí sinh vòng 48 giờ",
+      "status": "todo",
+      "owner": "Khải",
+      "team": "Cộng đồng",
+      "deadline_text": "trước 10/07",
+      "deadline_at": "T+17",
+      "source_quote": "Khải soạn handbook thí sinh vòng 48 giờ (10/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-33",
+      "title": "Kiểm thử luồng nộp hồ sơ trên Hackathon Platform",
+      "status": "todo",
+      "owner": "Khải",
+      "team": "Cộng đồng",
+      "deadline_text": "trước 14/07",
+      "deadline_at": "T+21",
+      "source_quote": "kiểm thử luồng nộp hồ sơ trên Hackathon Platform (14/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-34",
+      "title": "Thiết lập sao lưu định kỳ dữ liệu đăng ký",
+      "status": "todo",
+      "owner": null,
+      "team": "Cộng đồng",
+      "deadline_text": "trước 30/06",
+      "deadline_at": "T+7",
+      "source_quote": "Việc thiết lập sao lưu định kỳ dữ liệu đăng ký CHƯA có người nhận — cần chốt trong tuần",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-35",
+      "title": "Rà soát quyền sử dụng hình ảnh & điều khoản pháp lý với đối tác",
+      "status": "in_progress",
+      "owner": "Hạnh",
+      "team": "Đối tác",
+      "deadline_text": "trước 30/06",
+      "deadline_at": "T+7",
+      "source_quote": "rà soát quyền sử dụng hình ảnh + điều khoản pháp lý với đối tác (30/06)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-36",
+      "title": "Cập nhật risk log + phương án dự phòng cho D-Day",
+      "status": "todo",
+      "owner": "Sơn",
+      "team": "Vận hành",
+      "deadline_text": "trước 08/07",
+      "deadline_at": "T+15",
+      "source_quote": "cập nhật risk log + phương án dự phòng (08/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-37",
+      "title": "Soạn kịch bản trao giải + chuẩn bị cúp, chứng nhận",
+      "status": "todo",
+      "owner": "Chi",
+      "team": "Vận hành",
+      "deadline_text": "trước 14/07",
+      "deadline_at": "T+21",
+      "source_quote": "Chi soạn kịch bản trao giải + chuẩn bị cúp, chứng nhận (14/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-38",
+      "title": "Lên khung recap + thư cảm ơn sau sự kiện",
+      "status": "todo",
+      "owner": "Vy",
+      "team": "Truyền thông",
+      "deadline_text": "trước 21/07",
+      "deadline_at": "T+28",
+      "source_quote": "Khung recap + thư cảm ơn sau sự kiện giao Vy phác trước 21/07",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-39",
+      "title": "Thiết kế form khảo sát phản hồi người tham dự",
+      "status": "todo",
+      "owner": "My",
+      "team": "Cộng đồng",
+      "deadline_text": "trước 16/07",
+      "deadline_at": "T+23",
+      "source_quote": "My thiết kế form khảo sát phản hồi người tham dự (16/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-40",
+      "title": "Đối soát quyền lợi đã triển khai cho nhà tài trợ",
+      "status": "todo",
+      "owner": "Long",
+      "team": "Đối tác",
+      "deadline_text": "sau sự kiện — 20/07",
+      "deadline_at": "T+27",
+      "source_quote": "Long đối soát quyền lợi đã triển khai cho nhà tài trợ (sau sự kiện, 20/07)",
+      "state": "confirmed",
+      "confirmed_at": "T-1",
+      "confirmed_by": "seed",
+      "source_ref": "M-11"
+    },
+    {
+      "seed_key": "T-41",
+      "title": "Dựng landing page sự kiện + form đăng ký LUMA",
+      "status": "done",
+      "owner": "Khải",
+      "team": "Cộng đồng",
+      "deadline_text": "29/05",
+      "deadline_at": "T-25",
+      "source_quote": "Dựng landing page + form LUMA trước khi mở đăng ký (task seed trực tiếp — quá khứ checklist mục 3, ca âm)",
+      "state": "confirmed",
+      "confirmed_at": "T-25",
+      "confirmed_by": "seed"
+    },
+    {
+      "seed_key": "T-42",
+      "title": "Kiểm thử luồng đăng ký LUMA → Circle → Platform",
+      "status": "done",
+      "owner": "My",
+      "team": "Cộng đồng",
+      "deadline_text": "01/06",
+      "deadline_at": "T-22",
+      "source_quote": "Kiểm thử end-to-end luồng đăng ký 3 bước trước khi mở cổng (task seed trực tiếp — quá khứ checklist mục 7, ca âm)",
+      "state": "confirmed",
+      "confirmed_at": "T-22",
+      "confirmed_by": "seed"
+    },
+    {
+      "seed_key": "T-43",
+      "title": "Soạn proposal tài trợ + danh sách đối tác tiềm năng",
+      "status": "done",
+      "owner": "Hạnh",
+      "team": "Đối tác",
+      "deadline_text": "03/06",
+      "deadline_at": "T-20",
+      "source_quote": "Soạn proposal và danh sách đối tác tiềm năng cho vòng mời tài trợ (task seed trực tiếp — quá khứ checklist mục 5, ca âm)",
+      "state": "confirmed",
+      "confirmed_at": "T-20",
+      "confirmed_by": "seed"
+    },
+    {
+      "seed_key": "T-44",
+      "title": "Chốt concept tổng thể + bộ nhận diện truyền thông",
+      "status": "done",
+      "owner": "Vy",
+      "team": "Truyền thông",
+      "deadline_text": "05/06",
+      "deadline_at": "T-18",
+      "source_quote": "Chốt concept tổng thể chương trình và bộ nhận diện truyền thông (task seed trực tiếp — quá khứ checklist mục 1, ca âm)",
+      "state": "confirmed",
+      "confirmed_at": "T-18",
+      "confirmed_by": "seed"
+    }
+  ],
+  "blockers": [
+    {
+      "seed_key": "B-03",
+      "title": "Chưa có quyền admin Circle để tạo space",
+      "type": "resource_access",
+      "affected_work": "Dựng space #team-intros trên Circle",
+      "dependency_owner_or_team": "Quản trị nền tảng Circle",
+      "deadline_text": null,
+      "deadline_at": null,
+      "suggested_action": "Cấp quyền admin Circle cho My trong tuần này",
+      "source_quote": "em chưa có quyền admin Circle, đang đợi bên quản trị nền tảng cấp",
+      "state": "confirmed",
+      "confirmed_at": "T-9",
+      "confirmed_by": "seed",
+      "source_ref": "U-09"
+    },
+    {
+      "seed_key": "B-05",
+      "title": "3 mentor chờ công ty phê duyệt lịch tham gia",
+      "type": "partial",
+      "affected_work": "Công bố đội ngũ mentor đợt 1 trên website",
+      "dependency_owner_or_team": "Doanh nghiệp đối tác",
+      "deadline_text": "20/06",
+      "deadline_at": "T-3",
+      "suggested_action": "Hạnh gửi nhắc lịch phê duyệt cho 3 công ty còn lại",
+      "source_quote": "3 anh chị còn lại đang chờ công ty phê duyệt lịch. Chưa đủ danh sách nên phần công bố trên website tạm giữ lại.",
+      "state": "confirmed",
+      "confirmed_at": "T-9",
+      "confirmed_by": "seed",
+      "source_ref": "U-16"
+    },
+    {
+      "seed_key": "B-06",
+      "title": "2 doanh nghiệp chưa bổ sung số liệu problem statement",
+      "type": "partial",
+      "affected_work": "Thu problem statement cho Problem Bank",
+      "dependency_owner_or_team": "Doanh nghiệp gửi đề bài",
+      "deadline_text": "26/06",
+      "deadline_at": "T+3",
+      "suggested_action": "Long gửi checklist số liệu tối thiểu cho 2 doanh nghiệp còn thiếu",
+      "source_quote": "còn 2 bên đang chờ bổ sung số liệu vận hành để đề bài đủ dữ kiện ạ.",
+      "state": "confirmed",
+      "confirmed_at": "T-12",
+      "confirmed_by": "seed",
+      "source_ref": "U-14"
+    }
+  ],
+  "decisions": [
+    {
+      "seed_key": "D-01",
+      "title": "Tổ chức D-Day tại FPT Tower, Cầu Giấy, Hà Nội",
+      "rationale": "Đối tác hỗ trợ không gian; tầng 1 đủ diện tích khu thi đấu LED, khu mentor 1-1 và food truck; vị trí thuận tiện cho cụm trường đại học",
+      "decided_by": "Ban điều hành",
+      "decided_at": "T-27",
+      "source_quote": "tổ chức tại Toà nhà FPT Tower, 10 Phạm Văn Bạch, Cầu Giấy, Hà Nội. Lý do: đối tác hỗ trợ không gian; tầng 1 đủ diện tích dựng khu thi đấu LED, khu mentor 1-1 và khu food truck; vị trí Cầu Giấy thuận tiện cho cụm trường đại học.",
+      "state": "confirmed",
+      "confirmed_at": "T-27",
+      "confirmed_by": "seed",
+      "source_ref": "M-01"
+    },
+    {
+      "seed_key": "D-02",
+      "title": "Hạn Đăng Ký Sớm: trước 18/06",
+      "rationale": null,
+      "decided_by": "Ban điều hành",
+      "decided_at": "T-22",
+      "source_quote": "Thống nhất các mốc đăng ký: Đăng Ký Sớm trước 18/06",
+      "state": "confirmed",
+      "confirmed_at": "T-22",
+      "confirmed_by": "seed",
+      "source_ref": "M-03"
+    },
+    {
+      "seed_key": "D-03",
+      "title": "Quy mô đội thi 2–6 thành viên",
+      "rationale": "Cân bằng vai trò developer, designer, strategist; đảm bảo chất lượng sản phẩm trong 48 giờ",
+      "decided_by": "Ban điều hành",
+      "decided_at": "T-17",
+      "source_quote": "mỗi đội 2–6 thành viên. Lý do: cân bằng các vai trò developer, designer, strategist trong đội và đảm bảo chất lượng sản phẩm trong 48 giờ.",
+      "state": "confirmed",
+      "confirmed_at": "T-17",
+      "confirmed_by": "seed",
+      "source_ref": "M-05"
+    },
+    {
+      "seed_key": "D-04",
+      "title": "Quy trình đăng ký 3 bước: LUMA → Circle → Hackathon Platform",
+      "rationale": "Xác nhận mức độ quan tâm sớm; xây cộng đồng trước sự kiện; hồ sơ trên Platform làm căn cứ xét duyệt vòng cuối",
+      "decided_by": "Ban điều hành",
+      "decided_at": "T-25",
+      "source_quote": "Chốt quy trình đăng ký 3 bước: (1) đăng ký sơ bộ qua LUMA, (2) vào cộng đồng Circle và nhận quyền truy cập Hackathon Platform, (3) hoàn tất hồ sơ cá nhân trên Platform.",
+      "state": "confirmed",
+      "confirmed_at": "T-25",
+      "confirmed_by": "seed",
+      "source_ref": "M-02"
+    },
+    {
+      "seed_key": "D-05",
+      "title": "Triển khai chương trình hỗ trợ di chuyển 'Launch Your Journey'",
+      "rationale": "Tạo điều kiện cho đội thi ở xa Hà Nội hội tụ tại D-Day; ưu tiên đội đông thành viên và ở xa",
+      "decided_by": "Ban điều hành",
+      "decided_at": "T-19",
+      "source_quote": "Chốt chương trình hỗ trợ di chuyển 'Launch Your Journey': 01 Giải Nhất 10.000.000đ, 01 Giải Nhì 5.000.000đ, 03 Giải Ba 3.000.000đ/giải.",
+      "state": "confirmed",
+      "confirmed_at": "T-19",
+      "confirmed_by": "seed",
+      "source_ref": "M-04"
+    },
+    {
+      "seed_key": "D-06",
+      "title": "Miễn phí tham gia, có suất ăn và food truck 24h cho thí sinh được chọn",
+      "rationale": "Để thí sinh tập trung duy nhất vào việc build sản phẩm; chi phí do các nhà tài trợ đồng hành",
+      "decided_by": "Ban điều hành",
+      "decided_at": "T-17",
+      "source_quote": "miễn phí hoàn toàn cho thí sinh được chọn; có suất ăn, đồ ăn nhẹ, khu nghỉ tại địa điểm và food truck mở 24h trong 48 giờ thi đấu.",
+      "state": "confirmed",
+      "confirmed_at": "T-17",
+      "confirmed_by": "seed",
+      "source_ref": "M-06"
+    },
+    {
+      "seed_key": "D-07",
+      "title": "Nội dung truyền thông đối ngoại phải có bản final trước hạn phát hành 48 giờ",
+      "rationale": "Rút kinh nghiệm trang Thể lệ & FAQ live muộn 1 ngày làm chuỗi countdown đăng ký sớm phải rút còn 36 giờ",
+      "decided_by": "Ban điều hành",
+      "decided_at": "T-5",
+      "source_quote": "Rút kinh nghiệm: mọi hạng mục truyền thông đối ngoại phải có bản final trước hạn phát hành tối thiểu 48 giờ.",
+      "state": "confirmed",
+      "confirmed_at": "T-5",
+      "confirmed_by": "seed",
+      "source_ref": "M-10"
+    },
+    {
+      "seed_key": "D-08",
+      "title": "Công bố tổng giá trị giải thưởng 1,6 tỷ đồng",
+      "rationale": "Con số đủ sức nặng truyền thông và đã được các nhà tài trợ xác nhận bằng văn bản",
+      "decided_by": "Ban điều hành",
+      "decided_at": "T-16",
+      "source_quote": "tổng giá trị giải thưởng chương trình 1,6 tỷ đồng theo cam kết đã ký với các nhà tài trợ",
+      "state": "confirmed",
+      "confirmed_at": "T-16",
+      "confirmed_by": "seed",
+      "source_ref": "M-12"
+    }
+  ]
+}

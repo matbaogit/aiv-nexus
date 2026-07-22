@@ -1,0 +1,27 @@
+artifact_version: 1.3.2
+skill: render-operations-pulse
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  view_structure:
+  - risk_cards
+  - confirmed_items
+  - next_actions
+  risk_cards:
+    min_cards_in_demo: 3
+  card_fields:
+  - risk_level
+  - matched_rule_ids
+  - evidence_source_quote
+  - next_action
+  risk_source: rule_engine_only
+  ai_role: explain_only_never_compute_risk
+  confirm_gate: draft_never_rendered
+  citations_required: true
+  forbidden_content_cases: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

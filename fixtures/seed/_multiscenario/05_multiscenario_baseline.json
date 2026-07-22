@@ -1,0 +1,1489 @@
+{
+  "_note": "SINH TỰ ĐỘNG từ 4 draft A/B/C/D bởi build_baseline_fixture.py — SỬA DRAFT RỒI CHẠY LẠI SCRIPT, đừng sửa tay file này. Chuẩn BA/04: offset T±n, seed_key/seed_ref prefix theo kịch bản (không đè namespace bản 04), source_ref đã REMAP theo ngữ nghĩa (draft gán tuần tự sai nguồn).",
+  "_status": "DRAFT — CHỜ PHƯỢNG DUYỆT (README gốc). Chưa vào demo DB, chưa vào pitch.",
+  "_changes_cho_phuong_duyet": [
+    "A: 'ngân sách' → 'kinh phí' (S-01) — bảo vệ câu refusal Q7 'Ngân sách workshop bao nhiêu?'",
+    "B: 'poster' → 'áp phích' + 'Hà' → 'Hạnh' — bảo vệ Q3 'Ai phụ trách poster?' (Hà + poster là nhân vật/vật đinh của demo chính, không để kịch bản khác trùng)",
+    "source_ref remap toàn bộ theo ngữ nghĩa — đối chiếu bảng trong build_baseline_fixture.py",
+    "status/affected_work/suggested_action do Lâm suy từ nội dung nguồn — Phượng rà lại"
+  ],
+  "_load_khi_nao": "CHỈ nạp sau khi Phượng duyệt VÀ sau acceptance/UAT/demo (thêm data làm lệch count UAT-03 + thêm card Pulse + thêm evidence vào search). Lệnh nạp: xem README.txt cùng thư mục.",
+  "teams": [
+    {
+      "name": "Truyền thông"
+    },
+    {
+      "name": "Hậu cần"
+    },
+    {
+      "name": "Đối tác"
+    },
+    {
+      "name": "Y tế"
+    },
+    {
+      "name": "Tình nguyện"
+    },
+    {
+      "name": "Nội dung"
+    },
+    {
+      "name": "Kỹ thuật"
+    },
+    {
+      "name": "Sân khấu"
+    },
+    {
+      "name": "Vé & Tài trợ"
+    },
+    {
+      "name": "An ninh"
+    }
+  ],
+  "persons": [
+    {
+      "name": "Mai"
+    },
+    {
+      "name": "Hùng"
+    },
+    {
+      "name": "Lan"
+    },
+    {
+      "name": "Sơn"
+    },
+    {
+      "name": "Trang"
+    },
+    {
+      "name": "Bình"
+    },
+    {
+      "name": "Phúc"
+    },
+    {
+      "name": "Hạnh"
+    },
+    {
+      "name": "Quyên"
+    },
+    {
+      "name": "Khánh"
+    },
+    {
+      "name": "Vy"
+    },
+    {
+      "name": "Long"
+    },
+    {
+      "name": "Duyên"
+    },
+    {
+      "name": "Tài"
+    },
+    {
+      "name": "Nghĩa"
+    },
+    {
+      "name": "Oanh"
+    },
+    {
+      "name": "Phong"
+    },
+    {
+      "name": "Thu"
+    },
+    {
+      "name": "Kiên"
+    },
+    {
+      "name": "Bảo"
+    },
+    {
+      "name": "Chi"
+    },
+    {
+      "name": "Đạt"
+    },
+    {
+      "name": "Giang"
+    },
+    {
+      "name": "Hoa"
+    },
+    {
+      "name": "Kỳ"
+    },
+    {
+      "name": "Ly"
+    },
+    {
+      "name": "Minh"
+    }
+  ],
+  "sources": [
+    {
+      "type": "status_update",
+      "author": "Hùng",
+      "team": "Hậu cần",
+      "created_at": "T-1",
+      "content": "Đường chạy 5km ven hồ khảo sát xong, ban quản lý công viên đồng ý cho mượn sáng Chủ nhật.",
+      "seed_ref": "A-S-00"
+    },
+    {
+      "type": "status_update",
+      "author": "Lan",
+      "team": "Đối tác",
+      "created_at": "T-2",
+      "content": "Nhà tài trợ chính chưa ký hợp đồng, họ chờ sếp duyệt kinh phí, hạn chót thứ Sáu.",
+      "seed_ref": "A-S-01"
+    },
+    {
+      "type": "status_update",
+      "author": "Sơn",
+      "team": "Hậu cần",
+      "created_at": "T-3",
+      "content": "Áo cho runner em đặt 300 cái rồi, xưởng in hẹn giao trước sự kiện hai ngày.",
+      "seed_ref": "A-S-02"
+    },
+    {
+      "type": "status_update",
+      "author": "Trang",
+      "team": "Truyền thông",
+      "created_at": "T-4",
+      "content": "Form đăng ký mở ba hôm nay, hiện 140 bạn đăng ký chạy.",
+      "seed_ref": "A-S-03"
+    },
+    {
+      "type": "status_update",
+      "author": "Bình",
+      "team": "Y tế",
+      "created_at": "T-5",
+      "content": "Phần nước uống và sơ cứu em lo, rủ được hai bạn có chứng chỉ sơ cấp cứu.",
+      "seed_ref": "A-S-04"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Mai",
+      "team": "Đối tác",
+      "created_at": "T-6",
+      "content": "Họp nhanh: chị Mai chốt dời giờ xuất phát 6h00 xuống 5h30 cho mát.",
+      "seed_ref": "A-S-05"
+    },
+    {
+      "type": "status_update",
+      "author": "Phúc",
+      "team": "Y tế",
+      "created_at": "T-1",
+      "content": "Viện huyết học xác nhận cử sáu bác sĩ và bốn điều dưỡng tới lấy máu ngày 20.",
+      "seed_ref": "B-S-00"
+    },
+    {
+      "type": "status_update",
+      "author": "Khánh",
+      "team": "Hậu cần",
+      "created_at": "T-2",
+      "content": "Hội trường phường mượn được rồi, nhưng một máy lạnh hỏng, đang chờ họ sửa.",
+      "seed_ref": "B-S-01"
+    },
+    {
+      "type": "status_update",
+      "author": "Quyên",
+      "team": "Truyền thông",
+      "created_at": "T-3",
+      "content": "Áp phích kêu gọi hiến máu xong, chờ chị Hạnh duyệt nội dung y khoa mới in.",
+      "seed_ref": "B-S-02"
+    },
+    {
+      "type": "status_update",
+      "author": "Vy",
+      "team": "Tình nguyện",
+      "created_at": "T-4",
+      "content": "Đăng ký online được 210 người, nhưng nhiều bạn chưa điền nhóm máu.",
+      "seed_ref": "B-S-03"
+    },
+    {
+      "type": "status_update",
+      "author": "Khánh",
+      "team": "Hậu cần",
+      "created_at": "T-5",
+      "content": "Suất ăn nhẹ cho người hiến máu em liên hệ hai nơi, đang chờ báo giá.",
+      "seed_ref": "B-S-04"
+    },
+    {
+      "type": "status_update",
+      "author": "Phúc",
+      "team": "Y tế",
+      "created_at": "T-6",
+      "content": "Bộ test nhanh trước khi hiến còn thiếu, nhà cung cấp hẹn giao sát ngày, hơi lo.",
+      "seed_ref": "B-S-05"
+    },
+    {
+      "type": "status_update",
+      "author": "Long",
+      "team": "Truyền thông",
+      "created_at": "T-1",
+      "content": "Bài fanpage lên lịch rồi, còn link đăng ký chờ bên kỹ thuật gắn.",
+      "seed_ref": "B-S-06"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Hạnh",
+      "team": "Y tế",
+      "created_at": "T-2",
+      "content": "Họp: chị Hạnh chốt chỉ nhận người hiến 18 đến 60 tuổi đủ cân nặng cho an toàn.",
+      "seed_ref": "B-S-07"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Hạnh",
+      "team": "Hậu cần",
+      "created_at": "T-3",
+      "content": "Chốt dời bàn tiếp đón ra sảnh ngoài cho thoáng, tránh đông trong hội trường.",
+      "seed_ref": "B-S-08"
+    },
+    {
+      "type": "status_update",
+      "author": "Tài",
+      "team": "Đối tác",
+      "created_at": "T-1",
+      "content": "Ba diễn giả đã nhận lời, còn diễn giả chính từ công ty công nghệ chưa xác nhận lịch.",
+      "seed_ref": "C-S-00"
+    },
+    {
+      "type": "status_update",
+      "author": "Oanh",
+      "team": "Hậu cần",
+      "created_at": "T-2",
+      "content": "Hội trường 300 chỗ của trường đặt xong, nhưng chỉ được dùng buổi chiều.",
+      "seed_ref": "C-S-01"
+    },
+    {
+      "type": "status_update",
+      "author": "Duyên",
+      "team": "Nội dung",
+      "created_at": "T-3",
+      "content": "Đề cương bốn phiên thảo luận viết xong, đang chờ diễn giả góp ý.",
+      "seed_ref": "C-S-02"
+    },
+    {
+      "type": "status_update",
+      "author": "Thu",
+      "team": "Truyền thông",
+      "created_at": "T-4",
+      "content": "Đăng ký tham dự được 260 sinh viên, vượt dự kiến 200.",
+      "seed_ref": "C-S-03"
+    },
+    {
+      "type": "status_update",
+      "author": "Phong",
+      "team": "Kỹ thuật",
+      "created_at": "T-5",
+      "content": "Màn hình LED và âm thanh hội trường ổn, nhưng thiếu hai micro không dây.",
+      "seed_ref": "C-S-04"
+    },
+    {
+      "type": "status_update",
+      "author": "Nghĩa",
+      "team": "Đối tác",
+      "created_at": "T-6",
+      "content": "Nhà tài trợ học bổng đồng ý, chờ ký để chuyển kinh phí in kỷ yếu.",
+      "seed_ref": "C-S-05"
+    },
+    {
+      "type": "status_update",
+      "author": "Oanh",
+      "team": "Hậu cần",
+      "created_at": "T-1",
+      "content": "Nước và teabreak cho 300 người em đặt, hạn chốt số lượng là mai.",
+      "seed_ref": "C-S-06"
+    },
+    {
+      "type": "status_update",
+      "author": "Thu",
+      "team": "Truyền thông",
+      "created_at": "T-2",
+      "content": "Standee và backdrop gửi in, xưởng báo kẹt đơn, có thể trễ một ngày.",
+      "seed_ref": "C-S-07"
+    },
+    {
+      "type": "status_update",
+      "author": "Kiên",
+      "team": "Kỹ thuật",
+      "created_at": "T-3",
+      "content": "Link livestream em set xong, đang test thử với bên trường.",
+      "seed_ref": "C-S-08"
+    },
+    {
+      "type": "status_update",
+      "author": "Duyên",
+      "team": "Nội dung",
+      "created_at": "T-4",
+      "content": "Phần hỏi đáp cuối chưa có người điều phối, ai nhận giúp mình với.",
+      "seed_ref": "C-S-09"
+    },
+    {
+      "type": "status_update",
+      "author": "Tài",
+      "team": "Đối tác",
+      "created_at": "T-5",
+      "content": "Quà cho diễn giả em chưa đặt vì chưa chốt được số lượng diễn giả cuối.",
+      "seed_ref": "C-S-10"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Duyên",
+      "team": "Nội dung",
+      "created_at": "T-6",
+      "content": "Họp: chốt rút từ năm phiên xuống bốn phiên vì hội trường chỉ có buổi chiều.",
+      "seed_ref": "C-S-11"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Tài",
+      "team": "Đối tác",
+      "created_at": "T-1",
+      "content": "Chốt ưu tiên mời diễn giả chính công nghệ, nếu không được thì mời cô Lan dự phòng.",
+      "seed_ref": "C-S-12"
+    },
+    {
+      "type": "status_update",
+      "author": "Phong",
+      "team": "Kỹ thuật",
+      "created_at": "T-2",
+      "content": "Em hơi lo mấy việc kỹ thuật dồn sát ngày, sợ không kịp test.",
+      "seed_ref": "C-S-13"
+    },
+    {
+      "type": "status_update",
+      "author": "Bảo",
+      "team": "Sân khấu",
+      "created_at": "T-1",
+      "content": "Năm ban nhạc đã nhận lời, còn ca sĩ khách mời chính chưa chốt cát-xê.",
+      "seed_ref": "D-S-00"
+    },
+    {
+      "type": "status_update",
+      "author": "Đạt",
+      "team": "Hậu cần",
+      "created_at": "T-2",
+      "content": "Sân khấu ngoài trời dựng được, nhưng dự báo cuối tuần có mưa, cần phương án bạt.",
+      "seed_ref": "D-S-01"
+    },
+    {
+      "type": "status_update",
+      "author": "Chi",
+      "team": "Vé & Tài trợ",
+      "created_at": "T-3",
+      "content": "Vé bán online được 800 trên 1000, hai nhà tài trợ vàng đã chuyển tiền.",
+      "seed_ref": "D-S-02"
+    },
+    {
+      "type": "status_update",
+      "author": "Giang",
+      "team": "Truyền thông",
+      "created_at": "T-4",
+      "content": "Clip teaser đạt 50 nghìn view, nhưng chưa có ảnh line-up chính thức để đăng tiếp.",
+      "seed_ref": "D-S-03"
+    },
+    {
+      "type": "status_update",
+      "author": "Kỳ",
+      "team": "An ninh",
+      "created_at": "T-5",
+      "content": "Xin phép tổ chức ngoài trời nộp phường rồi, chờ duyệt, sự kiện còn năm ngày.",
+      "seed_ref": "D-S-04"
+    },
+    {
+      "type": "status_update",
+      "author": "Hoa",
+      "team": "Hậu cần",
+      "created_at": "T-6",
+      "content": "Âm thanh ánh sáng thuê bên A, họ báo thiếu một dàn loa sub, đang tìm bù.",
+      "seed_ref": "D-S-05"
+    },
+    {
+      "type": "status_update",
+      "author": "Ly",
+      "team": "Vé & Tài trợ",
+      "created_at": "T-1",
+      "content": "Gian hàng gây quỹ có tám nhóm đăng ký, còn hai nhóm chưa nộp danh mục hàng.",
+      "seed_ref": "D-S-06"
+    },
+    {
+      "type": "status_update",
+      "author": "Minh",
+      "team": "An ninh",
+      "created_at": "T-2",
+      "content": "Đội an ninh cần 20 người, hiện mới có 12 tình nguyện viên nhận.",
+      "seed_ref": "D-S-07"
+    },
+    {
+      "type": "status_update",
+      "author": "Bảo",
+      "team": "Sân khấu",
+      "created_at": "T-3",
+      "content": "Thứ tự biểu diễn em xếp nháp, chờ ca sĩ chính chốt giờ mới hoàn thiện.",
+      "seed_ref": "D-S-08"
+    },
+    {
+      "type": "status_update",
+      "author": "Đạt",
+      "team": "Hậu cần",
+      "created_at": "T-4",
+      "content": "Nhà vệ sinh di động đặt sáu cái, bên cho thuê xác nhận giao sáng sự kiện.",
+      "seed_ref": "D-S-09"
+    },
+    {
+      "type": "status_update",
+      "author": "Giang",
+      "team": "Truyền thông",
+      "created_at": "T-5",
+      "content": "Vé mời cho báo chí và nhà tài trợ em gửi rồi, 15 nơi xác nhận tới.",
+      "seed_ref": "D-S-10"
+    },
+    {
+      "type": "status_update",
+      "author": "Chi",
+      "team": "Vé & Tài trợ",
+      "created_at": "T-6",
+      "content": "Nhà tài trợ kim cương vẫn chưa ký, họ chờ xem kịch bản chương trình cuối.",
+      "seed_ref": "D-S-11"
+    },
+    {
+      "type": "status_update",
+      "author": "Hoa",
+      "team": "Hậu cần",
+      "created_at": "T-1",
+      "content": "Khu vực đỗ xe em lo, mượn được bãi trường bên cạnh cho 200 xe máy.",
+      "seed_ref": "D-S-12"
+    },
+    {
+      "type": "status_update",
+      "author": "Kỳ",
+      "team": "An ninh",
+      "created_at": "T-2",
+      "content": "Phương án thoát hiểm và phòng cháy em vẽ xong, chờ bên phường góp ý.",
+      "seed_ref": "D-S-13"
+    },
+    {
+      "type": "status_update",
+      "author": "Ly",
+      "team": "Vé & Tài trợ",
+      "created_at": "T-3",
+      "content": "Doanh thu dự kiến đủ mục tiêu gây quỹ nếu bán hết, còn 200 vé.",
+      "seed_ref": "D-S-14"
+    },
+    {
+      "type": "status_update",
+      "author": "Minh",
+      "team": "An ninh",
+      "created_at": "T-4",
+      "content": "Bộ đàm cho đội an ninh còn thiếu, em đang hỏi mượn bên đối tác.",
+      "seed_ref": "D-S-15"
+    },
+    {
+      "type": "status_update",
+      "author": "Giang",
+      "team": "Truyền thông",
+      "created_at": "T-5",
+      "content": "MC dẫn chương trình chốt được một bạn, còn cần thêm một MC cho phần đấu giá.",
+      "seed_ref": "D-S-16"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Bảo",
+      "team": "Sân khấu",
+      "created_at": "T-6",
+      "content": "Họp: chốt nếu mưa thì chuyển vào nhà thi đấu, giảm còn 600 khách.",
+      "seed_ref": "D-S-17"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Chi",
+      "team": "Vé & Tài trợ",
+      "created_at": "T-1",
+      "content": "Chốt trích 70% doanh thu cho quỹ, 30% bù chi phí tổ chức.",
+      "seed_ref": "D-S-18"
+    },
+    {
+      "type": "status_update",
+      "author": "Đạt",
+      "team": "Hậu cần",
+      "created_at": "T-2",
+      "content": "Việc nhiều quá mà sát ngày rồi, mong mọi người ráng giúp.",
+      "seed_ref": "D-S-19"
+    }
+  ],
+  "tasks": [
+    {
+      "seed_key": "A-T-01",
+      "title": "[Chạy bộ 5K] Khảo sát đường chạy 5km",
+      "state": "confirmed",
+      "owner": "Hùng",
+      "team": "Hậu cần",
+      "deadline_at": "T+1",
+      "source_ref": "A-S-00",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Đường chạy 5km ven hồ khảo sát xong, ban quản lý công viên đồng ý cho mượn sáng Chủ nhật.",
+      "status": "done",
+      "last_update_at": "T-1"
+    },
+    {
+      "seed_key": "A-T-02",
+      "title": "[Chạy bộ 5K] Ký hợp đồng tài trợ chính",
+      "state": "confirmed",
+      "owner": "Lan",
+      "team": "Đối tác",
+      "deadline_at": "T+2",
+      "source_ref": "A-S-01",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Nhà tài trợ chính chưa ký hợp đồng, họ chờ sếp duyệt kinh phí, hạn chót thứ Sáu.",
+      "status": "blocked",
+      "last_update_at": "T-2"
+    },
+    {
+      "seed_key": "A-T-03",
+      "title": "[Chạy bộ 5K] Đặt áo cho runner",
+      "state": "confirmed",
+      "owner": "Sơn",
+      "team": "Y tế",
+      "deadline_at": "T+3",
+      "source_ref": "A-S-02",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Áo cho runner em đặt 300 cái rồi, xưởng in hẹn giao trước sự kiện hai ngày.",
+      "status": "in_progress",
+      "last_update_at": "T-3"
+    },
+    {
+      "seed_key": "A-T-04",
+      "title": "[Chạy bộ 5K] Mở form đăng ký chạy",
+      "state": "confirmed",
+      "owner": "Trang",
+      "team": "Truyền thông",
+      "deadline_at": "T+4",
+      "source_ref": "A-S-03",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Form đăng ký mở ba hôm nay, hiện 140 bạn đăng ký chạy.",
+      "status": "done",
+      "last_update_at": "T-4"
+    },
+    {
+      "seed_key": "A-T-05",
+      "title": "[Chạy bộ 5K] Chuẩn bị nước và y tế",
+      "state": "confirmed",
+      "owner": "Bình",
+      "team": "Hậu cần",
+      "deadline_at": "T+5",
+      "source_ref": "A-S-04",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Phần nước uống và sơ cứu em lo, rủ được hai bạn có chứng chỉ sơ cấp cứu.",
+      "status": "blocked",
+      "last_update_at": "T-5"
+    },
+    {
+      "seed_key": "B-T-01",
+      "title": "[Ngày hội hiến máu] Mời ê-kíp y tế lấy máu",
+      "state": "confirmed",
+      "owner": "Hạnh",
+      "team": "Truyền thông",
+      "source_ref": "B-S-00",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Viện huyết học xác nhận cử sáu bác sĩ và bốn điều dưỡng tới lấy máu ngày 20.",
+      "status": "done",
+      "last_update_at": "T-1"
+    },
+    {
+      "seed_key": "B-T-02",
+      "title": "[Ngày hội hiến máu] Mượn và kiểm tra hội trường",
+      "state": "confirmed",
+      "owner": "Quyên",
+      "team": "Hậu cần",
+      "deadline_at": "T+2",
+      "source_ref": "B-S-01",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Hội trường phường mượn được rồi, nhưng một máy lạnh hỏng, đang chờ họ sửa.",
+      "status": "blocked",
+      "last_update_at": "T-2"
+    },
+    {
+      "seed_key": "B-T-03",
+      "title": "[Ngày hội hiến máu] Thiết kế áp phích kêu gọi",
+      "state": "confirmed",
+      "owner": "Khánh",
+      "team": "Tình nguyện",
+      "deadline_at": "T+3",
+      "source_ref": "B-S-02",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Áp phích kêu gọi hiến máu xong, chờ chị Hạnh duyệt nội dung y khoa mới in.",
+      "status": "blocked",
+      "last_update_at": "T-3"
+    },
+    {
+      "seed_key": "B-T-04",
+      "title": "[Ngày hội hiến máu] Mở đăng ký hiến máu",
+      "state": "confirmed",
+      "team": "Y tế",
+      "deadline_at": "T+4",
+      "source_ref": "B-S-03",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Đăng ký online được 210 người, nhưng nhiều bạn chưa điền nhóm máu.",
+      "status": "in_progress",
+      "last_update_at": "T-4"
+    },
+    {
+      "seed_key": "B-T-05",
+      "title": "[Ngày hội hiến máu] Đặt suất ăn nhẹ",
+      "state": "confirmed",
+      "owner": "Long",
+      "team": "Truyền thông",
+      "source_ref": "B-S-04",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Suất ăn nhẹ cho người hiến máu em liên hệ hai nơi, đang chờ báo giá.",
+      "status": "in_progress",
+      "last_update_at": "T-5"
+    },
+    {
+      "seed_key": "B-T-06",
+      "title": "[Ngày hội hiến máu] Chuẩn bị bộ test nhanh",
+      "state": "confirmed",
+      "owner": "Phúc",
+      "team": "Hậu cần",
+      "deadline_at": "T+6",
+      "source_ref": "B-S-05",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Bộ test nhanh trước khi hiến còn thiếu, nhà cung cấp hẹn giao sát ngày, hơi lo.",
+      "status": "blocked",
+      "last_update_at": "T-6"
+    },
+    {
+      "seed_key": "B-T-07",
+      "title": "[Ngày hội hiến máu] Lên bài truyền thông",
+      "state": "confirmed",
+      "owner": "Hạnh",
+      "team": "Tình nguyện",
+      "deadline_at": "T+7",
+      "source_ref": "B-S-06",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Bài fanpage lên lịch rồi, còn link đăng ký chờ bên kỹ thuật gắn.",
+      "status": "in_progress",
+      "last_update_at": "T-1"
+    },
+    {
+      "seed_key": "B-T-08",
+      "title": "[Ngày hội hiến máu] Sắp xếp bàn tiếp đón",
+      "state": "confirmed",
+      "team": "Y tế",
+      "deadline_at": "T+8",
+      "source_ref": "B-S-08",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Chốt dời bàn tiếp đón ra sảnh ngoài cho thoáng, tránh đông trong hội trường.",
+      "status": "todo",
+      "last_update_at": "T-3"
+    },
+    {
+      "seed_key": "C-T-01",
+      "title": "[Hội thảo hướng nghiệp] Đặt hội trường 300 chỗ",
+      "state": "confirmed",
+      "owner": "Tài",
+      "team": "Đối tác",
+      "source_ref": "C-S-01",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Hội trường 300 chỗ của trường đặt xong, nhưng chỉ được dùng buổi chiều.",
+      "status": "done",
+      "last_update_at": "T-2"
+    },
+    {
+      "seed_key": "C-T-02",
+      "title": "[Hội thảo hướng nghiệp] Viết đề cương bốn phiên",
+      "state": "confirmed",
+      "owner": "Nghĩa",
+      "team": "Hậu cần",
+      "deadline_at": "T+2",
+      "source_ref": "C-S-02",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Đề cương bốn phiên thảo luận viết xong, đang chờ diễn giả góp ý.",
+      "status": "in_progress",
+      "last_update_at": "T-3"
+    },
+    {
+      "seed_key": "C-T-03",
+      "title": "[Hội thảo hướng nghiệp] Mở đăng ký tham dự",
+      "state": "confirmed",
+      "team": "Truyền thông",
+      "deadline_at": "T+3",
+      "source_ref": "C-S-03",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Đăng ký tham dự được 260 sinh viên, vượt dự kiến 200.",
+      "status": "done",
+      "last_update_at": "T-4"
+    },
+    {
+      "seed_key": "C-T-04",
+      "title": "[Hội thảo hướng nghiệp] Chuẩn bị micro không dây",
+      "state": "confirmed",
+      "owner": "Phong",
+      "team": "Kỹ thuật",
+      "source_ref": "C-S-04",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Màn hình LED và âm thanh hội trường ổn, nhưng thiếu hai micro không dây.",
+      "status": "blocked",
+      "last_update_at": "T-5"
+    },
+    {
+      "seed_key": "C-T-05",
+      "title": "[Hội thảo hướng nghiệp] Ký hợp đồng tài trợ học bổng",
+      "state": "confirmed",
+      "owner": "Thu",
+      "team": "Nội dung",
+      "deadline_at": "T+5",
+      "source_ref": "C-S-05",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Nhà tài trợ học bổng đồng ý, chờ ký để chuyển kinh phí in kỷ yếu.",
+      "status": "blocked",
+      "last_update_at": "T-6"
+    },
+    {
+      "seed_key": "C-T-06",
+      "title": "[Hội thảo hướng nghiệp] Đặt teabreak 300 người",
+      "state": "confirmed",
+      "team": "Đối tác",
+      "deadline_at": "T+6",
+      "source_ref": "C-S-06",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Nước và teabreak cho 300 người em đặt, hạn chốt số lượng là mai.",
+      "status": "in_progress",
+      "last_update_at": "T-1"
+    },
+    {
+      "seed_key": "C-T-07",
+      "title": "[Hội thảo hướng nghiệp] In standee và backdrop",
+      "state": "confirmed",
+      "owner": "Duyên",
+      "team": "Hậu cần",
+      "source_ref": "C-S-07",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Standee và backdrop gửi in, xưởng báo kẹt đơn, có thể trễ một ngày.",
+      "status": "blocked",
+      "last_update_at": "T-2"
+    },
+    {
+      "seed_key": "C-T-08",
+      "title": "[Hội thảo hướng nghiệp] Set livestream",
+      "state": "confirmed",
+      "owner": "Tài",
+      "team": "Truyền thông",
+      "deadline_at": "T+8",
+      "source_ref": "C-S-08",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Link livestream em set xong, đang test thử với bên trường.",
+      "status": "in_progress",
+      "last_update_at": "T-3"
+    },
+    {
+      "seed_key": "C-T-09",
+      "title": "[Hội thảo hướng nghiệp] Tìm người điều phối hỏi đáp",
+      "state": "confirmed",
+      "team": "Kỹ thuật",
+      "deadline_at": "T+9",
+      "source_ref": "C-S-09",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Phần hỏi đáp cuối chưa có người điều phối, ai nhận giúp mình với.",
+      "status": "blocked",
+      "last_update_at": "T-4"
+    },
+    {
+      "seed_key": "C-T-10",
+      "title": "[Hội thảo hướng nghiệp] Đặt quà diễn giả",
+      "state": "confirmed",
+      "owner": "Oanh",
+      "team": "Nội dung",
+      "source_ref": "C-S-10",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Quà cho diễn giả em chưa đặt vì chưa chốt được số lượng diễn giả cuối.",
+      "status": "todo",
+      "last_update_at": "T-5"
+    },
+    {
+      "seed_key": "C-T-11",
+      "title": "[Hội thảo hướng nghiệp] Xác nhận diễn giả chính",
+      "state": "confirmed",
+      "owner": "Phong",
+      "team": "Đối tác",
+      "deadline_at": "T+11",
+      "source_ref": "C-S-00",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Ba diễn giả đã nhận lời, còn diễn giả chính từ công ty công nghệ chưa xác nhận lịch.",
+      "status": "blocked",
+      "last_update_at": "T-1"
+    },
+    {
+      "seed_key": "C-T-12",
+      "title": "[Hội thảo hướng nghiệp] In kỷ yếu hội thảo",
+      "state": "confirmed",
+      "team": "Hậu cần",
+      "deadline_at": "T+12",
+      "source_ref": "C-S-05",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Nhà tài trợ học bổng đồng ý, chờ ký để chuyển kinh phí in kỷ yếu.",
+      "status": "todo",
+      "last_update_at": "T-6"
+    },
+    {
+      "seed_key": "C-T-13",
+      "title": "[Hội thảo hướng nghiệp] Kiểm tra âm thanh hội trường",
+      "state": "confirmed",
+      "owner": "Kiên",
+      "team": "Truyền thông",
+      "source_ref": "C-S-04",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Màn hình LED và âm thanh hội trường ổn, nhưng thiếu hai micro không dây.",
+      "status": "in_progress",
+      "last_update_at": "T-5"
+    },
+    {
+      "seed_key": "D-T-01",
+      "title": "[Đêm nhạc gây quỹ] Chốt cát-xê ca sĩ chính",
+      "state": "confirmed",
+      "owner": "Chi",
+      "team": "Vé & Tài trợ",
+      "source_ref": "D-S-00",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Năm ban nhạc đã nhận lời, còn ca sĩ khách mời chính chưa chốt cát-xê.",
+      "status": "blocked",
+      "last_update_at": "T-1"
+    },
+    {
+      "seed_key": "D-T-02",
+      "title": "[Đêm nhạc gây quỹ] Dựng sân khấu ngoài trời",
+      "state": "confirmed",
+      "owner": "Đạt",
+      "team": "Hậu cần",
+      "deadline_at": "T+2",
+      "source_ref": "D-S-01",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Sân khấu ngoài trời dựng được, nhưng dự báo cuối tuần có mưa, cần phương án bạt.",
+      "status": "in_progress",
+      "last_update_at": "T-2"
+    },
+    {
+      "seed_key": "D-T-03",
+      "title": "[Đêm nhạc gây quỹ] Bán vé online",
+      "state": "confirmed",
+      "team": "Truyền thông",
+      "deadline_at": "T+3",
+      "source_ref": "D-S-02",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Vé bán online được 800 trên 1000, hai nhà tài trợ vàng đã chuyển tiền.",
+      "status": "in_progress",
+      "last_update_at": "T-3"
+    },
+    {
+      "seed_key": "D-T-04",
+      "title": "[Đêm nhạc gây quỹ] Sản xuất clip teaser",
+      "state": "confirmed",
+      "owner": "Hoa",
+      "team": "An ninh",
+      "source_ref": "D-S-03",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Clip teaser đạt 50 nghìn view, nhưng chưa có ảnh line-up chính thức để đăng tiếp.",
+      "status": "done",
+      "last_update_at": "T-4"
+    },
+    {
+      "seed_key": "D-T-05",
+      "title": "[Đêm nhạc gây quỹ] Xin giấy phép tổ chức",
+      "state": "confirmed",
+      "owner": "Kỳ",
+      "team": "Sân khấu",
+      "deadline_at": "T+5",
+      "source_ref": "D-S-04",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Xin phép tổ chức ngoài trời nộp phường rồi, chờ duyệt, sự kiện còn năm ngày.",
+      "status": "blocked",
+      "last_update_at": "T-5"
+    },
+    {
+      "seed_key": "D-T-06",
+      "title": "[Đêm nhạc gây quỹ] Thuê âm thanh ánh sáng",
+      "state": "confirmed",
+      "team": "Vé & Tài trợ",
+      "deadline_at": "T+6",
+      "source_ref": "D-S-05",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Âm thanh ánh sáng thuê bên A, họ báo thiếu một dàn loa sub, đang tìm bù.",
+      "status": "blocked",
+      "last_update_at": "T-6"
+    },
+    {
+      "seed_key": "D-T-07",
+      "title": "[Đêm nhạc gây quỹ] Sắp xếp gian hàng gây quỹ",
+      "state": "confirmed",
+      "owner": "Minh",
+      "team": "Hậu cần",
+      "source_ref": "D-S-06",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Gian hàng gây quỹ có tám nhóm đăng ký, còn hai nhóm chưa nộp danh mục hàng.",
+      "status": "blocked",
+      "last_update_at": "T-1"
+    },
+    {
+      "seed_key": "D-T-08",
+      "title": "[Đêm nhạc gây quỹ] Tuyển đội an ninh 20 người",
+      "state": "confirmed",
+      "owner": "Bảo",
+      "team": "Truyền thông",
+      "deadline_at": "T+8",
+      "source_ref": "D-S-07",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Đội an ninh cần 20 người, hiện mới có 12 tình nguyện viên nhận.",
+      "status": "blocked",
+      "last_update_at": "T-2"
+    },
+    {
+      "seed_key": "D-T-09",
+      "title": "[Đêm nhạc gây quỹ] Xếp thứ tự biểu diễn",
+      "state": "confirmed",
+      "team": "An ninh",
+      "deadline_at": "T+9",
+      "source_ref": "D-S-08",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Thứ tự biểu diễn em xếp nháp, chờ ca sĩ chính chốt giờ mới hoàn thiện.",
+      "status": "in_progress",
+      "last_update_at": "T-3"
+    },
+    {
+      "seed_key": "D-T-10",
+      "title": "[Đêm nhạc gây quỹ] Đặt nhà vệ sinh di động",
+      "state": "confirmed",
+      "owner": "Đạt",
+      "team": "Sân khấu",
+      "source_ref": "D-S-09",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Nhà vệ sinh di động đặt sáu cái, bên cho thuê xác nhận giao sáng sự kiện.",
+      "status": "in_progress",
+      "last_update_at": "T-4"
+    },
+    {
+      "seed_key": "D-T-11",
+      "title": "[Đêm nhạc gây quỹ] Gửi vé mời báo chí",
+      "state": "confirmed",
+      "owner": "Giang",
+      "team": "Vé & Tài trợ",
+      "deadline_at": "T+11",
+      "source_ref": "D-S-10",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Vé mời cho báo chí và nhà tài trợ em gửi rồi, 15 nơi xác nhận tới.",
+      "status": "done",
+      "last_update_at": "T-5"
+    },
+    {
+      "seed_key": "D-T-12",
+      "title": "[Đêm nhạc gây quỹ] Ký tài trợ kim cương",
+      "state": "confirmed",
+      "team": "Hậu cần",
+      "deadline_at": "T+12",
+      "source_ref": "D-S-11",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Nhà tài trợ kim cương vẫn chưa ký, họ chờ xem kịch bản chương trình cuối.",
+      "status": "blocked",
+      "last_update_at": "T-6"
+    },
+    {
+      "seed_key": "D-T-13",
+      "title": "[Đêm nhạc gây quỹ] Bố trí khu đỗ xe",
+      "state": "confirmed",
+      "owner": "Kỳ",
+      "team": "Truyền thông",
+      "source_ref": "D-S-12",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Khu vực đỗ xe em lo, mượn được bãi trường bên cạnh cho 200 xe máy.",
+      "status": "done",
+      "last_update_at": "T-1"
+    },
+    {
+      "seed_key": "D-T-14",
+      "title": "[Đêm nhạc gây quỹ] Lập phương án phòng cháy",
+      "state": "confirmed",
+      "owner": "Ly",
+      "team": "An ninh",
+      "deadline_at": "T+14",
+      "source_ref": "D-S-13",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Phương án thoát hiểm và phòng cháy em vẽ xong, chờ bên phường góp ý.",
+      "status": "in_progress",
+      "last_update_at": "T-2"
+    },
+    {
+      "seed_key": "D-T-15",
+      "title": "[Đêm nhạc gây quỹ] Chuẩn bị bộ đàm an ninh",
+      "state": "confirmed",
+      "team": "Sân khấu",
+      "deadline_at": "T+15",
+      "source_ref": "D-S-15",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Bộ đàm cho đội an ninh còn thiếu, em đang hỏi mượn bên đối tác.",
+      "status": "blocked",
+      "last_update_at": "T-4"
+    },
+    {
+      "seed_key": "D-T-16",
+      "title": "[Đêm nhạc gây quỹ] Tìm MC phần đấu giá",
+      "state": "confirmed",
+      "owner": "Bảo",
+      "team": "Vé & Tài trợ",
+      "source_ref": "D-S-16",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "MC dẫn chương trình chốt được một bạn, còn cần thêm một MC cho phần đấu giá.",
+      "status": "in_progress",
+      "last_update_at": "T-5"
+    },
+    {
+      "seed_key": "D-T-17",
+      "title": "[Đêm nhạc gây quỹ] Chốt phương án mưa",
+      "state": "confirmed",
+      "owner": "Chi",
+      "team": "Hậu cần",
+      "deadline_at": "T+17",
+      "source_ref": "D-S-17",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Họp: chốt nếu mưa thì chuyển vào nhà thi đấu, giảm còn 600 khách.",
+      "status": "done",
+      "last_update_at": "T-6"
+    },
+    {
+      "seed_key": "D-T-18",
+      "title": "[Đêm nhạc gây quỹ] Chốt line-up năm ban nhạc",
+      "state": "confirmed",
+      "team": "Truyền thông",
+      "deadline_at": "T+18",
+      "source_ref": "D-S-00",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Năm ban nhạc đã nhận lời, còn ca sĩ khách mời chính chưa chốt cát-xê.",
+      "status": "done",
+      "last_update_at": "T-1"
+    }
+  ],
+  "blockers": [
+    {
+      "seed_key": "A-B-01",
+      "title": "[Chạy bộ 5K] Hợp đồng tài trợ chính chưa ký",
+      "state": "confirmed",
+      "deadline_at": "T+1",
+      "source_ref": "A-S-01",
+      "type": "approval",
+      "affected_work": "[Chạy bộ 5K] Ký hợp đồng tài trợ chính",
+      "dependency_owner_or_team": "Lan",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Nhà tài trợ chính chưa ký hợp đồng, họ chờ sếp duyệt kinh phí, hạn chót thứ Sáu.",
+      "suggested_action": "Lan nhắc nhà tài trợ chốt duyệt trước hạn thứ Sáu"
+    },
+    {
+      "seed_key": "A-B-02",
+      "title": "[Chạy bộ 5K] Chưa chốt số nước vì chưa rõ số runner cuối",
+      "state": "confirmed",
+      "deadline_at": "T+2",
+      "source_ref": "A-S-04",
+      "type": "partial",
+      "affected_work": "[Chạy bộ 5K] Chuẩn bị nước và y tế",
+      "dependency_owner_or_team": "Sơn",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Phần nước uống và sơ cứu em lo, rủ được hai bạn có chứng chỉ sơ cấp cứu.",
+      "suggested_action": "Chốt số runner cuối từ form đăng ký để Bình đặt nước"
+    },
+    {
+      "seed_key": "B-B-01",
+      "title": "[Ngày hội hiến máu] Áp phích chờ duyệt nội dung y khoa",
+      "state": "confirmed",
+      "source_ref": "B-S-02",
+      "type": "approval",
+      "affected_work": "[Ngày hội hiến máu] Thiết kế áp phích kêu gọi",
+      "dependency_owner_or_team": "Quyên",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Áp phích kêu gọi hiến máu xong, chờ chị Hạnh duyệt nội dung y khoa mới in.",
+      "suggested_action": "Nhắc chị Hạnh duyệt nội dung y khoa để kịp in"
+    },
+    {
+      "seed_key": "B-B-02",
+      "title": "[Ngày hội hiến máu] Máy lạnh hội trường hỏng chưa sửa",
+      "state": "confirmed",
+      "deadline_at": "T+2",
+      "source_ref": "B-S-01",
+      "type": "external_dependency",
+      "affected_work": "[Ngày hội hiến máu] Mượn và kiểm tra hội trường",
+      "dependency_owner_or_team": "Khánh",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Hội trường phường mượn được rồi, nhưng một máy lạnh hỏng, đang chờ họ sửa.",
+      "suggested_action": "Bám phường xác nhận lịch sửa máy lạnh"
+    },
+    {
+      "seed_key": "B-B-03",
+      "title": "[Ngày hội hiến máu] Bộ test nhanh giao sát ngày",
+      "state": "confirmed",
+      "deadline_at": "T+3",
+      "source_ref": "B-S-05",
+      "type": "resource_access",
+      "affected_work": "[Ngày hội hiến máu] Chuẩn bị bộ test nhanh",
+      "dependency_owner_or_team": "Vy",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Bộ test nhanh trước khi hiến còn thiếu, nhà cung cấp hẹn giao sát ngày, hơi lo.",
+      "suggested_action": "Chốt ngày giao với nhà cung cấp, tìm nguồn dự phòng"
+    },
+    {
+      "seed_key": "C-B-01",
+      "title": "[Hội thảo hướng nghiệp] Diễn giả chính chưa xác nhận lịch",
+      "state": "confirmed",
+      "source_ref": "C-S-00",
+      "type": "external_dependency",
+      "affected_work": "[Hội thảo hướng nghiệp] Xác nhận diễn giả chính",
+      "dependency_owner_or_team": "Nghĩa",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Ba diễn giả đã nhận lời, còn diễn giả chính từ công ty công nghệ chưa xác nhận lịch.",
+      "suggested_action": "Chốt hạn phản hồi với diễn giả chính, trễ thì kích hoạt phương án cô Lan"
+    },
+    {
+      "seed_key": "C-B-02",
+      "title": "[Hội thảo hướng nghiệp] Thiếu hai micro không dây",
+      "state": "confirmed",
+      "deadline_at": "T+2",
+      "source_ref": "C-S-04",
+      "type": "resource_access",
+      "affected_work": "[Hội thảo hướng nghiệp] Chuẩn bị micro không dây",
+      "dependency_owner_or_team": "Oanh",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Màn hình LED và âm thanh hội trường ổn, nhưng thiếu hai micro không dây.",
+      "suggested_action": "Mượn micro từ phòng thiết bị trường hoặc thuê ngoài"
+    },
+    {
+      "seed_key": "C-B-03",
+      "title": "[Hội thảo hướng nghiệp] Tài trợ học bổng chờ ký",
+      "state": "confirmed",
+      "deadline_at": "T+3",
+      "source_ref": "C-S-05",
+      "type": "approval",
+      "affected_work": "[Hội thảo hướng nghiệp] Ký hợp đồng tài trợ học bổng",
+      "dependency_owner_or_team": "Phong",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Nhà tài trợ học bổng đồng ý, chờ ký để chuyển kinh phí in kỷ yếu.",
+      "suggested_action": "Hẹn lịch ký cụ thể với nhà tài trợ học bổng"
+    },
+    {
+      "seed_key": "C-B-04",
+      "title": "[Hội thảo hướng nghiệp] Standee có thể trễ in một ngày",
+      "state": "confirmed",
+      "source_ref": "C-S-07",
+      "type": "external_dependency",
+      "affected_work": "[Hội thảo hướng nghiệp] In standee và backdrop",
+      "dependency_owner_or_team": "Thu",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Standee và backdrop gửi in, xưởng báo kẹt đơn, có thể trễ một ngày.",
+      "suggested_action": "Xác nhận lại tiến độ với xưởng in, chuẩn bị phương án in gấp"
+    },
+    {
+      "seed_key": "C-B-05",
+      "title": "[Hội thảo hướng nghiệp] Phần hỏi đáp chưa có người điều phối",
+      "state": "confirmed",
+      "deadline_at": "T+5",
+      "source_ref": "C-S-09",
+      "type": "capacity",
+      "affected_work": "[Hội thảo hướng nghiệp] Tìm người điều phối hỏi đáp",
+      "dependency_owner_or_team": "Kiên",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Phần hỏi đáp cuối chưa có người điều phối, ai nhận giúp mình với.",
+      "suggested_action": "Mời Duyên hoặc MC khách điều phối phần hỏi đáp"
+    },
+    {
+      "seed_key": "D-B-01",
+      "title": "[Đêm nhạc gây quỹ] Ca sĩ chính chưa chốt cát-xê",
+      "state": "confirmed",
+      "source_ref": "D-S-00",
+      "type": "approval",
+      "affected_work": "[Đêm nhạc gây quỹ] Chốt cát-xê ca sĩ chính",
+      "dependency_owner_or_team": "Đạt",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Năm ban nhạc đã nhận lời, còn ca sĩ khách mời chính chưa chốt cát-xê.",
+      "suggested_action": "Chốt mức cát-xê trần, hẹn trả lời trong 24h, sẵn ca sĩ dự phòng"
+    },
+    {
+      "seed_key": "D-B-02",
+      "title": "[Đêm nhạc gây quỹ] Giấy phép tổ chức ngoài trời chờ duyệt",
+      "state": "confirmed",
+      "deadline_at": "T+2",
+      "source_ref": "D-S-04",
+      "type": "external_dependency",
+      "affected_work": "[Đêm nhạc gây quỹ] Xin giấy phép tổ chức",
+      "dependency_owner_or_team": "Giang",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Xin phép tổ chức ngoài trời nộp phường rồi, chờ duyệt, sự kiện còn năm ngày.",
+      "suggested_action": "Cử người lên phường hỏi trực tiếp tiến độ duyệt"
+    },
+    {
+      "seed_key": "D-B-03",
+      "title": "[Đêm nhạc gây quỹ] Thiếu một dàn loa sub",
+      "state": "confirmed",
+      "deadline_at": "T+3",
+      "source_ref": "D-S-05",
+      "type": "resource_access",
+      "affected_work": "[Đêm nhạc gây quỹ] Thuê âm thanh ánh sáng",
+      "dependency_owner_or_team": "Hoa",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Âm thanh ánh sáng thuê bên A, họ báo thiếu một dàn loa sub, đang tìm bù.",
+      "suggested_action": "Yêu cầu bên cho thuê xác nhận nguồn loa sub bù trước 2 ngày"
+    },
+    {
+      "seed_key": "D-B-04",
+      "title": "[Đêm nhạc gây quỹ] Đội an ninh thiếu tám người",
+      "state": "confirmed",
+      "source_ref": "D-S-07",
+      "type": "capacity",
+      "affected_work": "[Đêm nhạc gây quỹ] Tuyển đội an ninh 20 người",
+      "dependency_owner_or_team": "Kỳ",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Đội an ninh cần 20 người, hiện mới có 12 tình nguyện viên nhận.",
+      "suggested_action": "Đăng tin tuyển thêm 8 tình nguyện viên an ninh"
+    },
+    {
+      "seed_key": "D-B-05",
+      "title": "[Đêm nhạc gây quỹ] Tài trợ kim cương chưa ký",
+      "state": "confirmed",
+      "deadline_at": "T+5",
+      "source_ref": "D-S-11",
+      "type": "approval",
+      "affected_work": "[Đêm nhạc gây quỹ] Ký tài trợ kim cương",
+      "dependency_owner_or_team": "Ly",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Nhà tài trợ kim cương vẫn chưa ký, họ chờ xem kịch bản chương trình cuối.",
+      "suggested_action": "Gửi kịch bản chương trình cuối cho nhà tài trợ kim cương"
+    },
+    {
+      "seed_key": "D-B-06",
+      "title": "[Đêm nhạc gây quỹ] Thiếu bộ đàm an ninh",
+      "state": "confirmed",
+      "deadline_at": "T+6",
+      "source_ref": "D-S-15",
+      "type": "resource_access",
+      "affected_work": "[Đêm nhạc gây quỹ] Chuẩn bị bộ đàm an ninh",
+      "dependency_owner_or_team": "Minh",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Bộ đàm cho đội an ninh còn thiếu, em đang hỏi mượn bên đối tác.",
+      "suggested_action": "Mượn bộ đàm từ đối tác, xác nhận số lượng trong hôm nay"
+    },
+    {
+      "seed_key": "D-B-07",
+      "title": "[Đêm nhạc gây quỹ] Hai gian hàng chưa nộp danh mục",
+      "state": "confirmed",
+      "source_ref": "D-S-06",
+      "type": "partial",
+      "affected_work": "[Đêm nhạc gây quỹ] Sắp xếp gian hàng gây quỹ",
+      "dependency_owner_or_team": "Bảo",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Gian hàng gây quỹ có tám nhóm đăng ký, còn hai nhóm chưa nộp danh mục hàng.",
+      "suggested_action": "Nhắc hai nhóm nộp danh mục hàng trước hạn"
+    }
+  ],
+  "decisions": [
+    {
+      "seed_key": "A-D-01",
+      "title": "[Chạy bộ 5K] Dời giờ xuất phát 6h00 sang 5h30",
+      "state": "confirmed",
+      "source_ref": "A-S-05",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "chị Mai",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Họp nhanh: chị Mai chốt dời giờ xuất phát 6h00 xuống 5h30 cho mát.",
+      "decided_at": "T-6"
+    },
+    {
+      "seed_key": "B-D-01",
+      "title": "[Ngày hội hiến máu] Chỉ nhận người hiến 18–60 tuổi đủ chuẩn",
+      "state": "confirmed",
+      "source_ref": "B-S-07",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "chị Hạnh",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Họp: chị Hạnh chốt chỉ nhận người hiến 18 đến 60 tuổi đủ cân nặng cho an toàn.",
+      "decided_at": "T-2"
+    },
+    {
+      "seed_key": "B-D-02",
+      "title": "[Ngày hội hiến máu] Dời bàn tiếp đón ra sảnh ngoài",
+      "state": "confirmed",
+      "source_ref": "B-S-08",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "chị Hạnh",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Chốt dời bàn tiếp đón ra sảnh ngoài cho thoáng, tránh đông trong hội trường.",
+      "decided_at": "T-3"
+    },
+    {
+      "seed_key": "C-D-01",
+      "title": "[Hội thảo hướng nghiệp] Rút từ năm phiên xuống bốn phiên",
+      "state": "confirmed",
+      "source_ref": "C-S-11",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "ban tổ chức",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Họp: chốt rút từ năm phiên xuống bốn phiên vì hội trường chỉ có buổi chiều.",
+      "decided_at": "T-6"
+    },
+    {
+      "seed_key": "C-D-02",
+      "title": "[Hội thảo hướng nghiệp] Ưu tiên diễn giả công nghệ, dự phòng cô Lan",
+      "state": "confirmed",
+      "source_ref": "C-S-12",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "ban tổ chức",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Chốt ưu tiên mời diễn giả chính công nghệ, nếu không được thì mời cô Lan dự phòng.",
+      "decided_at": "T-1"
+    },
+    {
+      "seed_key": "C-D-03",
+      "title": "[Hội thảo hướng nghiệp] Dùng hội trường buổi chiều",
+      "state": "confirmed",
+      "source_ref": "C-S-01",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "ban tổ chức",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Hội trường 300 chỗ của trường đặt xong, nhưng chỉ được dùng buổi chiều.",
+      "decided_at": "T-2"
+    },
+    {
+      "seed_key": "C-D-04",
+      "title": "[Hội thảo hướng nghiệp] Chốt teabreak cho 300 người",
+      "state": "confirmed",
+      "source_ref": "C-S-06",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "ban tổ chức",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Nước và teabreak cho 300 người em đặt, hạn chốt số lượng là mai.",
+      "decided_at": "T-1"
+    },
+    {
+      "seed_key": "D-D-01",
+      "title": "[Đêm nhạc gây quỹ] Nếu mưa chuyển vào nhà thi đấu, giảm 600 khách",
+      "state": "confirmed",
+      "source_ref": "D-S-17",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "anh Bảo",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Họp: chốt nếu mưa thì chuyển vào nhà thi đấu, giảm còn 600 khách.",
+      "decided_at": "T-6"
+    },
+    {
+      "seed_key": "D-D-02",
+      "title": "[Đêm nhạc gây quỹ] Trích 70% doanh thu cho quỹ",
+      "state": "confirmed",
+      "source_ref": "D-S-18",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "anh Bảo",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Chốt trích 70% doanh thu cho quỹ, 30% bù chi phí tổ chức.",
+      "decided_at": "T-1"
+    },
+    {
+      "seed_key": "D-D-03",
+      "title": "[Đêm nhạc gây quỹ] Chốt line-up năm ban nhạc",
+      "state": "confirmed",
+      "source_ref": "D-S-00",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "anh Bảo",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "Năm ban nhạc đã nhận lời, còn ca sĩ khách mời chính chưa chốt cát-xê.",
+      "decided_at": "T-1"
+    },
+    {
+      "seed_key": "D-D-04",
+      "title": "[Đêm nhạc gây quỹ] Giữ nguyên giá vé",
+      "state": "confirmed",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "anh Bảo",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "(seed trực tiếp — baseline đa kịch bản, không có nguồn khớp)"
+    },
+    {
+      "seed_key": "D-D-05",
+      "title": "[Đêm nhạc gây quỹ] Chọn ca sĩ dự phòng nếu chính không chốt",
+      "state": "confirmed",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "anh Bảo",
+      "confirmed_at": "T-7",
+      "confirmed_by": "seed",
+      "source_quote": "(seed trực tiếp — baseline đa kịch bản, không có nguồn khớp)"
+    }
+  ]
+}

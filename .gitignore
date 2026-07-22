@@ -1,0 +1,56 @@
+.next
+node_modules
+
+out/
+build/
+dist/
+
+# .env* chặn MỌI biến thể (.env.production/.env.backup/.env.docker… — vá 18/07, repo public 22:00);
+# .env.example được !re-include ở dưới
+.env*
+
+npm-debug.log*
+yarn-debug.log*
+.pnpm-debug.log*
+
+*.tsbuildinfo
+next-env.d.ts
+
+.DS_Store
+.vscode/
+.idea/
+
+# === Backend Python (thêm 2026-07-17, merge — không xóa phần trên) ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Data & runtime
+pgdata/
+*.sqlite3
+logs/
+*.log
+var/llm_cache/
+
+# Cho phép commit file env mẫu
+!.env.example
+
+# LƯU Ý: KHÔNG ignore fixtures/, eval export, docs/ — deliverable chấm điểm (Deployment 15%).
+
+# Cache runtime LLM adapter (Đông) — sinh lúc chạy, không phải deliverable
+llm/cache/
+llm/logs/
+
+
+# Chặn lỡ tay commit dump/key khi repo public (review 18/07)
+*.pem
+*.key
+*.sql
+*.dump
+*.bak

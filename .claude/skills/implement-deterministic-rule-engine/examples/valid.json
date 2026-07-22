@@ -1,0 +1,96 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "implement-deterministic-rule-engine",
+  "status": "APPROVED",
+  "source_refs": [
+    "docs/VAIC/MVP.md#BA-P0.4",
+    "10_IMPLEMENTATION_PLAN/11_APPROVAL_AND_CHANGE_LOG.md#CR-011"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-RULE-011",
+      "status": "APPROVED",
+      "owner": "BA+Lead",
+      "summary": "R01-R07 with watch/at_risk/high; highest level wins"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "rules": [
+      {
+        "id": "R01",
+        "condition": "blocker of type external_dependency or approval is blocking a work item",
+        "risk_level": "at_risk",
+        "alert_template": "Work item is waiting on a dependency from [owner/team]",
+        "deterministic": true
+      },
+      {
+        "id": "R02",
+        "condition": "one blocker blocks 2 or more work items",
+        "risk_level": "high",
+        "alert_template": "One dependency affects multiple work items",
+        "deterministic": true
+      },
+      {
+        "id": "R03",
+        "condition": "task not done and deadline within 48 hours",
+        "risk_level": "at_risk",
+        "alert_template": "Task near deadline but not completed",
+        "deterministic": true
+      },
+      {
+        "id": "R04",
+        "condition": "task has no update for more than 3 days",
+        "risk_level": "watch",
+        "alert_template": "Task has no recent update",
+        "deterministic": true
+      },
+      {
+        "id": "R05",
+        "condition": "task missing owner or deadline",
+        "risk_level": "watch",
+        "alert_template": "Ownership/plan information incomplete",
+        "deterministic": true
+      },
+      {
+        "id": "R06",
+        "condition": "blocker deadline within 24 hours or already overdue",
+        "risk_level": "high",
+        "alert_template": "Blocker needs immediate handling",
+        "deterministic": true
+      }
+    ],
+    "input_scope": "confirmed_records_only",
+    "precedence": "highest_level_wins_list_all_matches",
+    "evidence_required": true,
+    "next_action_required": true,
+    "never_cut_rules": [
+      "R01",
+      "R02",
+      "R03",
+      "R06"
+    ],
+    "forbidden_behaviors": [
+      "ai_inference",
+      "draft_records_in_scope",
+      "deadline_required_for_blocker",
+      "background_scanning"
+    ],
+    "test_cases": [
+      "uat_dependency_blocks_two_tasks_high",
+      "uat_stale_over_3_days_watch",
+      "draft_record_never_alerts"
+    ]
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_rules_deterministic"
+    ],
+    "evidence": [
+      "llm/logs/rule-engine-run.json"
+    ]
+  }
+}

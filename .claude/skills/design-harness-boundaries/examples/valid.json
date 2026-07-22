@@ -1,0 +1,62 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "design-harness-boundaries",
+  "status": "APPROVED",
+  "source_refs": [
+    "05_SOLUTION_PACK/06_AI_ARCHITECTURE.md#runtime"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "status": "APPROVED",
+      "owner": "AI Engineer",
+      "summary": "Use deterministic stateful runtime"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "runtime_profile": "DETERMINISTIC_STATEFUL",
+    "golden_workflow_steps": [
+      "import",
+      "extract",
+      "validate",
+      "review",
+      "commit",
+      "verify"
+    ],
+    "runtime_layers": {
+      "product": [
+        "orchestrator"
+      ],
+      "evaluation": [
+        "fixture_runner"
+      ],
+      "development": [
+        "claude_skills"
+      ]
+    },
+    "components": {
+      "p0": [
+        "run_state"
+      ],
+      "p1": [],
+      "cut": [
+        "multi_agent"
+      ]
+    },
+    "adoption_gate": {
+      "status": "DEFINED"
+    }
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_valid_contract"
+    ],
+    "evidence": [
+      "evidence/run-001.json"
+    ]
+  }
+}

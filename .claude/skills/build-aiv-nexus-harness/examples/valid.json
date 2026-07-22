@@ -1,0 +1,51 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "build-aiv-nexus-harness",
+  "status": "APPROVED",
+  "source_refs": [
+    "05_SOLUTION_PACK/06_AI_ARCHITECTURE.md#runtime"
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "status": "APPROVED",
+      "owner": "AI Engineer",
+      "summary": "Use deterministic stateful runtime"
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "input_gate": {
+      "status": "DEFINED"
+    },
+    "selected_skills": [
+      "reconcile-existing-runtime-schemas",
+      "design-context-provenance"
+    ],
+    "sequence_status": {
+      "status": "DEFINED"
+    },
+    "build_outputs": [
+      "HARNESS_BOUNDARY.yaml",
+      "SCHEMA_RECONCILIATION_VERDICT.yaml"
+    ],
+    "deferred": [
+      "multi-agent"
+    ],
+    "schema_reconciliation_gate": {
+      "status": "PASS",
+      "verdict_path": "docs/ai/harness/schema/09_SCHEMA_RECONCILIATION_VERDICT.yaml"
+    }
+  },
+  "verification": {
+    "commands": [
+      "python tools/validate_artifact.py schema artifact"
+    ],
+    "tests": [
+      "test_valid_contract"
+    ],
+    "evidence": [
+      "evidence/run-001.json"
+    ]
+  }
+}

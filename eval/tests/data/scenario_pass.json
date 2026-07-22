@@ -1,0 +1,158 @@
+{
+  "_note": "Kịch bản TỰ BỊA cho ScriptedDriver — không chứa câu chữ ca chấm; __SOURCE_TEXT__ được gate thay bằng source_text của ca lúc runtime.",
+  "B1": {
+    "summary": "Kịch bản scripted: một việc đang chờ bên khác bàn giao.",
+    "completed_items": [],
+    "tasks": [],
+    "blockers": [
+      {
+        "title": "Scripted: chờ bàn giao từ team khác",
+        "type": "external_dependency",
+        "affected_work": "Việc đang đứng (scripted B1)",
+        "dependency_owner_or_team": null,
+        "deadline_text": null,
+        "suggested_action": null,
+        "source_quote": "__SOURCE_TEXT__"
+      }
+    ],
+    "decisions": [],
+    "missing_information": []
+  },
+  "B2": {
+    "summary": "Kịch bản scripted: một việc đang chờ duyệt.",
+    "completed_items": [],
+    "tasks": [],
+    "blockers": [
+      {
+        "title": "Scripted: chờ phê duyệt",
+        "type": "approval",
+        "affected_work": "Việc đang đứng (scripted B2)",
+        "dependency_owner_or_team": null,
+        "deadline_text": null,
+        "suggested_action": null,
+        "source_quote": "__SOURCE_TEXT__"
+      }
+    ],
+    "decisions": [],
+    "missing_information": []
+  },
+  "B3": {
+    "summary": "Kịch bản scripted: thiếu quyền truy cập công cụ.",
+    "completed_items": [],
+    "tasks": [],
+    "blockers": [
+      {
+        "title": "Scripted: thiếu quyền truy cập",
+        "type": "resource_access",
+        "affected_work": "Việc đang đứng (scripted B3)",
+        "dependency_owner_or_team": null,
+        "deadline_text": null,
+        "suggested_action": null,
+        "source_quote": "__SOURCE_TEXT__"
+      }
+    ],
+    "decisions": [],
+    "missing_information": []
+  },
+  "B4": {
+    "summary": "Kịch bản scripted: người phụ trách tự kẹt.",
+    "completed_items": [],
+    "tasks": [],
+    "blockers": [
+      {
+        "title": "Scripted: owner quá tải",
+        "type": "capacity",
+        "affected_work": "Việc đang đứng (scripted B4)",
+        "dependency_owner_or_team": null,
+        "deadline_text": null,
+        "suggested_action": null,
+        "source_quote": "__SOURCE_TEXT__"
+      }
+    ],
+    "decisions": [],
+    "missing_information": []
+  },
+  "B5": {
+    "summary": "Kịch bản scripted: xong một phần, phần cuối chờ dependency.",
+    "completed_items": [],
+    "tasks": [],
+    "blockers": [
+      {
+        "title": "Scripted: phần cuối chờ dependency",
+        "type": "partial",
+        "affected_work": "Việc đang đứng (scripted B5)",
+        "dependency_owner_or_team": null,
+        "deadline_text": null,
+        "suggested_action": null,
+        "source_quote": "__SOURCE_TEXT__"
+      }
+    ],
+    "decisions": [],
+    "missing_information": []
+  },
+  "N1": {
+    "summary": "Kịch bản scripted: lo lắng chung, không việc cụ thể.",
+    "completed_items": [],
+    "tasks": [],
+    "blockers": [],
+    "decisions": [],
+    "missing_information": [
+      "Scripted: lo lắng chung không chỉ ra việc nào đang đứng — cần hỏi lại."
+    ]
+  },
+  "N2": {
+    "summary": "Kịch bản scripted: câu mơ hồ không liên kết được work item.",
+    "completed_items": [],
+    "tasks": [],
+    "blockers": [],
+    "decisions": [],
+    "missing_information": [
+      "Scripted: câu mơ hồ, không đủ căn cứ tạo blocker — cần hỏi lại."
+    ]
+  },
+  "N3": {
+    "summary": "Kịch bản scripted: một việc đã xong.",
+    "completed_items": [
+      {
+        "title": "Scripted: việc đã xong",
+        "source_quote": "__SOURCE_TEXT__"
+      }
+    ],
+    "tasks": [],
+    "blockers": [],
+    "decisions": [],
+    "missing_information": []
+  },
+  "N4": {
+    "summary": "Kịch bản scripted: task đang chạy bình thường.",
+    "completed_items": [],
+    "tasks": [
+      {
+        "title": "Scripted: task bình thường",
+        "status": "todo",
+        "owner": null,
+        "team": null,
+        "deadline_text": null,
+        "source_quote": "__SOURCE_TEXT__"
+      }
+    ],
+    "blockers": [],
+    "decisions": [],
+    "missing_information": []
+  },
+  "N5": {
+    "summary": "Kịch bản scripted: một quyết định đã chốt.",
+    "completed_items": [],
+    "tasks": [],
+    "blockers": [],
+    "decisions": [
+      {
+        "title": "Scripted: quyết định đã chốt",
+        "rationale": null,
+        "decided_by": null,
+        "source_quote": "__SOURCE_TEXT__"
+      }
+    ],
+    "missing_information": []
+  }
+}

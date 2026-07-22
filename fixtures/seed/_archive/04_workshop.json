@@ -1,0 +1,457 @@
+{
+  "_note": "SEED BẢN 04 (CR-014) theo docs/BA/04_seed_data_and_uat.md — cấu trúc/ngày/rule ĐÃ KHÓA (Nam duyệt CR-013/CR-014). GIỌNG 12 update là BẢN NHÁP của Lâm — Phượng (BA) sửa cho tự nhiên, KHÔNG đổi nghĩa/ngày/tên/mapping rule (BA/04 §10).",
+  "_held_out": "U-01 / T-01 / B-01 (blocker ẩn poster→3 việc) CỐ Ý KHÔNG seed — paste sống trong UAT-04 để Pulse mọc card R02 high trước mắt judge. Nạp sẵn = R02 đếm lệch (CR-014).",
+  "_dates": "Mọi ngày là OFFSET so với T=ngày chạy seed (BA/04 §2). T-5=5 ngày trước, T+1=mai. R04 nhả nhờ last_update_at=T-5; R06/R07 nhả nhờ deadline_at<=T-1.",
+  "_q6_refusal": "Q6 'Ngân sách workshop bao nhiêu?' PHẢI bị từ chối (UAT-09). CỐ Ý KHÔNG seed bất kỳ con số ngân sách nào. B-02 dùng chữ 'khoản in ấn/chi phí in' thay 'ngân sách' để keyword-retrieval không va Q6 — refusal chốt ở tầng compose (Đông). BA xem lại wording chỗ này.",
+  "teams": [
+    {
+      "name": "Design"
+    },
+    {
+      "name": "Nội dung"
+    },
+    {
+      "name": "Truyền thông"
+    },
+    {
+      "name": "Vận hành"
+    }
+  ],
+  "persons": [
+    {
+      "name": "Hà"
+    },
+    {
+      "name": "Minh"
+    },
+    {
+      "name": "Linh"
+    },
+    {
+      "name": "Trang"
+    },
+    {
+      "name": "Khoa"
+    },
+    {
+      "name": "Ngọc"
+    },
+    {
+      "name": "Dũng"
+    },
+    {
+      "name": "Thảo"
+    }
+  ],
+  "sources": [
+    {
+      "type": "status_update",
+      "author": "Trang",
+      "team": "Nội dung",
+      "created_at": "T-5",
+      "content": "Kịch bản MC em đang phác, hạn tuần sau.",
+      "seed_ref": "U-02"
+    },
+    {
+      "type": "status_update",
+      "author": "Hà",
+      "team": "Design",
+      "created_at": "T-4",
+      "content": "Poster em làm được 2 bản rồi, mai chốt bản cuối.",
+      "seed_ref": "U-03"
+    },
+    {
+      "type": "status_update",
+      "author": "Linh",
+      "team": "Nội dung",
+      "created_at": "T-3",
+      "content": "Đã gửi email mời 8 diễn giả xong hôm qua.",
+      "seed_ref": "U-04"
+    },
+    {
+      "type": "status_update",
+      "author": "Thảo",
+      "team": "Vận hành",
+      "created_at": "T-3",
+      "content": "Hội trường đặt xong rồi nhé mọi người.",
+      "seed_ref": "U-05"
+    },
+    {
+      "type": "status_update",
+      "author": "Thảo",
+      "team": "Vận hành",
+      "created_at": "T-2",
+      "content": "Khoản in ấn em gửi chị Mai duyệt từ đầu tuần mà chưa thấy phản hồi, nên chưa đặt in được. Hạn đặt in là mai rồi.",
+      "seed_ref": "U-06"
+    },
+    {
+      "type": "status_update",
+      "author": "Dũng",
+      "team": "Vận hành",
+      "created_at": "T-2",
+      "content": "Em chưa export được danh sách volunteer vì chưa có quyền vào sheet của team Vận hành.",
+      "seed_ref": "U-07"
+    },
+    {
+      "type": "status_update",
+      "author": "Ngọc",
+      "team": "Truyền thông",
+      "created_at": "T-1",
+      "content": "Banner hạn mai mà em chưa làm, tuần này em bận thi cuối kỳ.",
+      "seed_ref": "U-08"
+    },
+    {
+      "type": "status_update",
+      "author": "Khoa",
+      "team": "Truyền thông",
+      "created_at": "T-1",
+      "content": "Bài đăng viết xong 70% rồi, còn phần thông tin diễn giả thì chờ team Nội dung chốt.",
+      "seed_ref": "U-09"
+    },
+    {
+      "type": "status_update",
+      "author": "Khoa",
+      "team": "Truyền thông",
+      "created_at": "T-1",
+      "content": "Em thấy hơi lo, tháng 8 nhiều việc quá.",
+      "seed_ref": "U-10"
+    },
+    {
+      "type": "status_update",
+      "author": "Minh",
+      "team": "Design",
+      "created_at": "T",
+      "content": "Vụ chụp ảnh sự kiện em nhận nhé.",
+      "seed_ref": "U-11"
+    },
+    {
+      "type": "status_update",
+      "author": "Dũng",
+      "team": "Vận hành",
+      "created_at": "T",
+      "content": "Setup âm thanh lẽ ra xong hôm kia mà chưa ai làm.",
+      "seed_ref": "U-12"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-6",
+      "content": "Họp ban điều hành. Chị Mai chốt tổ chức offline, lý do: số đăng ký vượt 200 người, online không đủ tương tác.",
+      "seed_ref": "M-01"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-6",
+      "content": "Chị Mai chốt dời workshop từ 18/8 sang 25/8 vì hội trường trùng lịch với sự kiện khác.",
+      "seed_ref": "M-02"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Ban điều hành",
+      "team": null,
+      "created_at": "T-4",
+      "content": "Linh đề xuất dùng form Google thay vì tự dựng, chị Mai đồng ý — tiết kiệm thời gian.",
+      "seed_ref": "M-03"
+    }
+  ],
+  "tasks": [
+    {
+      "seed_key": "T-02",
+      "title": "Kế hoạch truyền thông",
+      "status": "blocked",
+      "owner": "Khoa",
+      "team": "Truyền thông",
+      "deadline_text": "tuần tới",
+      "deadline_at": "T+5",
+      "last_update_at": "T-5",
+      "source_quote": "Kế hoạch truyền thông phụ thuộc poster (task seed trực tiếp — CR-014)",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed"
+    },
+    {
+      "seed_key": "T-03",
+      "title": "Tuyển volunteer",
+      "status": "blocked",
+      "owner": "Dũng",
+      "team": "Vận hành",
+      "deadline_text": "tuần sau",
+      "deadline_at": "T+7",
+      "last_update_at": "T-5",
+      "source_quote": "Tuyển volunteer phụ thuộc poster (task seed trực tiếp — CR-014)",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed"
+    },
+    {
+      "seed_key": "T-04",
+      "title": "Poster final",
+      "status": "in_progress",
+      "owner": "Hà",
+      "team": "Design",
+      "deadline_text": "mai",
+      "deadline_at": "T+1",
+      "source_quote": "Poster em làm được 2 bản rồi, mai chốt bản cuối.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-03"
+    },
+    {
+      "seed_key": "T-05",
+      "title": "Đặt in tài liệu",
+      "status": "blocked",
+      "owner": "Thảo",
+      "team": "Vận hành",
+      "deadline_text": "hạn đặt in đã qua",
+      "deadline_at": "T-1",
+      "source_quote": "Hạn đặt in là mai rồi.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-06"
+    },
+    {
+      "seed_key": "T-06",
+      "title": "Export danh sách volunteer",
+      "status": "blocked",
+      "owner": "Dũng",
+      "team": "Vận hành",
+      "deadline_text": "tuần này",
+      "deadline_at": "T+4",
+      "source_quote": "Em chưa export được danh sách volunteer vì chưa có quyền vào sheet của team Vận hành.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-07"
+    },
+    {
+      "seed_key": "T-07",
+      "title": "Làm banner",
+      "status": "blocked",
+      "owner": "Ngọc",
+      "team": "Truyền thông",
+      "deadline_text": "mai",
+      "deadline_at": "T+1",
+      "source_quote": "Banner hạn mai mà em chưa làm, tuần này em bận thi cuối kỳ.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-08"
+    },
+    {
+      "seed_key": "T-08",
+      "title": "Hoàn tất bài đăng",
+      "status": "blocked",
+      "owner": "Khoa",
+      "team": "Truyền thông",
+      "deadline_text": "cuối tuần",
+      "deadline_at": "T+2",
+      "source_quote": "Bài đăng viết xong 70% rồi, còn phần thông tin diễn giả thì chờ team Nội dung chốt.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-09"
+    },
+    {
+      "seed_key": "T-09",
+      "title": "Gửi email mời diễn giả",
+      "status": "done",
+      "owner": "Linh",
+      "team": "Nội dung",
+      "deadline_text": "hôm qua",
+      "deadline_at": "T-3",
+      "source_quote": "Đã gửi email mời 8 diễn giả xong hôm qua.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-04"
+    },
+    {
+      "seed_key": "T-10",
+      "title": "Đặt hội trường",
+      "status": "done",
+      "owner": "Thảo",
+      "team": "Vận hành",
+      "deadline_text": "tuần trước",
+      "deadline_at": "T-3",
+      "source_quote": "Hội trường đặt xong rồi nhé mọi người.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-05"
+    },
+    {
+      "seed_key": "T-11",
+      "title": "Chuẩn bị quà tặng",
+      "status": "todo",
+      "owner": null,
+      "team": "Vận hành",
+      "deadline_text": "sau",
+      "deadline_at": "T+10",
+      "source_quote": "Chuẩn bị quà tặng cho khách mời (task seed trực tiếp — CR-014, thiếu owner → R05)",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed"
+    },
+    {
+      "seed_key": "T-12",
+      "title": "Chụp ảnh sự kiện",
+      "status": "todo",
+      "owner": "Minh",
+      "team": "Design",
+      "deadline_text": null,
+      "deadline_at": null,
+      "source_quote": "Vụ chụp ảnh sự kiện em nhận nhé.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-11"
+    },
+    {
+      "seed_key": "T-13",
+      "title": "Lên kịch bản MC",
+      "status": "in_progress",
+      "owner": "Trang",
+      "team": "Nội dung",
+      "deadline_text": "tuần sau",
+      "deadline_at": "T+8",
+      "last_update_at": "T-5",
+      "source_quote": "Kịch bản MC em đang phác, hạn tuần sau.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-02"
+    },
+    {
+      "seed_key": "T-14",
+      "title": "Setup âm thanh",
+      "status": "todo",
+      "owner": "Dũng",
+      "team": "Vận hành",
+      "deadline_text": "đã quá hạn",
+      "deadline_at": "T-2",
+      "source_quote": "Setup âm thanh lẽ ra xong hôm kia mà chưa ai làm.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-12"
+    },
+    {
+      "seed_key": "T-15",
+      "title": "Chuẩn bị nước uống",
+      "status": "todo",
+      "owner": "Thảo",
+      "team": "Vận hành",
+      "deadline_text": "còn xa",
+      "deadline_at": "T+14",
+      "source_quote": "Chuẩn bị nước uống cho sự kiện (task seed trực tiếp — CA ÂM, không trúng rule nào)",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed"
+    }
+  ],
+  "blockers": [
+    {
+      "seed_key": "B-02",
+      "title": "Chờ chị Mai duyệt khoản in ấn",
+      "type": "approval",
+      "affected_work": "Đặt in tài liệu",
+      "dependency_owner_or_team": "chị Mai",
+      "deadline_text": "đã quá hạn",
+      "deadline_at": "T-1",
+      "suggested_action": "Nhắc chị Mai duyệt khoản in ấn để kịp đặt in",
+      "source_quote": "Khoản in ấn em gửi chị Mai duyệt từ đầu tuần mà chưa thấy phản hồi, nên chưa đặt in được.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-06"
+    },
+    {
+      "seed_key": "B-03",
+      "title": "Chưa có quyền truy cập sheet Vận hành",
+      "type": "resource_access",
+      "affected_work": "Export danh sách volunteer",
+      "dependency_owner_or_team": "team Vận hành",
+      "deadline_text": null,
+      "deadline_at": null,
+      "suggested_action": "Cấp quyền vào sheet Vận hành cho Dũng",
+      "source_quote": "Em chưa export được danh sách volunteer vì chưa có quyền vào sheet của team Vận hành.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-07"
+    },
+    {
+      "seed_key": "B-04",
+      "title": "Ngọc chưa làm banner (đang bận thi cuối kỳ)",
+      "type": "capacity",
+      "affected_work": "Làm banner",
+      "dependency_owner_or_team": "Ngọc",
+      "deadline_text": "mai",
+      "deadline_at": "T+1",
+      "suggested_action": "Hỏi Ngọc có cần bàn giao/hỗ trợ banner không",
+      "source_quote": "Banner hạn mai mà em chưa làm, tuần này em bận thi cuối kỳ.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-08"
+    },
+    {
+      "seed_key": "B-05",
+      "title": "Bài đăng chờ Nội dung chốt thông tin diễn giả",
+      "type": "partial",
+      "affected_work": "Hoàn tất bài đăng",
+      "dependency_owner_or_team": "team Nội dung",
+      "deadline_text": "cuối tuần",
+      "deadline_at": "T+2",
+      "suggested_action": "Nội dung chốt thông tin diễn giả gửi Khoa",
+      "source_quote": "còn phần thông tin diễn giả thì chờ team Nội dung chốt.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "U-09"
+    }
+  ],
+  "decisions": [
+    {
+      "seed_key": "D-01",
+      "title": "Tổ chức workshop offline",
+      "rationale": "Số đăng ký vượt 200 người, online không đủ tương tác",
+      "decided_by": "chị Mai",
+      "decided_at": "T-6",
+      "source_quote": "Chị Mai chốt tổ chức offline, lý do: số đăng ký vượt 200 người, online không đủ tương tác.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "M-01"
+    },
+    {
+      "seed_key": "D-02",
+      "title": "Dời workshop sang 25/8",
+      "rationale": "Hội trường trùng lịch với sự kiện khác",
+      "decided_by": "chị Mai",
+      "decided_at": "T-6",
+      "source_quote": "Chị Mai chốt dời workshop từ 18/8 sang 25/8 vì hội trường trùng lịch với sự kiện khác.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "M-02"
+    },
+    {
+      "seed_key": "D-03",
+      "title": "Dùng form Google cho đăng ký",
+      "rationale": "Tiết kiệm thời gian, không cần tự dựng",
+      "decided_by": "chị Mai",
+      "decided_at": "T-4",
+      "source_quote": "Linh đề xuất dùng form Google thay vì tự dựng, chị Mai đồng ý — tiết kiệm thời gian.",
+      "state": "confirmed",
+      "confirmed_at": "T-6",
+      "confirmed_by": "seed",
+      "source_ref": "M-03"
+    }
+  ]
+}

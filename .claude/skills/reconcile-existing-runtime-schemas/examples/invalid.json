@@ -1,0 +1,368 @@
+{
+  "artifact_version": "1.3.2",
+  "skill": "reconcile-existing-runtime-schemas",
+  "status": "PASS",
+  "source_refs": [],
+  "decisions": [
+    {
+      "id": "SCHEMA-DEC-001",
+      "status": "APPROVED",
+      "owner": "BA + Lead",
+      "summary": "Lead/BA ObservedClaim v1.0 is canonical; legacy pending/accepted document is superseded."
+    },
+    {
+      "id": "SCHEMA-DEC-002",
+      "status": "APPROVED",
+      "owner": "BA + AI Engineer",
+      "summary": "AI may emit PROPOSED only; CONFIRMED/CORRECTED/REJECTED require human-governed transitions."
+    },
+    {
+      "id": "SCHEMA-DEC-003",
+      "status": "APPROVED",
+      "owner": "Lead + Backend Owner",
+      "summary": "Add and backfill source_version before P0 writes."
+    },
+    {
+      "id": "SCHEMA-DEC-004",
+      "status": "APPROVED",
+      "owner": "BA",
+      "summary": "BlockerCandidate and ConfirmedBlocker remain separate objects."
+    }
+  ],
+  "blockers": [],
+  "payload": {
+    "mode": "BROWNFIELD",
+    "source_precedence": [
+      {
+        "rank": 1,
+        "source_kind": "OFFICIAL_BRIEF",
+        "path": "self_run/input/solution_manifest.yaml",
+        "authority": "Official simulation input",
+        "status": "LOCKED",
+        "may_define_semantics": true
+      },
+      {
+        "rank": 2,
+        "source_kind": "HUMAN_LOCK",
+        "path": "self_run/schema_reconciliation/input/approved_decisions.yaml",
+        "authority": "BA + Lead",
+        "status": "APPROVED",
+        "may_define_semantics": true
+      },
+      {
+        "rank": 3,
+        "source_kind": "DOMAIN_SCHEMA",
+        "path": "self_run/schema_reconciliation/input/lead_domain_schema.yaml",
+        "authority": "BA",
+        "status": "APPROVED",
+        "may_define_semantics": true
+      },
+      {
+        "rank": 4,
+        "source_kind": "SOLUTION_PACK",
+        "path": "self_run/schema_reconciliation/input/solution_pack_schema.yaml",
+        "authority": "AI Engineer + Lead",
+        "status": "APPROVED",
+        "may_define_semantics": true
+      },
+      {
+        "rank": 5,
+        "source_kind": "RUNTIME_SCHEMA",
+        "path": "self_run/schema_reconciliation/input/runtime_schema_after.yaml",
+        "authority": "Backend Owner",
+        "status": "IMPLEMENTED",
+        "may_define_semantics": false
+      },
+      {
+        "rank": 6,
+        "source_kind": "SKILL_REFERENCE",
+        "path": "self_run/schema_reconciliation/input/skill_template_schema.yaml",
+        "authority": "Skill Pack",
+        "status": "REFERENCE_ONLY",
+        "may_define_semantics": false
+      }
+    ],
+    "schema_sources": [
+      {
+        "schema_id": "SCHEMA-CLAIM-001",
+        "object_name": "ObservedClaim",
+        "path": "self_run/schema_reconciliation/input/lead_domain_schema.yaml",
+        "owner": "BA",
+        "version": "1.0",
+        "status": "APPROVED",
+        "authority_rank": 3,
+        "may_define_semantics": true
+      },
+      {
+        "schema_id": "SCHEMA-CLAIM-SOLUTION-001",
+        "object_name": "ObservedClaim",
+        "path": "self_run/schema_reconciliation/input/solution_pack_schema.yaml",
+        "owner": "AI Engineer",
+        "version": "1.0",
+        "status": "APPROVED",
+        "authority_rank": 4,
+        "may_define_semantics": true
+      },
+      {
+        "schema_id": "SCHEMA-CLAIM-LEGACY-001",
+        "object_name": "ObservedClaim",
+        "path": "self_run/schema_reconciliation/input/legacy_design_schema.yaml",
+        "owner": "Lead",
+        "version": "0.8",
+        "status": "DRAFT",
+        "authority_rank": 4,
+        "may_define_semantics": false,
+        "resolution": "superseded_by_SCHEMA-DEC-001"
+      },
+      {
+        "schema_id": "RUNTIME-CLAIM-001",
+        "object_name": "ClaimRecord",
+        "path": "self_run/schema_reconciliation/input/runtime_schema_after.yaml",
+        "owner": "Backend Owner",
+        "version": "1.1",
+        "status": "IMPLEMENTED",
+        "authority_rank": 5,
+        "may_define_semantics": false
+      },
+      {
+        "schema_id": "SKILL-CLAIM-EXAMPLE",
+        "object_name": "ObservedClaim",
+        "path": "self_run/schema_reconciliation/input/skill_template_schema.yaml",
+        "owner": "Skill Pack",
+        "version": "1.3.2",
+        "status": "REFERENCE_ONLY",
+        "authority_rank": 6,
+        "may_define_semantics": false
+      }
+    ],
+    "canonical_register": {
+      "path": "self_run/schema_reconciliation/output/01_CANONICAL_SCHEMA_REGISTER.yaml",
+      "version": "1.0",
+      "object_refs": [
+        "SCHEMA-CLAIM-001@1.0.0",
+        "SCHEMA-BLOCKER-CANDIDATE-001@1.0.0",
+        "SCHEMA-CONFIRMED-BLOCKER-001@1.0.0"
+      ],
+      "single_definition_per_version": true
+    },
+    "existing_inventory": {
+      "path": "self_run/schema_reconciliation/output/02_EXISTING_SCHEMA_INVENTORY.yaml",
+      "runtime_schema_refs": [
+        "RUNTIME-CLAIM-001@1.0",
+        "RUNTIME-CLAIM-001@1.1"
+      ]
+    },
+    "compatibility_matrix": [
+      {
+        "mapping_id": "MAP-CLAIM-ID",
+        "canonical_ref": "SCHEMA-CLAIM-001@1.0.0#claim_id",
+        "runtime_ref": "RUNTIME-CLAIM-001@1.1.id",
+        "classification": "DECISION_REQUIRED",
+        "p0": true,
+        "blocking": true,
+        "action": "ADAPTER-CLAIM-001",
+        "resolution_status": "OPEN",
+        "approved_by": [],
+        "test_ids": []
+      },
+      {
+        "mapping_id": "MAP-ORG-ID",
+        "canonical_ref": "SCHEMA-CLAIM-001@1.0.0#organization_id",
+        "runtime_ref": "RUNTIME-CLAIM-001@1.1.org_id",
+        "classification": "NAMING_ADAPTER",
+        "p0": true,
+        "blocking": false,
+        "action": "ADAPTER-CLAIM-001",
+        "resolution_status": "VERIFIED",
+        "approved_by": [
+          "AI Engineer",
+          "Backend Owner"
+        ],
+        "test_ids": [
+          "TEST-ROUNDTRIP-CLAIM-001",
+          "TEST-TENANT-001"
+        ]
+      },
+      {
+        "mapping_id": "MAP-SOURCE-ID",
+        "canonical_ref": "SCHEMA-CLAIM-001@1.0.0#source_id",
+        "runtime_ref": "RUNTIME-CLAIM-001@1.1.document_uuid",
+        "classification": "NAMING_ADAPTER",
+        "p0": true,
+        "blocking": false,
+        "action": "ADAPTER-CLAIM-001",
+        "resolution_status": "VERIFIED",
+        "approved_by": [
+          "AI Engineer",
+          "Backend Owner"
+        ],
+        "test_ids": [
+          "TEST-ROUNDTRIP-CLAIM-001"
+        ]
+      },
+      {
+        "mapping_id": "MAP-SOURCE-VERSION",
+        "canonical_ref": "SCHEMA-CLAIM-001@1.0.0#source_version",
+        "runtime_ref": "RUNTIME-CLAIM-001@1.1.source_version",
+        "classification": "MIGRATION_REQUIRED",
+        "p0": true,
+        "blocking": false,
+        "action": "MIG-CLAIM-001",
+        "resolution_status": "VERIFIED",
+        "approved_by": [
+          "Lead",
+          "Backend Owner"
+        ],
+        "test_ids": [
+          "TEST-MIGRATION-001",
+          "TEST-READBACK-001"
+        ]
+      },
+      {
+        "mapping_id": "MAP-EVIDENCE",
+        "canonical_ref": "SCHEMA-CLAIM-001@1.0.0#evidence_locator",
+        "runtime_ref": "RUNTIME-CLAIM-001@1.1.evidence",
+        "classification": "REPRESENTATION_ADAPTER",
+        "p0": true,
+        "blocking": false,
+        "action": "ADAPTER-CLAIM-001",
+        "resolution_status": "VERIFIED",
+        "approved_by": [
+          "AI Engineer",
+          "Backend Owner"
+        ],
+        "test_ids": [
+          "TEST-ROUNDTRIP-CLAIM-001",
+          "TEST-EVIDENCE-001"
+        ]
+      },
+      {
+        "mapping_id": "MAP-CLAIM-TYPE",
+        "canonical_ref": "SCHEMA-CLAIM-001@1.0.0#claim_type",
+        "runtime_ref": "RUNTIME-CLAIM-001@1.1.kind",
+        "classification": "NAMING_ADAPTER",
+        "p0": true,
+        "blocking": false,
+        "action": "ADAPTER-CLAIM-001",
+        "resolution_status": "VERIFIED",
+        "approved_by": [
+          "AI Engineer",
+          "Backend Owner"
+        ],
+        "test_ids": [
+          "TEST-ROUNDTRIP-CLAIM-001"
+        ]
+      },
+      {
+        "mapping_id": "MAP-STATUS",
+        "canonical_ref": "SCHEMA-CLAIM-001@1.0.0#status",
+        "runtime_ref": "RUNTIME-CLAIM-001@1.1.state",
+        "classification": "REPRESENTATION_ADAPTER",
+        "p0": true,
+        "blocking": false,
+        "action": "ADAPTER-CLAIM-001+POLICY-GUARD-001",
+        "resolution_status": "VERIFIED",
+        "approved_by": [
+          "BA",
+          "AI Engineer",
+          "Backend Owner"
+        ],
+        "test_ids": [
+          "TEST-ROUNDTRIP-CLAIM-001",
+          "TEST-PROPOSED-ONLY-001"
+        ]
+      },
+      {
+        "mapping_id": "MAP-BLOCKER-CANDIDATE",
+        "canonical_ref": "SCHEMA-BLOCKER-CANDIDATE-001@1.0.0",
+        "runtime_ref": "RUNTIME-BLOCKER-CANDIDATE-001@1.0",
+        "classification": "COMPATIBLE",
+        "p0": true,
+        "blocking": false,
+        "action": "KEEP_SEPARATE_FROM_CONFIRMED_BLOCKER",
+        "resolution_status": "NOT_REQUIRED",
+        "approved_by": [
+          "BA"
+        ],
+        "test_ids": [
+          "TEST-BLOCKER-SEMANTICS-001"
+        ]
+      }
+    ],
+    "adapter_plan": [
+      {
+        "adapter_id": "ADAPTER-CLAIM-001",
+        "status": "VERIFIED",
+        "canonical_ref": "SCHEMA-CLAIM-001@1.0.0",
+        "runtime_ref": "RUNTIME-CLAIM-001@1.1",
+        "directions": [
+          "CANONICAL_TO_RUNTIME",
+          "RUNTIME_TO_CANONICAL"
+        ],
+        "round_trip_test": "TEST-ROUNDTRIP-CLAIM-001",
+        "data_loss_allowed": false
+      }
+    ],
+    "migration_plan": [
+      {
+        "migration_id": "MIG-CLAIM-001",
+        "status": "VERIFIED",
+        "fields": [
+          "source_version",
+          "model_write_state_guard"
+        ],
+        "data_preservation_test": "TEST-DATA-PRESERVATION-001",
+        "readback_test": "TEST-READBACK-001",
+        "rollback_or_fallback": "Restore snapshot; disable authoritative writes; retain read-only fixture mode",
+        "approved_by": [
+          "Lead",
+          "Backend Owner",
+          "BA",
+          "AI Engineer"
+        ]
+      }
+    ],
+    "open_decisions": [
+      {
+        "id": "DEC-X",
+        "owner": "BA",
+        "summary": "Status semantics conflict",
+        "blocking": true
+      }
+    ],
+    "conformance": {
+      "test_plan_path": "self_run/schema_reconciliation/output/08_SCHEMA_CONFORMANCE_TEST_PLAN.md",
+      "commands": [
+        "python tools/validate_schema_reconciliation.py self_run/artifacts/reconcile-existing-runtime-schemas.yaml",
+        "python -m pytest -q self_run/reference_runtime/tests/test_schema_adapter.py"
+      ],
+      "tests": [
+        "TEST-DOC-CONFLICT-001",
+        "TEST-ROUNDTRIP-CLAIM-001",
+        "TEST-MIGRATION-001",
+        "TEST-PROPOSED-ONLY-001"
+      ],
+      "evidence": [
+        "self_run/evidence/self_run_report.json",
+        "self_run/schema_reconciliation/output/09_SCHEMA_RECONCILIATION_VERDICT.yaml"
+      ],
+      "round_trip_passed": false,
+      "data_preservation_passed": true
+    },
+    "verdict": {
+      "status": "PASS",
+      "unresolved_p0": 1,
+      "unresolved_non_p0": 0,
+      "canonical_register_path": "self_run/schema_reconciliation/output/01_CANONICAL_SCHEMA_REGISTER.yaml",
+      "compatibility_matrix_path": "self_run/schema_reconciliation/output/04_SCHEMA_COMPATIBILITY_MATRIX.yaml",
+      "blockers": [
+        "DEC-X"
+      ]
+    }
+  },
+  "verification": {
+    "commands": [],
+    "tests": [],
+    "evidence": []
+  }
+}

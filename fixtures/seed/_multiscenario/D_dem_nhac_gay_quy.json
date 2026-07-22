@@ -1,0 +1,499 @@
+{
+  "_note": "SYNTHETIC scenario cho baseline nhieu chuong trinh — Phuong DA DUYET noi dung (Duc+Phuong ra). Van la synthetic, KHONG vao demo DB (subdir); chi minh hoa scale o BASELINE.md.",
+  "_synthetic": true,
+  "_status": "BA-approved (Duc+Phuong ra noi dung 18/07)",
+  "_theme": "Đêm nhạc gây quỹ ngoài trời",
+  "_difficulty": "expert",
+  "teams": [
+    {
+      "name": "Sân khấu"
+    },
+    {
+      "name": "Vé & Tài trợ"
+    },
+    {
+      "name": "Hậu cần"
+    },
+    {
+      "name": "Truyền thông"
+    },
+    {
+      "name": "An ninh"
+    }
+  ],
+  "persons": [
+    {
+      "name": "Bảo"
+    },
+    {
+      "name": "Chi"
+    },
+    {
+      "name": "Đạt"
+    },
+    {
+      "name": "Giang"
+    },
+    {
+      "name": "Hoa"
+    },
+    {
+      "name": "Kỳ"
+    },
+    {
+      "name": "Ly"
+    },
+    {
+      "name": "Minh"
+    }
+  ],
+  "sources": [
+    {
+      "type": "status_update",
+      "author": "Bảo",
+      "team": "Sân khấu",
+      "created_at": "T-1",
+      "content": "Năm ban nhạc đã nhận lời, còn ca sĩ khách mời chính chưa chốt cát-xê.",
+      "seed_ref": "S-00"
+    },
+    {
+      "type": "status_update",
+      "author": "Đạt",
+      "team": "Hậu cần",
+      "created_at": "T-2",
+      "content": "Sân khấu ngoài trời dựng được, nhưng dự báo cuối tuần có mưa, cần phương án bạt.",
+      "seed_ref": "S-01"
+    },
+    {
+      "type": "status_update",
+      "author": "Chi",
+      "team": "Vé & Tài trợ",
+      "created_at": "T-3",
+      "content": "Vé bán online được 800 trên 1000, hai nhà tài trợ vàng đã chuyển tiền.",
+      "seed_ref": "S-02"
+    },
+    {
+      "type": "status_update",
+      "author": "Giang",
+      "team": "Truyền thông",
+      "created_at": "T-4",
+      "content": "Clip teaser đạt 50 nghìn view, nhưng chưa có ảnh line-up chính thức để đăng tiếp.",
+      "seed_ref": "S-03"
+    },
+    {
+      "type": "status_update",
+      "author": "Kỳ",
+      "team": "An ninh",
+      "created_at": "T-5",
+      "content": "Xin phép tổ chức ngoài trời nộp phường rồi, chờ duyệt, sự kiện còn năm ngày.",
+      "seed_ref": "S-04"
+    },
+    {
+      "type": "status_update",
+      "author": "Hoa",
+      "team": "Hậu cần",
+      "created_at": "T-6",
+      "content": "Âm thanh ánh sáng thuê bên A, họ báo thiếu một dàn loa sub, đang tìm bù.",
+      "seed_ref": "S-05"
+    },
+    {
+      "type": "status_update",
+      "author": "Ly",
+      "team": "Vé & Tài trợ",
+      "created_at": "T-1",
+      "content": "Gian hàng gây quỹ có tám nhóm đăng ký, còn hai nhóm chưa nộp danh mục hàng.",
+      "seed_ref": "S-06"
+    },
+    {
+      "type": "status_update",
+      "author": "Minh",
+      "team": "An ninh",
+      "created_at": "T-2",
+      "content": "Đội an ninh cần 20 người, hiện mới có 12 tình nguyện viên nhận.",
+      "seed_ref": "S-07"
+    },
+    {
+      "type": "status_update",
+      "author": "Bảo",
+      "team": "Sân khấu",
+      "created_at": "T-3",
+      "content": "Thứ tự biểu diễn em xếp nháp, chờ ca sĩ chính chốt giờ mới hoàn thiện.",
+      "seed_ref": "S-08"
+    },
+    {
+      "type": "status_update",
+      "author": "Đạt",
+      "team": "Hậu cần",
+      "created_at": "T-4",
+      "content": "Nhà vệ sinh di động đặt sáu cái, bên cho thuê xác nhận giao sáng sự kiện.",
+      "seed_ref": "S-09"
+    },
+    {
+      "type": "status_update",
+      "author": "Giang",
+      "team": "Truyền thông",
+      "created_at": "T-5",
+      "content": "Vé mời cho báo chí và nhà tài trợ em gửi rồi, 15 nơi xác nhận tới.",
+      "seed_ref": "S-10"
+    },
+    {
+      "type": "status_update",
+      "author": "Chi",
+      "team": "Vé & Tài trợ",
+      "created_at": "T-6",
+      "content": "Nhà tài trợ kim cương vẫn chưa ký, họ chờ xem kịch bản chương trình cuối.",
+      "seed_ref": "S-11"
+    },
+    {
+      "type": "status_update",
+      "author": "Hoa",
+      "team": "Hậu cần",
+      "created_at": "T-1",
+      "content": "Khu vực đỗ xe em lo, mượn được bãi trường bên cạnh cho 200 xe máy.",
+      "seed_ref": "S-12"
+    },
+    {
+      "type": "status_update",
+      "author": "Kỳ",
+      "team": "An ninh",
+      "created_at": "T-2",
+      "content": "Phương án thoát hiểm và phòng cháy em vẽ xong, chờ bên phường góp ý.",
+      "seed_ref": "S-13"
+    },
+    {
+      "type": "status_update",
+      "author": "Ly",
+      "team": "Vé & Tài trợ",
+      "created_at": "T-3",
+      "content": "Doanh thu dự kiến đủ mục tiêu gây quỹ nếu bán hết, còn 200 vé.",
+      "seed_ref": "S-14"
+    },
+    {
+      "type": "status_update",
+      "author": "Minh",
+      "team": "An ninh",
+      "created_at": "T-4",
+      "content": "Bộ đàm cho đội an ninh còn thiếu, em đang hỏi mượn bên đối tác.",
+      "seed_ref": "S-15"
+    },
+    {
+      "type": "status_update",
+      "author": "Giang",
+      "team": "Truyền thông",
+      "created_at": "T-5",
+      "content": "MC dẫn chương trình chốt được một bạn, còn cần thêm một MC cho phần đấu giá.",
+      "seed_ref": "S-16"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Bảo",
+      "team": "Sân khấu",
+      "created_at": "T-6",
+      "content": "Họp: chốt nếu mưa thì chuyển vào nhà thi đấu, giảm còn 600 khách.",
+      "seed_ref": "S-17"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Chi",
+      "team": "Vé & Tài trợ",
+      "created_at": "T-1",
+      "content": "Chốt trích 70% doanh thu cho quỹ, 30% bù chi phí tổ chức.",
+      "seed_ref": "S-18"
+    },
+    {
+      "type": "status_update",
+      "author": "Đạt",
+      "team": "Hậu cần",
+      "created_at": "T-2",
+      "content": "Việc nhiều quá mà sát ngày rồi, mong mọi người ráng giúp.",
+      "seed_ref": "S-19"
+    }
+  ],
+  "tasks": [
+    {
+      "seed_key": "T-01",
+      "title": "Chốt cát-xê ca sĩ chính",
+      "state": "confirmed",
+      "owner": "Chi",
+      "team": "Vé & Tài trợ",
+      "source_ref": "S-01"
+    },
+    {
+      "seed_key": "T-02",
+      "title": "Dựng sân khấu ngoài trời",
+      "state": "confirmed",
+      "owner": "Đạt",
+      "team": "Hậu cần",
+      "deadline_at": "T+2",
+      "source_ref": "S-02"
+    },
+    {
+      "seed_key": "T-03",
+      "title": "Bán vé online",
+      "state": "confirmed",
+      "team": "Truyền thông",
+      "deadline_at": "T+3",
+      "source_ref": "S-03"
+    },
+    {
+      "seed_key": "T-04",
+      "title": "Sản xuất clip teaser",
+      "state": "confirmed",
+      "owner": "Hoa",
+      "team": "An ninh",
+      "source_ref": "S-04"
+    },
+    {
+      "seed_key": "T-05",
+      "title": "Xin giấy phép tổ chức",
+      "state": "confirmed",
+      "owner": "Kỳ",
+      "team": "Sân khấu",
+      "deadline_at": "T+5",
+      "source_ref": "S-05"
+    },
+    {
+      "seed_key": "T-06",
+      "title": "Thuê âm thanh ánh sáng",
+      "state": "confirmed",
+      "team": "Vé & Tài trợ",
+      "deadline_at": "T+6",
+      "source_ref": "S-06"
+    },
+    {
+      "seed_key": "T-07",
+      "title": "Sắp xếp gian hàng gây quỹ",
+      "state": "confirmed",
+      "owner": "Minh",
+      "team": "Hậu cần",
+      "source_ref": "S-07"
+    },
+    {
+      "seed_key": "T-08",
+      "title": "Tuyển đội an ninh 20 người",
+      "state": "confirmed",
+      "owner": "Bảo",
+      "team": "Truyền thông",
+      "deadline_at": "T+8",
+      "source_ref": "S-08"
+    },
+    {
+      "seed_key": "T-09",
+      "title": "Xếp thứ tự biểu diễn",
+      "state": "confirmed",
+      "team": "An ninh",
+      "deadline_at": "T+9",
+      "source_ref": "S-09"
+    },
+    {
+      "seed_key": "T-10",
+      "title": "Đặt nhà vệ sinh di động",
+      "state": "confirmed",
+      "owner": "Đạt",
+      "team": "Sân khấu",
+      "source_ref": "S-10"
+    },
+    {
+      "seed_key": "T-11",
+      "title": "Gửi vé mời báo chí",
+      "state": "confirmed",
+      "owner": "Giang",
+      "team": "Vé & Tài trợ",
+      "deadline_at": "T+11",
+      "source_ref": "S-11"
+    },
+    {
+      "seed_key": "T-12",
+      "title": "Ký tài trợ kim cương",
+      "state": "confirmed",
+      "team": "Hậu cần",
+      "deadline_at": "T+12",
+      "source_ref": "S-12"
+    },
+    {
+      "seed_key": "T-13",
+      "title": "Bố trí khu đỗ xe",
+      "state": "confirmed",
+      "owner": "Kỳ",
+      "team": "Truyền thông",
+      "source_ref": "S-13"
+    },
+    {
+      "seed_key": "T-14",
+      "title": "Lập phương án phòng cháy",
+      "state": "confirmed",
+      "owner": "Ly",
+      "team": "An ninh",
+      "deadline_at": "T+14",
+      "source_ref": "S-14"
+    },
+    {
+      "seed_key": "T-15",
+      "title": "Chuẩn bị bộ đàm an ninh",
+      "state": "confirmed",
+      "team": "Sân khấu",
+      "deadline_at": "T+15",
+      "source_ref": "S-15"
+    },
+    {
+      "seed_key": "T-16",
+      "title": "Tìm MC phần đấu giá",
+      "state": "confirmed",
+      "owner": "Bảo",
+      "team": "Vé & Tài trợ",
+      "source_ref": "S-16"
+    },
+    {
+      "seed_key": "T-17",
+      "title": "Chốt phương án mưa",
+      "state": "confirmed",
+      "owner": "Chi",
+      "team": "Hậu cần",
+      "deadline_at": "T+17",
+      "source_ref": "S-17"
+    },
+    {
+      "seed_key": "T-18",
+      "title": "Chốt line-up năm ban nhạc",
+      "state": "confirmed",
+      "team": "Truyền thông",
+      "deadline_at": "T+18",
+      "source_ref": "S-18"
+    }
+  ],
+  "blockers": [
+    {
+      "seed_key": "B-01",
+      "title": "Ca sĩ chính chưa chốt cát-xê",
+      "state": "confirmed",
+      "owner": "Chi",
+      "team": "Vé & Tài trợ",
+      "source_ref": "S-01",
+      "type": "approval",
+      "affected_work": "Ca sĩ chính chưa chốt cát-xê",
+      "dependency_owner_or_team": "Đạt"
+    },
+    {
+      "seed_key": "B-02",
+      "title": "Giấy phép tổ chức ngoài trời chờ duyệt",
+      "state": "confirmed",
+      "owner": "Đạt",
+      "team": "Hậu cần",
+      "deadline_at": "T+2",
+      "source_ref": "S-02",
+      "type": "external_dependency",
+      "affected_work": "Giấy phép tổ chức ngoài trời chờ duyệt",
+      "dependency_owner_or_team": "Giang"
+    },
+    {
+      "seed_key": "B-03",
+      "title": "Thiếu một dàn loa sub",
+      "state": "confirmed",
+      "team": "Truyền thông",
+      "deadline_at": "T+3",
+      "source_ref": "S-03",
+      "type": "resource_access",
+      "affected_work": "Thiếu một dàn loa sub",
+      "dependency_owner_or_team": "Hoa"
+    },
+    {
+      "seed_key": "B-04",
+      "title": "Đội an ninh thiếu tám người",
+      "state": "confirmed",
+      "owner": "Hoa",
+      "team": "An ninh",
+      "source_ref": "S-04",
+      "type": "capacity",
+      "affected_work": "Đội an ninh thiếu tám người",
+      "dependency_owner_or_team": "Kỳ"
+    },
+    {
+      "seed_key": "B-05",
+      "title": "Tài trợ kim cương chưa ký",
+      "state": "confirmed",
+      "owner": "Kỳ",
+      "team": "Sân khấu",
+      "deadline_at": "T+5",
+      "source_ref": "S-05",
+      "type": "approval",
+      "affected_work": "Tài trợ kim cương chưa ký",
+      "dependency_owner_or_team": "Ly"
+    },
+    {
+      "seed_key": "B-06",
+      "title": "Thiếu bộ đàm an ninh",
+      "state": "confirmed",
+      "team": "Vé & Tài trợ",
+      "deadline_at": "T+6",
+      "source_ref": "S-06",
+      "type": "resource_access",
+      "affected_work": "Thiếu bộ đàm an ninh",
+      "dependency_owner_or_team": "Minh"
+    },
+    {
+      "seed_key": "B-07",
+      "title": "Hai gian hàng chưa nộp danh mục",
+      "state": "confirmed",
+      "owner": "Minh",
+      "team": "Hậu cần",
+      "source_ref": "S-07",
+      "type": "partial",
+      "affected_work": "Hai gian hàng chưa nộp danh mục",
+      "dependency_owner_or_team": "Bảo"
+    }
+  ],
+  "decisions": [
+    {
+      "seed_key": "D-01",
+      "title": "Nếu mưa chuyển vào nhà thi đấu, giảm 600 khách",
+      "state": "confirmed",
+      "owner": "Chi",
+      "team": "Vé & Tài trợ",
+      "source_ref": "S-01",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "anh Bảo"
+    },
+    {
+      "seed_key": "D-02",
+      "title": "Trích 70% doanh thu cho quỹ",
+      "state": "confirmed",
+      "owner": "Đạt",
+      "team": "Hậu cần",
+      "deadline_at": "T+2",
+      "source_ref": "S-02",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "anh Bảo"
+    },
+    {
+      "seed_key": "D-03",
+      "title": "Chốt line-up năm ban nhạc",
+      "state": "confirmed",
+      "team": "Truyền thông",
+      "deadline_at": "T+3",
+      "source_ref": "S-03",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "anh Bảo"
+    },
+    {
+      "seed_key": "D-04",
+      "title": "Giữ nguyên giá vé",
+      "state": "confirmed",
+      "owner": "Hoa",
+      "team": "An ninh",
+      "source_ref": "S-04",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "anh Bảo"
+    },
+    {
+      "seed_key": "D-05",
+      "title": "Chọn ca sĩ dự phòng nếu chính không chốt",
+      "state": "confirmed",
+      "owner": "Kỳ",
+      "team": "Sân khấu",
+      "deadline_at": "T+5",
+      "source_ref": "S-05",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "anh Bảo"
+    }
+  ]
+}

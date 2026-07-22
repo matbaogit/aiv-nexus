@@ -1,0 +1,177 @@
+{
+  "_note": "SYNTHETIC scenario cho baseline nhieu chuong trinh — Phuong DA DUYET noi dung (Duc+Phuong ra). Van la synthetic, KHONG vao demo DB (subdir); chi minh hoa scale o BASELINE.md.",
+  "_synthetic": true,
+  "_status": "BA-approved (Duc+Phuong ra noi dung 18/07)",
+  "_theme": "Chạy bộ gây quỹ 5K vì trẻ vùng cao",
+  "_difficulty": "easy",
+  "teams": [
+    {
+      "name": "Truyền thông"
+    },
+    {
+      "name": "Hậu cần"
+    },
+    {
+      "name": "Đối tác"
+    },
+    {
+      "name": "Y tế"
+    }
+  ],
+  "persons": [
+    {
+      "name": "Mai"
+    },
+    {
+      "name": "Hùng"
+    },
+    {
+      "name": "Lan"
+    },
+    {
+      "name": "Sơn"
+    },
+    {
+      "name": "Trang"
+    },
+    {
+      "name": "Bình"
+    }
+  ],
+  "sources": [
+    {
+      "type": "status_update",
+      "author": "Hùng",
+      "team": "Hậu cần",
+      "created_at": "T-1",
+      "content": "Đường chạy 5km ven hồ khảo sát xong, ban quản lý công viên đồng ý cho mượn sáng Chủ nhật.",
+      "seed_ref": "S-00"
+    },
+    {
+      "type": "status_update",
+      "author": "Lan",
+      "team": "Đối tác",
+      "created_at": "T-2",
+      "content": "Nhà tài trợ chính chưa ký hợp đồng, họ chờ sếp duyệt ngân sách, hạn chót thứ Sáu.",
+      "seed_ref": "S-01"
+    },
+    {
+      "type": "status_update",
+      "author": "Sơn",
+      "team": "Hậu cần",
+      "created_at": "T-3",
+      "content": "Áo cho runner em đặt 300 cái rồi, xưởng in hẹn giao trước sự kiện hai ngày.",
+      "seed_ref": "S-02"
+    },
+    {
+      "type": "status_update",
+      "author": "Trang",
+      "team": "Truyền thông",
+      "created_at": "T-4",
+      "content": "Form đăng ký mở ba hôm nay, hiện 140 bạn đăng ký chạy.",
+      "seed_ref": "S-03"
+    },
+    {
+      "type": "status_update",
+      "author": "Bình",
+      "team": "Y tế",
+      "created_at": "T-5",
+      "content": "Phần nước uống và sơ cứu em lo, rủ được hai bạn có chứng chỉ sơ cấp cứu.",
+      "seed_ref": "S-04"
+    },
+    {
+      "type": "meeting_note",
+      "author": "Mai",
+      "team": "Đối tác",
+      "created_at": "T-6",
+      "content": "Họp nhanh: chị Mai chốt dời giờ xuất phát 6h00 xuống 5h30 cho mát.",
+      "seed_ref": "S-05"
+    }
+  ],
+  "tasks": [
+    {
+      "seed_key": "T-01",
+      "title": "Khảo sát đường chạy 5km",
+      "state": "confirmed",
+      "owner": "Hùng",
+      "team": "Hậu cần",
+      "deadline_at": "T+1",
+      "source_ref": "S-01"
+    },
+    {
+      "seed_key": "T-02",
+      "title": "Ký hợp đồng tài trợ chính",
+      "state": "confirmed",
+      "owner": "Lan",
+      "team": "Đối tác",
+      "deadline_at": "T+2",
+      "source_ref": "S-02"
+    },
+    {
+      "seed_key": "T-03",
+      "title": "Đặt áo cho runner",
+      "state": "confirmed",
+      "owner": "Sơn",
+      "team": "Y tế",
+      "deadline_at": "T+3",
+      "source_ref": "S-03"
+    },
+    {
+      "seed_key": "T-04",
+      "title": "Mở form đăng ký chạy",
+      "state": "confirmed",
+      "owner": "Trang",
+      "team": "Truyền thông",
+      "deadline_at": "T+4",
+      "source_ref": "S-04"
+    },
+    {
+      "seed_key": "T-05",
+      "title": "Chuẩn bị nước và y tế",
+      "state": "confirmed",
+      "owner": "Bình",
+      "team": "Hậu cần",
+      "deadline_at": "T+5",
+      "source_ref": "S-05"
+    }
+  ],
+  "blockers": [
+    {
+      "seed_key": "B-01",
+      "title": "Hợp đồng tài trợ chính chưa ký",
+      "state": "confirmed",
+      "owner": "Hùng",
+      "team": "Hậu cần",
+      "deadline_at": "T+1",
+      "source_ref": "S-01",
+      "type": "approval",
+      "affected_work": "Hợp đồng tài trợ chính chưa ký",
+      "dependency_owner_or_team": "Lan"
+    },
+    {
+      "seed_key": "B-02",
+      "title": "Chưa chốt số nước vì chưa rõ số runner cuối",
+      "state": "confirmed",
+      "owner": "Lan",
+      "team": "Đối tác",
+      "deadline_at": "T+2",
+      "source_ref": "S-02",
+      "type": "partial",
+      "affected_work": "Chưa chốt số nước vì chưa rõ số runner cuối",
+      "dependency_owner_or_team": "Sơn"
+    }
+  ],
+  "decisions": [
+    {
+      "seed_key": "D-01",
+      "title": "Dời giờ xuất phát 6h00 sang 5h30",
+      "state": "confirmed",
+      "owner": "Hùng",
+      "team": "Hậu cần",
+      "deadline_at": "T+1",
+      "source_ref": "S-01",
+      "rationale": "chốt trong buổi họp điều phối",
+      "decided_by": "chị Mai"
+    }
+  ]
+}

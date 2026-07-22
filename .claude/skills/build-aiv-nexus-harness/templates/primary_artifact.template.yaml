@@ -1,0 +1,17 @@
+artifact_version: 1.3.2
+skill: build-aiv-nexus-harness
+status: PROPOSED
+source_refs: []
+decisions: []
+blockers: []
+payload:
+  input_gate: null
+  schema_reconciliation_gate: null
+  selected_skills: null
+  sequence_status: null
+  build_outputs: null
+  deferred: null
+verification:
+  commands: []
+  tests: []
+  evidence: []

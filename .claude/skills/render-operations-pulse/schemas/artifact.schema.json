@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "render-operations-pulse primary artifact",
+  "type": "object",
+  "required": [
+    "artifact_version",
+    "skill",
+    "status",
+    "source_refs",
+    "decisions",
+    "blockers",
+    "payload",
+    "verification"
+  ],
+  "properties": {
+    "artifact_version": {
+      "const": "1.3.2"
+    },
+    "skill": {
+      "const": "render-operations-pulse"
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "BLOCKED",
+        "APPROVED",
+        "PASS",
+        "FAIL",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "owner",
+          "summary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 2
+          },
+          "status": {
+            "enum": [
+              "PROPOSED",
+              "APPROVED",
+              "REJECTED",
+              "DEFERRED",
+              "NEEDS_EVIDENCE"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 2
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "status",
+          "summary",
+          "owner"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "RESOLVED",
+              "ACCEPTED_RISK"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 3
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "view_structure",
+        "risk_cards",
+        "card_fields",
+        "risk_source",
+        "ai_role",
+        "confirm_gate",
+        "citations_required",
+        "forbidden_content_cases"
+      ],
+      "properties": {
+        "view_structure": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "enum": [
+              "risk_cards",
+              "confirmed_items",
+              "next_actions"
+            ]
+          }
+        },
+        "risk_cards": {
+          "type": "object",
+          "required": [
+            "min_cards_in_demo"
+          ],
+          "properties": {
+            "min_cards_in_demo": {
+              "const": 3
+            }
+          },
+          "additionalProperties": true
+        },
+        "card_fields": {
+          "type": "array",
+          "allOf": [
+            {
+              "contains": {
+                "const": "risk_level"
+              }
+            },
+            {
+              "contains": {
+                "const": "matched_rule_ids"
+              }
+            },
+            {
+              "contains": {
+                "const": "evidence_source_quote"
+              }
+            },
+            {
+              "contains": {
+                "const": "next_action"
+              }
+            }
+          ]
+        },
+        "risk_source": {
+          "const": "rule_engine_only"
+        },
+        "ai_role": {
+          "const": "explain_only_never_compute_risk"
+        },
+        "confirm_gate": {
+          "const": "draft_never_rendered"
+        },
+        "citations_required": {
+          "const": true
+        },
+        "forbidden_content_cases": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "commands",
+        "tests",
+        "evidence"
+      ],
+      "properties": {
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "APPROVED",
+              "PASS"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_refs": {
+            "minItems": 1
+          },
+          "verification": {
+            "properties": {
+              "commands": {
+                "minItems": 1
+              },
+              "tests": {
+                "minItems": 1
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
